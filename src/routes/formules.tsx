@@ -1012,7 +1012,7 @@ function FormulesPage() {
               <BookingTrustBanner />
             </div>
             <div className="mb-5">
-              <BookingAvailabilityBanner />
+              <BookingAvailabilityBanner bookingHref="/reserver?from=formules" />
             </div>
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6 text-center">
               Choisissez une prestation pour réserver en ligne
