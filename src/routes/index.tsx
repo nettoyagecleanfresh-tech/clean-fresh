@@ -1,4 +1,5 @@
-import heroPhoto from "@/assets/hero-nettoyage.webp";
+import heroPhoto from "@/assets/salon-vapeur.webp";
+import heroMobile from "@/assets/salon-vapeur-mobile.webp";
 import { buildLocalBusinessSchema } from "@/lib/businessSchema";
 import { DesktopBookingChoices } from "@/components/site/DesktopBookingChoices";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -8,8 +9,6 @@ import { COMMUNES, COMPANY, DISPLACEMENT_RULES, GOOGLE_REVIEW_COUNT, GOOGLE_REVI
 import { Button } from "@/components/ui/button";
 import { realisationDimensions } from "@/data/realisationDimensions";
 
-const heroSources = [640, 960, 1440, 1920, 3200]
-  .map(width => `/images/hero-home/clean-fresh-${width}.avif ${width}w`).join(", ");
 const TITLE = "Entreprise de nettoyage à Toulouse | Clean&Fresh";
 const DESC =
   "Nettoyage à domicile à Toulouse : canapé dès 79 €, matelas et tapis dès 49 €, intérieur auto dès 69 €. Réservez en ligne ou demandez un devis pour un logement.";
@@ -325,8 +324,8 @@ function Index() {
     <div className="pb-16 lg:pb-0">
       <section className="relative isolate flex flex-col overflow-hidden bg-stone-800 lg:min-h-[60vh]">
         <picture aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <source type="image/avif" srcSet={heroSources} sizes="(max-width: 767px) max(100vw, 45rem), 100vw" />
-          <img src={heroPhoto} alt="" width={1920} height={1281} fetchPriority="high" loading="eager"
+          <source media="(max-width: 767px)" srcSet={heroMobile} />
+          <img src={heroPhoto} alt="" width={1535} height={1024} fetchPriority="high" loading="eager"
             className="block h-full w-full object-cover object-[45%_55%] lg:object-[50%_60%]" />
         </picture>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,14,19,0.58),rgba(8,14,19,0.49)_55%,rgba(8,14,19,0.62))] lg:bg-[linear-gradient(100deg,rgba(8,14,19,0.77),rgba(8,14,19,0.60)_42%,rgba(8,14,19,0.23)_72%,rgba(8,14,19,0.34))]" />
@@ -364,18 +363,18 @@ function Index() {
                 <Button
                   asChild
                   size="xl"
-                  className="bg-accent-gradient text-accent-foreground font-bold text-xs md:text-sm lg:text-base shadow-[var(--shadow-card)] hover:opacity-90 px-4 md:px-6 h-10 md:h-12"
+                  className="w-full sm:w-auto bg-accent-gradient text-accent-foreground font-bold text-sm shadow-[var(--shadow-card)] hover:opacity-90 px-4 md:px-6 h-11 md:h-12"
                 >
                   <Link to="/formules">
-                    <CalendarCheck className="size-4 md:size-5 mr-1.5 md:mr-2" /> Réserver en ligne
+                    <CalendarCheck className="size-4 md:size-5 mr-1.5 md:mr-2" /> Réserver un nettoyage textile ou auto
                   </Link>
                 </Button>
                 <Button
                   asChild
                   size="xl"
-                  className="bg-white text-primary font-bold text-xs md:text-sm lg:text-base hover:bg-gray-100 px-4 md:px-6 h-10 md:h-12"
+                  className="w-full sm:w-auto bg-white text-primary font-bold text-sm hover:bg-gray-100 px-4 md:px-6 h-11 md:h-12"
                 >
-                  <Link to="/contactez-nous">Demander un devis</Link>
+                  <Link to="/contactez-nous">Demander un devis pour un logement</Link>
                 </Button>
                 <Button
                   asChild
@@ -529,7 +528,7 @@ function Index() {
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-7 md:grid-cols-2 md:gap-10">
           <div>
             <h2 className="text-xl font-bold">Comment se déroule l’intervention ?</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">Pour vos textiles, choisissez la prestation et le créneau en ligne. Vous pouvez regrouper plusieurs articles dans le même rendez-vous et régler en fin de prestation.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">Pour un <Link to="/nettoyage-canape-toulouse" className="text-sky-900 underline">nettoyage de canapé à Toulouse</Link>, choisissez le format de votre assise. Pour le <Link to="/nettoyage-tapis-toulouse" className="text-sky-900 underline">nettoyage de tapis</Link>, vérifiez ses dimensions. Pour votre voiture, comparez les <Link to="/nettoyage-auto-a-domicile-toulouse" className="text-sky-900 underline">packs de nettoyage intérieur à domicile</Link>. Vous pouvez regrouper plusieurs articles dans le même rendez-vous et régler en fin de prestation.</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">Pour un <Link to="/nettoyage-dappartement-ou-maison" className="text-sky-900 underline">nettoyage d’appartement ou de maison</Link>, indiquez la surface et votre délai. Nous précisons les tâches et le prix sur le devis, puis convenons du rendez-vous avec vous. Pour une seule pièce, consultez le <Link to="/nettoyage-dappartement-ou-maison" hash="salle-de-bain" className="text-sky-900 underline">nettoyage de salle de bain</Link>. Pour un logement très encombré, consultez les étapes du <Link to="/nettoyage-diogene-toulouse" className="text-sky-900 underline">tri et du nettoyage Diogène</Link>.</p>
             <Link to="/tarifs" className="mt-2 inline-block py-1 text-sm font-semibold text-sky-900 underline underline-offset-4">Consulter les tarifs et les options</Link>
           </div>

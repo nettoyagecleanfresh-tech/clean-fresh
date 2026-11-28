@@ -7,11 +7,13 @@ export function TimeSlotPicker({
   totalDuration,
   selected,
   onSelect,
+  onAvailableSlots,
 }: {
   date: Date;
   totalDuration: number;
   selected: string | null;
   onSelect: (t: string) => void;
+  onAvailableSlots?: () => void;
 }) {
   const [slots, setSlots] = useState<{ time: string; available: boolean }[]>([]);
   const [loading, setLoading] = useState(true);
@@ -27,6 +29,10 @@ export function TimeSlotPicker({
     load();
     return () => { cancelled = true; };
   }, [date, totalDuration]);
+
+  useEffect(() => {
+    if (!loading && slots.some(slot => slot.available)) onAvailableSlots?.();
+  }, [loading, slots, onAvailableSlots]);
 
   const formatted = date.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 

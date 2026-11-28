@@ -1,3 +1,4 @@
+import { RealisationBookingLink } from "@/components/site/RealisationBookingLink";
 import { AutoPreparation } from "@/components/site/AutoPreparation";
 import { AutoWeather } from "@/components/site/AutoWeather";
 import { DesktopServiceProof, ProofPhoto, selectedPhotos } from "@/components/site/DesktopServiceProof";
@@ -526,6 +527,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                 <figcaption className="p-5 text-sm">
                   <p className="font-semibold text-foreground">{photo.title}</p>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{photo.description}</p>
+                  {bookingServiceId && <RealisationBookingLink photo={photo} service={bookingServiceId} from="service_page" className="mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4" />}
                 </figcaption>
               </figure>
             ))}

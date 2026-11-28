@@ -1,3 +1,4 @@
+import { RealisationBookingLink } from "@/components/site/RealisationBookingLink";
 import { serviceIntent } from "@/lib/serviceIntent";
 import { responsiveRealisation } from '@/lib/responsiveRealisation';
 import { useRef, useState } from 'react';
@@ -139,21 +140,11 @@ function serviceLink(photo: Realisation) {
   return pages[photo.category] ?? '/nettoyage-dappartement-ou-maison';
 }
 
-// Select a formula only when the published caption identifies it.
-function galleryFormula(photo: Realisation, service: string) {
-  if (service === "tapis" && /d[’']un tapis\b/i.test(photo.title)) return "tapis-1";
-  if (service !== "canape") return "";
-  if (/\bfauteuil\b/i.test(photo.title)) return "fauteuil";
-  if (/canapé d[’']angle/i.test(photo.title)) return "canape-angle";
-  if (/canapé (?:deux|trois|2|3) places/i.test(photo.title)) return "canape-2";
-  return "";
-}
-
 function GalleryBookingLink({ photo }: { photo: Realisation }) {
   const intent = serviceIntent(serviceLink(photo));
   const classes = "mt-3 flex min-h-11 items-center justify-center rounded-full bg-blue-950 px-5 py-3 text-sm font-bold text-white hover:bg-blue-900";
   return intent.kind === "booking" && intent.service ? (
-    <Link to="/reserver" reloadDocument search={{ service: intent.service, formule: galleryFormula(photo, intent.service), from: "gallery" }} className={classes}>Réserver en ligne<ArrowUpRight className="ml-2 size-4" /></Link>
+    <RealisationBookingLink photo={photo} service={intent.service} from="gallery" className={classes} />
   ) : (
     <Link to="/formules" resetScroll className={classes}>Réserver en ligne<ArrowUpRight className="ml-2 size-4" /></Link>
   );
@@ -213,7 +204,7 @@ function GaleriePage() {
       <h2 id="cas-clients" className="text-2xl font-bold text-slate-900">Trois interventions en détail</h2>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
         {[
-          { title: 'Théâtre du Capitole · Toulouse', need: 'Nettoyer les six tapis du théâtre.', work: 'Nettoyage des six tapis lors de notre intervention au Théâtre du Capitole.', result: 'La galerie présente les tapis avant intervention et un tapis après nettoyage.', href: '/nettoyage-tapis-toulouse' },
+          { title: 'Théâtre du Capitole · Toulouse', need: 'Nettoyer les six tapis du théâtre.', work: 'Intervention du 6 octobre 2026 sur le site de Montaudran. Forfait facturé pour le lot : 250 € TTC.', result: 'La galerie présente les tapis avant intervention et un tapis après nettoyage.', href: '/nettoyage-tapis-toulouse' },
           { title: 'Intérieur de voiture · Poils d’animaux', need: 'Des poils présents sur la banquette et le plancher.', work: 'Retrait des poils et nettoyage des zones concernées.', result: 'Les photos permettent de comparer la banquette et le plancher avant et après.', href: '/nettoyage-auto-a-domicile-toulouse' },
           { title: 'Canapé · Méridienne grise', need: 'Des traces et des taches sur l’assise en tissu.', work: 'Nettoyage et détachage de la méridienne.', result: 'La même assise est présentée avant et après intervention dans la galerie.', href: '/nettoyage-canape-toulouse' },
         ].map(item => <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-5">

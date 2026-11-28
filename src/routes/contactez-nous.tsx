@@ -15,7 +15,7 @@ import { COMMUNES, COMPANY, SITE_URL } from "@/data/site";
 const TITLE = "Contactez Clean&Fresh — Devis gratuit nettoyage Toulouse";
 const DESC = "Demandez un devis nettoyage à Toulouse pour un logement, un débarras Diogène, des vitres ou une fin de bail. Indiquez la surface à nettoyer, son état et joignez vos photos.";
 
-const QUOTE_SERVICES: Record<string, string> = { logement: "Nettoyage appartement / maison", diogene: "Tri, débarras et nettoyage Diogène", extreme: "Nettoyage de logement insalubre", chantier: "Nettoyage fin de chantier", bail: "Nettoyage fin de bail", vitres: "Nettoyage de vitres", terrasse: "Nettoyage terrasse" };
+const QUOTE_SERVICES: Record<string, string> = { logement: "Nettoyage appartement / maison", diogene: "Tri, débarras et nettoyage Diogène", extreme: "Nettoyage de logement insalubre", chantier: "Nettoyage fin de chantier", bail: "Nettoyage fin de bail", vitres: "Nettoyage de vitres", terrasse: "Nettoyage terrasse", tapis_pro: "Lot de tapis sur devis" };
 
 export const Route = createFileRoute("/contactez-nous")({
   validateSearch: (search: Record<string, unknown>): { service?: string } => ({ service: typeof search.service === "string" && Object.hasOwn(QUOTE_SERVICES, search.service) ? search.service : undefined }),
@@ -55,7 +55,7 @@ function ContactPage() {
   const [sent, setSent] = useState(false);
   const quoteCategory = Object.keys(QUOTE_SERVICES).find(key => QUOTE_SERVICES[key] === selectedService);
   const needsDiscretion = quoteCategory === "diogene" || quoteCategory === "extreme";
-  const metricCategory = needsDiscretion ? "remise_en_etat" : quoteCategory ?? (QUICK_SERVICES[selectedService] ? "textile_auto" : "autre");
+  const metricCategory = needsDiscretion ? "remise_en_etat" : quoteCategory === "tapis_pro" ? "textile_auto" : quoteCategory ?? (QUICK_SERVICES[selectedService] ? "textile_auto" : "autre");
   const quoteStarted = useRef(false);
   const measurementId = useRef<string | undefined>(undefined);
   useEffect(() => { setSelectedService(QUOTE_SERVICES[requestedService ?? ""] ?? ""); setSent(false); }, [requestedService]);

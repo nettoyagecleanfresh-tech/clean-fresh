@@ -18,6 +18,8 @@ GA4 respecte toujours le choix de consentement. GA4, Vercel Analytics et Speed
 Insights excluent les domaines de prévisualisation, les pages de gestion
 privées et le mode test ; leurs URL ne contiennent ni requête ni fragment.
 
+Pour lire le parcours du formulaire mobile dans GA4, créer une exploration en entonnoir ouvert. Retenir les utilisateurs sur mobile et autoriser les étapes intermédiaires. Utiliser, dans l’ordre, la visite de `/formules`, `booking_formula_selected` (formule active à l’étape des options, liens directs inclus), `booking_slots_shown` (au moins un horaire proposé pour le jour choisi), `booking_slot_selected` (horaire retenu pour passer aux coordonnées), puis `booking_complete`. Les trois nouveaux événements se déclenchent une fois par parcours du formulaire, sans date ni heure de rendez-vous. Pour un entonnoir issu de Google, ajouter le segment de sessions de recherche naturelle. Les réservations directes peuvent commencer après la première étape.
+
 ## Tests explicites
 
 Ouvrir `https://cleanetfresh.fr/?analytics_test=1` avant un audit. Le mode suit

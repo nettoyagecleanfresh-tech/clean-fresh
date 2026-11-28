@@ -144,7 +144,7 @@ export const realisations: Realisation[] = [
     "src": "/images/realisations-20261010/tapis-professionnel-capitole.png",
     "category": "Tapis",
     "title": "Théâtre du Capitole — nettoyage des tapis à Toulouse",
-    "description": "Les tapis rouges avant intervention et un tapis propre après nettoyage au Théâtre du Capitole de Toulouse.",
+    "description": "Le 6 octobre 2026, nous avons nettoyé six tapis du Théâtre du Capitole, soit 41,5 m² sur son site de Montaudran, à Toulouse. Le forfait facturé pour ce chantier professionnel était de 250 € TTC, déplacement compris. Les photos montrent les tapis rouges avant notre passage et le résultat sur un des tapis.",
     "layout": "horizontal",
     "beforeSrc": "/images/realisations-20261010/theatre-capitole-avant.jpg"
   },

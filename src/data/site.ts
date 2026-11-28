@@ -356,11 +356,11 @@ export const SERVICES: Service[] = [
     slug: "/nettoyage-auto-a-domicile-toulouse",
     guide: { text: "Si votre demande concerne uniquement des sièges en cuir, indiquez leur état et le nombre de places. Vous trouverez aussi le détail du", path: "/nettoyage-cuir-toulouse", link: "nettoyage des sièges en cuir" },
     navLabel: "Nettoyage auto à domicile Toulouse",
-    h1: "Nettoyage de voiture à Toulouse – intérieur à domicile",
+    h1: "Nettoyage auto à Toulouse – intérieur de voiture à domicile",
     short: "Nettoyage intérieur de voiture",
     subtitle:
       "Nettoyage intérieur à domicile ou sur votre lieu de travail à Toulouse. Choisissez la formule adaptée aux sièges, aux tapis et au coffre de votre véhicule.",
-    metaTitle: "Nettoyage intérieur de voiture à domicile à Toulouse dès 69 €",
+    metaTitle: "Nettoyage auto à Toulouse dès 69 € | Intérieur à domicile",
     metaDescription: "Faites nettoyer l’intérieur de votre voiture à domicile à Toulouse. Comparez les trois packs de 69 à 129 €, de 1 h à 2 h, et réservez votre créneau en ligne.",
     group: "textile",
     booking: true,

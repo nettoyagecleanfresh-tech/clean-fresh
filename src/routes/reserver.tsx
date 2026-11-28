@@ -3,7 +3,7 @@ import { DesktopPriceSummary } from "@/components/site/DesktopPriceSummary";
 import { useBookingMetrics, bookingMetric, bookingConfirmedMetric } from "@/lib/bookingMetrics";
 import { analyticsTestMode } from "@/lib/analyticsPolicy";
 import { optionDescription } from "@/data/optionDescriptions";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -302,6 +302,17 @@ function ReserverPage() {
   const [showSummaryMobile, setShowSummaryMobile] = useState(false);
   useBookingMetrics("form", done ? "done" : step === 1 ? (showCategories ? "service" : "formula") : step === 2 ? "options" : step === 3 ? "date" : "details");
 
+  const measured = useRef(new Set<string>());
+  const measureOnce = useCallback((event: "booking_formula_selected" | "booking_slots_shown" | "booking_slot_selected", milestone: "formula" | "date") => {
+    if (!service || measured.current.has(event)) return;
+    measured.current.add(event);
+    bookingMetric(event, "form", milestone, service.id);
+  }, [service]);
+  useEffect(() => {
+    if (step === 2 && formule) measureOnce("booking_formula_selected", "formula");
+  }, [step, formule, measureOnce]);
+  const onAvailableSlots = useCallback(() => measureOnce("booking_slots_shown", "date"), [measureOnce]);
+
   useLayoutEffect(() => {
     const root = document.documentElement;
     const previousScrollBehavior = root.style.scrollBehavior;
@@ -351,7 +362,10 @@ function ReserverPage() {
   };
 
   const handleContinue = () => {
-    if (step === 3 && checkingPreferredSlot) return;
+    if (step === 3) {
+      if (checkingPreferredSlot || !selectedDate || !selectedTime) return;
+      measureOnce("booking_slot_selected", "date");
+    }
     if (step === 2) {
       if (typeof window !== "undefined") {
         (window as any).dataLayer = (window as any).dataLayer || [];
@@ -969,6 +983,7 @@ function ReserverPage() {
                 {selectedDate && (
                   <div className="mt-4">
                     <TimeSlotPicker
+                      onAvailableSlots={onAvailableSlots}
                       date={selectedDate}
                       totalDuration={totalDuration}
                       selected={selectedTime}

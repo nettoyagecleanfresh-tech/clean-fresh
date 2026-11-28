@@ -58,7 +58,10 @@ export function BookingAvailabilityBanner({
   });
 
   const handleReserveSlot = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!nextSlot) { event.preventDefault(); return; }
+    if (!nextSlot) {
+      if (!onReserveSlot) savePreferredSlot(null);
+      return;
+    }
     savePreferredSlot(nextSlot);
     if (onReserveSlot) {
       event.preventDefault();
@@ -71,16 +74,16 @@ export function BookingAvailabilityBanner({
       className="flex flex-col gap-2 rounded-xl border border-primary/15 bg-white px-3 py-2.5 text-xs shadow-sm sm:flex-row sm:items-center sm:justify-center sm:gap-4"
       aria-live="polite"
     >
-      <a href={bookingHref} onClick={handleReserveSlot} className="flex items-center gap-2 rounded-md text-emerald-900 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <div className="flex items-center gap-2 text-emerald-900">
         <CalendarCheck className="size-4 shrink-0 text-emerald-600" />
         <p className="font-bold leading-tight">
             {loading
               ? "Recherche du prochain créneau…"
               : nextSlot
                 ? <>Prochain créneau : <span className="capitalize">{formattedDate}</span> à {nextSlot.time}</>
-                : "Contactez-nous pour le prochain créneau"}
+                : "Choisissez votre prestation pour consulter les disponibilités"}
         </p>
-      </a>
+      </div>
 
       <span className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
 
@@ -94,10 +97,9 @@ export function BookingAvailabilityBanner({
       <a
         href={bookingHref}
         onClick={handleReserveSlot}
-        aria-disabled={!nextSlot}
-        className="inline-flex items-center justify-center rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:ml-1"
+        className="inline-flex items-center justify-center min-h-11 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:ml-1"
       >
-        Réserver ce créneau
+        {nextSlot ? "Réserver ce créneau" : "Choisir ma prestation"}
       </a>
     </div>
   );

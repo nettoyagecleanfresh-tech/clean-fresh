@@ -13,8 +13,8 @@ function emitBookingMetric(event: string, channel: Channel, step: Step, serviceG
   try { track(event, properties); } catch { /* Analytics must never block a booking. */ }
   try { googleMetric(event, properties); } catch { /* Keep the booking usable if analytics fails. */ }
 }
-export function bookingMetric(event: 'booking_step_view' | 'booking_exit' | 'booking_error', channel: Channel, step: Step) {
-  emitBookingMetric(event, channel, step);
+export function bookingMetric(event: 'booking_step_view' | 'booking_exit' | 'booking_error' | 'booking_formula_selected' | 'booking_slots_shown' | 'booking_slot_selected', channel: Channel, step: Step, serviceGroup?: string) {
+  emitBookingMetric(event, channel, step, serviceGroup);
 }
 /** UI completion alone is not a booking. Require the confirmed server event ID. */
 export function bookingConfirmedMetric(result: { success?: boolean; gcal_event_id?: string | null }, channel: Channel, serviceIds: string[] = []) {
