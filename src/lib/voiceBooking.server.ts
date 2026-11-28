@@ -6,6 +6,52 @@ import { checkSlotAvailable, parisLocalToUtc } from "./gcal-server";
 import { bookingDatabase, withBookingLock } from "./bookingLock.server";
 import { createBooking } from "./createBooking.server";
 
+import {
+  voiceQuote,
+  startVoiceCancel,
+  finishVoiceCancel,
+  quoteServices,
+} from "./voiceRequests.server";
+
+import { SERVICES as servicePages, COMPANY, COMMUNES, DISPLACEMENT_RULES } from "../data/site";
+const pagePaths = {
+  canape: "nettoyage-canape-toulouse",
+  tapis: "nettoyage-tapis-toulouse",
+  matelas: "nettoyage-matelas-toulouse",
+  auto: "nettoyage-auto-a-domicile-toulouse",
+  cuir: "nettoyage-cuir-toulouse",
+  moquette: "nettoyage-moquette-toulouse",
+  logement: "nettoyage-dappartement-ou-maison",
+  bail: "nettoyage-fin-de-bail-toulouse",
+  chantier: "nettoyage-de-fin-de-chantier-toulouse",
+  diogene: "nettoyage-diogene-toulouse",
+  extreme: "nettoyage-extreme-toulouse",
+  vitres: "nettoyage-de-vitres-toulouse",
+  terrasse: "nettoyage-terrasse-toulouse",
+};
+function information(raw: unknown) {
+  const { service } = z.object({ service: z.string().optional() }).parse(raw);
+  if (!service)
+    return {
+      entreprise: COMPANY,
+      communes: COMMUNES,
+      deplacement: DISPLACEMENT_RULES,
+      prestations: Object.keys(pagePaths),
+    };
+  if (!Object.hasOwn(pagePaths, service))
+    return { statut: "PRECISER_SERVICE", prestations: Object.keys(pagePaths) };
+  const path = pagePaths[service as keyof typeof pagePaths];
+  const p = servicePages.find((p) => p.slug === "/" + path)!;
+  return {
+    intitule: p.navLabel,
+    url: "https://cleanetfresh.fr" + p.slug,
+    description: p.short,
+    traitement: p.treated,
+    methode: p.method,
+    questions: p.faq,
+    mode: SERVICES.some((s) => s.id === service) ? "catalogue" : "devis",
+  };
+}
 const item = z
   .object({
     formule: z.string().max(80),
@@ -108,15 +154,24 @@ export function eligible(date: string, heure: string, duration: number, now = Da
     parisLocalToUtc(yy!, mm!, dd!, hh!, min!).getTime() > now + 86400000
   );
 }
-function catalog() {
-  return SERVICES.map((s) => ({
+function catalog(service?: string) {
+  return SERVICES.filter((s) => !service || s.id === service).map((s) => ({
     service: s.label,
+    id: s.id,
+    description: s.desc,
+    inclusions: s.features,
     formules: s.formules.map((f) => ({
       id: f.id,
       nom: f.name,
+      description: f.desc,
       euros: f.price,
       minutes: f.durationMin,
-      options: f.options.map((o) => ({ id: o.id, nom: o.name, euros: o.price })),
+      options: f.options.map((o) => ({
+        id: o.id,
+        nom: o.name,
+        description: o.desc,
+        euros: o.price,
+      })),
     })),
   }));
 }
@@ -135,12 +190,31 @@ export async function voiceResponse(request: Request): Promise<Response> {
     if (raw.length > 18000) return reply({ erreur: "REQUETE_TROP_LONGUE" }, 413);
     const { action, demande } = z
       .object({
-        action: z.enum(["catalogue", "proposer", "confirmer"]),
+        action: z.enum([
+          "catalogue",
+          "proposer",
+          "confirmer",
+          "devis",
+          "demander_annulation",
+          "annuler",
+          "informer",
+        ]),
         demande: z.string().max(16000).optional(),
       })
       .parse(JSON.parse(raw));
-    if (action === "catalogue") return reply({ services: catalog(), devise: "EUR" });
     const data = JSON.parse(demande ?? "{}");
+    if (action === "informer") return reply(information(data));
+    if (action === "catalogue") {
+      const filter = z
+        .object({
+          service: z.enum(["canape", "tapis", "matelas", "auto", "cuir", "moquette"]).optional(),
+        })
+        .parse(data);
+      return reply({ services: catalog(filter.service), sur_devis: quoteServices, devise: "EUR" });
+    }
+    if (action === "devis") return reply(await voiceQuote(data));
+    if (action === "demander_annulation") return reply(await startVoiceCancel(data));
+    if (action === "annuler") return reply(await finishVoiceCancel(data));
     if (action === "proposer") {
       const q = quote
         .pick({ date: true, heure: true, panier: true })
