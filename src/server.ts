@@ -53,6 +53,10 @@ export default {
           status: 410, headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex" },
         });
       }
+      if (path === "/reservations-vocales.json") {
+        const { voiceResponse } = await import("./lib/voiceBooking.server");
+        return voiceResponse(request);
+      }
       if (path === "/meteo-toulouse.json") {
         const { weatherResponse } = await import("./lib/toulouseWeather.server");
         return weatherResponse(request);
