@@ -197,7 +197,7 @@ export async function createCalendarEvent(
  * Convertit une heure locale Paris (year, month1, day, hour, minute)
  * en objet Date UTC en utilisant l'API Intl (gère CET/CEST automatiquement).
  */
-function parisLocalToUtc(
+export function parisLocalToUtc(
   year: number, month1: number, day: number, hour: number, minute: number,
 ): Date {
   // On crée une date candidate en UTC (en supposant heure Paris = heure UTC)
@@ -242,10 +242,8 @@ export async function checkSlotAvailable(
     const slotStart = parisLocalToUtc(y!, mo!, d!, h!, mi!);
     const slotEnd   = new Date(slotStart.getTime() + duration_min * 60_000);
 
-    // Fenêtre de requête : la journée entière en heure locale (Paris) convertie en UTC
-    const timeMin = parisLocalToUtc(y!, mo!, d!, 0, 0).toISOString();
-    const timeMax = parisLocalToUtc(y!, mo!, d!, 23, 59).toISOString();
-
+    const timeMin = new Date(slotStart.getTime() - 20 * 60_000).toISOString();
+    const timeMax = new Date(slotEnd.getTime() + 20 * 60_000).toISOString();
     const res = await fetch("https://www.googleapis.com/calendar/v3/freeBusy", {
       method: "POST",
       headers: {
@@ -262,7 +260,7 @@ export async function checkSlotAvailable(
     };
     const cals = json.calendars || {};
     const busy = cals[calId]?.busy;
-    if (!Array.isArray(busy)) throw new Error("CALENDAR_UNAVAILABLE");
+    if (!Array.isArray(busy) || "errors" in (cals[calId] ?? {})) throw new Error("CALENDAR_UNAVAILABLE");
 
     const BUFFER_MS = 20 * 60_000; // 20 min marge trajet
     const slotStartMs = slotStart.getTime();
