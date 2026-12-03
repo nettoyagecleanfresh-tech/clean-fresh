@@ -116,7 +116,6 @@ export function HomeHeroMedia() {
           className={playingFile === format.video ? "opacity-100" : "opacity-0"}
         />
       )}
-      <div aria-hidden="true" className="home-hero-shade" />
       {format && (playingFile === format.video || offerPlay) && (
         <button type="button" onClick={() => {
           setUserWantsMotion(offerPlay);

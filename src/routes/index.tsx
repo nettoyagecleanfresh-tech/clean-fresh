@@ -313,26 +313,24 @@ function CityLinks({ cities }: { cities: string[] }) {
 function Index() {
   return (
     <div className="pb-16 lg:pb-0">
-      <section className="home-hero relative isolate flex flex-col overflow-hidden lg:min-h-[60vh]">
-        <HomeHeroMedia />
+      <section className="home-hero" aria-labelledby="home-hero-title">
+        <div className="home-hero-inner">
+          <div className="home-hero-intro">
+            <h1 id="home-hero-title" className="text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.08] tracking-tight text-white">
+              Entreprise de nettoyage à Toulouse
+            </h1>
+            <p className="mx-auto mt-2 max-w-3xl text-sm leading-relaxed text-slate-100 sm:text-base">
+              Demandez un devis confidentiel pour un <Link to="/nettoyage-diogene-toulouse" className="underline underline-offset-4">nettoyage Diogène</Link> ou la <Link to="/nettoyage-extreme-toulouse" className="underline underline-offset-4">remise en état d’un logement insalubre</Link>. Pour vos textiles et votre intérieur auto, réservez en ligne.
+            </p>
+          </div>
 
-        <div className="home-hero-content relative flex-1 flex items-center">
-          <div className="mx-auto w-full max-w-6xl px-4 py-4 md:py-8 lg:py-12 flex flex-col lg:flex-row items-center justify-between gap-10">
+          <HomeHeroMedia />
+
+          <div className="mt-4 flex flex-col items-center justify-between gap-5 lg:flex-row lg:items-end lg:gap-10">
             <div className="w-full flex-1 max-w-3xl text-center md:mr-auto md:max-w-[37rem] md:text-left xl:max-w-[42rem]">
-              <div className="home-hero-intro">
                 <span className="home-hero-local inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white mx-auto md:mx-0 mb-4 md:mb-0">
                   <MapPin className="size-3" /> Toulouse & Haute-Garonne
                 </span>
-
-                <h1 className="mt-3 text-3xl font-bold leading-[1.1] tracking-tight text-white md:mt-6 md:text-5xl lg:text-6xl">
-                  Entreprise de nettoyage à Toulouse
-                </h1>
-
-                <p className="mt-3 text-sm text-white/95 leading-relaxed font-medium md:mt-4 md:text-lg">
-                  Demandez un devis confidentiel pour un <Link to="/nettoyage-diogene-toulouse" className="underline underline-offset-4">nettoyage Diogène</Link> ou la <Link to="/nettoyage-extreme-toulouse" className="underline underline-offset-4">remise en état d’un logement insalubre</Link>. Pour vos textiles et votre intérieur auto, réservez en ligne.
-                </p>
-              </div>
-
               <div className="hidden md:flex mt-6 flex-wrap gap-4 text-sm text-white/90 font-medium">
                 <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> Plus de 500 interventions réalisées</span>
                 <span className="inline-flex items-center gap-1.5"><Clock className="size-4 text-accent" /> Devis gratuit sous 24 h</span>
