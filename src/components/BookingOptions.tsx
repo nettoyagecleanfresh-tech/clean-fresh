@@ -30,17 +30,22 @@ export function BookingOptions({ options, selected, auto, onToggle }: BookingOpt
         const checked = selected.includes(option.id);
         return (
           <div key={option.id} className={checked ? "bg-primary/5" : undefined}>
-            <label className="flex cursor-pointer items-start gap-3 px-4 pt-3 pb-0.5">
+            <label className="flex cursor-pointer items-center gap-2 px-4 pt-2 pb-0.5">
               <input
                 type="checkbox"
                 checked={checked}
                 onChange={() => onToggle(option.id)}
-                className="mt-0.5 size-5 shrink-0 cursor-pointer accent-primary"
+                className="size-5 shrink-0 cursor-pointer accent-primary"
               />
+              {option.icon && (
+                <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-xl transition-colors sm:size-10 ${checked ? "bg-primary text-white" : "bg-primary/10 text-primary"}`}>
+                  {option.icon}
+                </span>
+              )}
               <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{option.name}</span>
               <span className="shrink-0 whitespace-nowrap text-sm font-bold text-primary">+{option.price} €</span>
             </label>
-            <div className="pr-4 pb-2 pl-12">
+            <div className={`pr-4 pb-2 ${option.icon ? "pl-21 sm:pl-23" : "pl-11"}`}>
               <OptionDetails name={option.name} description={optionDescription(option.name, option.desc, auto)} />
             </div>
           </div>

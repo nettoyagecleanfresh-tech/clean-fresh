@@ -12,7 +12,7 @@ import {
   useLocation,
 } from "@tanstack/react-router";
 import { useEffect, useState, lazy, Suspense, type ReactNode } from "react";
-import { Home, CalendarCheck, Sofa, Sparkles, Phone, MessageCircle } from "lucide-react";
+import { Home, CalendarCheck, Sofa, Sparkles, Phone } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -211,12 +211,15 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
   const [loadChatbot, setLoadChatbot] = useState(false);
-  const [helpRequest, setHelpRequest] = useState(0);
-  useEffect(() => {
-    const openHelp = () => { setLoadChatbot(true); setHelpRequest(value => value + 1); };
-    window.addEventListener('cleanfresh:open-help', openHelp);
-    return () => window.removeEventListener('cleanfresh:open-help', openHelp);
-  }, []);
+  const [chatOpen, setChatOpen] = useState(false);
+  useEffect(() => { setChatOpen(false); }, [location.pathname]);
+  const toggleHelp = () => {
+    setLoadChatbot(true);
+    setChatOpen(open => !open);
+  };
+  const inBooking = /^\/reserver\/?$/.test(location.pathname);
+  const managementPage = /^\/(annuler|upsell|envoyer-avis)(\/|$)/.test(location.pathname);
+  const tabletHelpOnly = inBooking || /^\/(annuler|upsell)(\/|$)/.test(location.pathname);
 
   // The router owns scroll restoration, including Back and hash navigation.
 
@@ -224,7 +227,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col overflow-x-clip w-full">
-        <div className="sticky top-0 z-50">
+        <div className="sticky top-0 z-50" data-home-header={location.pathname === "/" || undefined}>
           {!location.pathname.startsWith("/reserver") && <TopBanner />}
           <Header />
         </div>
@@ -234,15 +237,17 @@ function RootComponent() {
         </main>
         <Footer />
       </div>
-      <StickyCallCta />
-      {loadChatbot && !/^\/(reserver|annuler|upsell)(\/|$)/.test(location.pathname) ? (
-        <Suspense fallback={null}>
-          <Chatbot openRequest={helpRequest} />
-        </Suspense>
-      ) : null}
-      {!loadChatbot && !/^\/(reserver|annuler|upsell)(\/|$)/.test(location.pathname) && <button type="button" aria-label="Ouvrir l’assistant Clean&Fresh" aria-haspopup="dialog" onClick={() => { setLoadChatbot(true); setHelpRequest(value => value + 1); }} className="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-full bg-primary px-5 py-4 font-bold text-white shadow-lg lg:inline-flex"><MessageCircle className="size-5" /> Aide</button>}
+      <StickyCallCta helpOpen={chatOpen} onHelp={toggleHelp} />
+      {loadChatbot && (
+        <div className={tabletHelpOnly ? "hidden min-[600px]:block" : undefined}>
+          <Suspense fallback={chatOpen ? <p role="status" className="fixed right-3 bottom-[calc(var(--site-actions-height)+0.5rem)] z-[65] rounded-xl border bg-background px-4 py-3 text-sm shadow-lg">Ouverture de l’assistant…</p> : null}>
+            <Chatbot open={chatOpen} onClose={() => setChatOpen(false)} inBooking={inBooking} managementPage={managementPage} />
+          </Suspense>
+        </div>
+      )}
       <ConversionTracking />
       <AudienceConsent />
+      <div aria-hidden="true" className="h-[var(--site-actions-height)]" />
       <Analytics beforeSend={sanitizeAnalyticsEvent} />
       <SpeedInsights beforeSend={sanitizeAnalyticsEvent} />
     </QueryClientProvider>

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from '@tanstack/react-router';
+import { analyticsDevice } from '@/lib/analyticsPolicy';
 import { conversionMetric } from '@/lib/conversionMetrics';
 
 export function ConversionTracking() {
@@ -13,8 +14,9 @@ export function ConversionTracking() {
       const url = new URL(link.href, window.location.origin);
       const action = url.protocol === 'tel:' ? 'phone' : url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com'].includes(url.hostname) ? 'whatsapp' : url.origin !== window.location.origin ? null : /^\/(formules|reserver)\/?$/.test(url.pathname) ? 'booking' : /^\/contactez-nous\/?$/.test(url.pathname) ? 'quote' : null;
       if (!action) return;
-      const value = link.dataset.conversionLocation;
-      const placement = value === 'home_choices' || value === 'service_proof' || value === 'mobile_sticky' || value === 'service_hero' ? value : 'site';
+      const source = link.dataset.conversionLocation;
+      const value = source === 'sticky_actions' && analyticsDevice() === 'mobile' ? 'mobile_sticky' : source;
+      const placement = value === 'home_choices' || value === 'service_proof' || value === 'mobile_sticky' || value === 'sticky_actions' || value === 'service_hero' ? value : 'site';
       const page = pathname === '/' ? 'home' : pathname.startsWith('/nettoyage-') ? 'service' : /^\/(formules|reserver)$/.test(pathname) ? 'booking' : pathname === '/contactez-nous' ? 'quote' : 'other';
       conversionMetric('conversion_cta', { action, placement, page });
     };

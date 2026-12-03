@@ -4,7 +4,7 @@ import { analyticsDevice, customerAnalyticsAllowed } from './analyticsPolicy';
 import { claimConfirmedMetric } from './metricDeduplication';
 
 type ConversionEvent = 'conversion_cta' | 'quote_started' | 'quote_error';
-type ConversionDetails = { action?: 'booking' | 'quote' | 'phone' | 'whatsapp'; placement?: 'home_choices' | 'service_proof' | 'mobile_sticky' | 'service_hero' | 'site'; page?: 'home' | 'service' | 'booking' | 'quote' | 'other'; has_photos?: boolean };
+type ConversionDetails = { action?: 'booking' | 'quote' | 'phone' | 'whatsapp'; placement?: 'home_choices' | 'service_proof' | 'mobile_sticky' | 'sticky_actions' | 'service_hero' | 'site'; page?: 'home' | 'service' | 'booking' | 'quote' | 'other'; has_photos?: boolean };
 
 /** Fixed labels only. No names, addresses, phone numbers, filenames or free text. */
 export function conversionMetric(event: ConversionEvent, details: ConversionDetails = {}) {

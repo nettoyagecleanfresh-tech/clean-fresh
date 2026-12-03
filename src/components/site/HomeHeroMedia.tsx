@@ -1,80 +1,134 @@
 import { useEffect, useRef, useState } from "react";
-import heroMobile from "@/assets/salon-vapeur-mobile.webp";
-import heroPoster from "@/assets/accueil-nettoyage-3d.webp";
-import heroVideo from "@/assets/accueil-nettoyage-3d.mp4";
+import desktopPoster from "@/assets/accueil-nettoyage-3d.webp";
+import desktopVideo from "@/assets/accueil-nettoyage-3d.mp4";
+import tabletPoster from "@/assets/accueil-tablette.webp";
+import tabletVideo from "@/assets/accueil-tablette.mp4";
+import phonePoster from "@/assets/accueil-mobile.webp";
+import phoneVideo from "@/assets/accueil-mobile.mp4";
+import landscapePoster from "@/assets/accueil-mobile-paysage.webp";
+import landscapeVideo from "@/assets/accueil-mobile-paysage.mp4";
 
-// Include small portrait tablets while keeping landscape phones on the mobile photo.
-const largeScreen = "(min-width: 600px) and (min-height: 600px), (min-width: 768px) and (hover: hover) and (pointer: fine)";
+const desktop = { poster: desktopPoster, video: desktopVideo, width: 1600, height: 760 };
+const renditions = [
+  { media: "(orientation: landscape) and (max-width: 1000px) and (max-height: 500px)", poster: landscapePoster, video: landscapeVideo, width: 960, height: 456 },
+  { media: "(max-width: 599px)", poster: phonePoster, video: phoneVideo, width: 768, height: 768 },
+  { media: "(max-width: 1199px), (any-pointer: coarse) and (max-width: 1440px) and (max-aspect-ratio: 3/2)", poster: tabletPoster, video: tabletVideo, width: 1088, height: 816 },
+] as const;
 
-function HeroVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [hasFrame, setHasFrame] = useState(false);
-  const [paused, setPaused] = useState(false);
+export function HomeHeroMedia() {
+  const frame = useRef<HTMLDivElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const resumeTime = useRef(0);
+  const [format, setFormat] = useState<typeof desktop | null>(null);
+  const [visible, setVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [userWantsMotion, setUserWantsMotion] = useState<boolean | null>(null);
+  const [playingFile, setPlayingFile] = useState("");
+  const [blockedFile, setBlockedFile] = useState("");
+  const shouldPlay = userWantsMotion ?? !reducedMotion;
 
   useEffect(() => {
-    const video = ref.current;
+    const queries = renditions.map(item => window.matchMedia(item.media));
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let selected: typeof desktop | null = null;
+    const selectFormat = () => {
+      const match = renditions[queries.findIndex(query => query.matches)] ?? desktop;
+      if (match === selected) return;
+      // All edits have the same timeline. Keep the current cleaning stroke on rotation.
+      const current = player.current;
+      if (current && current.readyState >= 2) resumeTime.current = current.currentTime;
+      selected = match;
+      setFormat(match);
+    };
+    const updateMotion = () => setReducedMotion(motion.matches);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false));
+    if (frame.current) observer.observe(frame.current);
+    selectFormat();
+    updateMotion();
+    queries.forEach(query => query.addEventListener("change", selectFormat));
+    motion.addEventListener("change", updateMotion);
+    return () => {
+      observer.disconnect();
+      queries.forEach(query => query.removeEventListener("change", selectFormat));
+      motion.removeEventListener("change", updateMotion);
+    };
+  }, []);
+
+  function play(video: HTMLVideoElement) {
+    video.defaultMuted = true;
+    video.muted = true;
+    void video.play().catch((error: DOMException) => {
+      if (player.current === video && error.name === "NotAllowedError") {
+        setBlockedFile(video.getAttribute("src") ?? "");
+      }
+    });
+  }
+
+  useEffect(() => {
+    const video = player.current;
     if (!video) return;
-    let visible = false;
+    let layoutFrame = 0;
     const update = () => {
-      if (visible && !document.hidden && !paused) {
-        void video.play().catch(() => { /* The poster stays visible if autoplay is blocked. */ });
+      if (visible && !document.hidden && shouldPlay) {
+        if (video.paused) play(video);
       } else {
         video.pause();
       }
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? false;
-      update();
-    });
-    observer.observe(video);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
+    const afterLayout = () => {
+      cancelAnimationFrame(layoutFrame);
+      layoutFrame = requestAnimationFrame(update);
     };
-  }, [paused]);
+    update();
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("pageshow", update);
+    window.addEventListener("resize", afterLayout);
+    video.addEventListener("canplay", update);
+    return () => {
+      cancelAnimationFrame(layoutFrame);
+      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("pageshow", update);
+      window.removeEventListener("resize", afterLayout);
+      video.removeEventListener("canplay", update);
+    };
+  }, [format, shouldPlay, visible]);
 
+  const offerPlay = !shouldPlay || blockedFile === format?.video;
   return (
-    <>
-      <video ref={ref} src={heroVideo} muted playsInline loop preload="none" disablePictureInPicture
-        aria-hidden="true" tabIndex={-1} onPlaying={() => setHasFrame(true)} onError={() => setHasFrame(false)}
-        className={`pointer-events-none absolute inset-0 size-full object-cover object-[64%_50%] transition-opacity duration-500 ${hasFrame ? "opacity-100" : "opacity-0"}`}
-      />
-      {hasFrame && (
-        <button type="button" onClick={() => setPaused(!paused)}
-          className="absolute right-4 top-4 z-10 rounded-full border border-white/35 bg-slate-950/65 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-950/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          {paused ? "Animer le fond" : "Figer le fond"}
+    <div ref={frame} className="home-hero-media">
+      <picture aria-hidden="true">
+        {renditions.map(item => (
+          <source key={item.video} media={item.media} srcSet={item.poster} width={item.width} height={item.height} />
+        ))}
+        <img src={desktop.poster} width={desktop.width} height={desktop.height} alt="" fetchPriority="high" />
+      </picture>
+      {format && (
+        <video key={format.video} ref={player} src={format.video} poster={format.poster} muted playsInline
+          autoPlay={visible && shouldPlay} loop preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1}
+          onLoadedMetadata={event => {
+            const video = event.currentTarget;
+            if (resumeTime.current > 0 && Number.isFinite(video.duration)) {
+              video.currentTime = Math.min(resumeTime.current, Math.max(0, video.duration - 0.04));
+            }
+          }}
+          onPlaying={() => { setPlayingFile(format.video); setBlockedFile(""); }}
+          onError={() => setPlayingFile("")}
+          className={playingFile === format.video ? "opacity-100" : "opacity-0"}
+        />
+      )}
+      <div aria-hidden="true" className="home-hero-shade" />
+      {format && (playingFile === format.video || offerPlay) && (
+        <button type="button" onClick={() => {
+          setUserWantsMotion(offerPlay);
+          const video = player.current;
+          if (!video) return;
+          if (offerPlay) play(video);
+          else video.pause();
+        }}
+          className="absolute right-3 top-3 z-10 rounded-full border border-white/35 bg-slate-950/70 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-950/90 focus-visible:outline-2 focus-visible:outline-white sm:right-4 sm:top-4">
+          {offerPlay ? "Animer le fond" : "Figer le fond"}
         </button>
       )}
-    </>
-  );
-}
-
-export function HomeHeroMedia() {
-  const [animate, setAnimate] = useState(false);
-  useEffect(() => {
-    const screen = window.matchMedia(largeScreen);
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const update = () => setAnimate(screen.matches && !motion.matches && !connection?.saveData);
-    update();
-    screen.addEventListener("change", update);
-    motion.addEventListener("change", update);
-    return () => {
-      screen.removeEventListener("change", update);
-      motion.removeEventListener("change", update);
-    };
-  }, []);
-
-  return (
-    <>
-      <picture aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <source media={largeScreen} srcSet={heroPoster} width={1440} height={688} />
-        <img src={heroMobile} alt="" width={736} height={920} fetchPriority="high"
-          className="block size-full object-cover object-[45%_55%] sm:object-[64%_50%]" />
-      </picture>
-      {animate && <HeroVideo />}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,14,19,0.58),rgba(8,14,19,0.49)_55%,rgba(8,14,19,0.62))] md:bg-[linear-gradient(95deg,rgba(5,20,38,0.88)_0%,rgba(5,24,44,0.79)_30%,rgba(5,23,42,0.47)_52%,rgba(4,21,36,0.06)_78%)]" />
-    </>
+    </div>
   );
 }

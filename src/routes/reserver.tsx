@@ -100,6 +100,7 @@ const FORMULE_IMAGES: Record<string, Record<string, string>> = {
 // ─── BARRE D'ÉTAPES ──────────────────────────────────────────────────────────
 
 const STEP_LABELS = ["FORMULE", "OPTIONS", "CRÉNEAU", "CONFIRMATION"];
+const mobileCheckoutClass = "bottom-[var(--site-actions-height,0px)] z-40 flex flex-col gap-2 border-t border-border/60 bg-white px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] lg:hidden max-[600px]:fixed max-[600px]:inset-x-0 max-[600px]:pb-[max(0.75rem,env(safe-area-inset-bottom))] min-[600px]:[@media(min-height:36rem)]:sticky min-[600px]:group-has-[#booking-form_input:focus]/booking:static";
 
 function StepBar({ current }: { current: number }) {
   return (
@@ -169,7 +170,7 @@ function Sidebar({
     "";
 
   return (
-    <aside className="sticky top-24 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] hidden lg:block max-h-[calc(100vh-8rem)] overflow-y-auto">
+    <aside className="sticky top-24 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] hidden lg:block max-h-[calc(100dvh-7rem-var(--site-actions-height,0px))] overflow-y-auto [@media(max-height:36rem)]:static [@media(max-height:36rem)]:max-h-none">
       <h2 className="text-lg font-bold">Votre réservation</h2>
 
       <div className="mt-4 border-t border-border pt-4 space-y-3">
@@ -636,7 +637,7 @@ function ReserverPage() {
 
     return (
       <div className="min-h-screen bg-[#f9f9f7] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full text-center">
+        <div id="booking-start" tabIndex={-1} className="max-w-md w-full scroll-mt-24 text-center">
           <div className="flex size-20 items-center justify-center rounded-full bg-primary/10 text-primary mx-auto">
             <CheckCircle2 className="size-10" />
           </div>
@@ -738,7 +739,7 @@ function ReserverPage() {
   }
 
   return (
-    <div className="min-h-screen touch-pan-y bg-[#f9f9f7] pb-40 lg:pb-0">
+    <div className="group/booking min-h-screen touch-pan-y bg-[#f9f9f7] max-[600px]:pb-40">
 
       {/* Top bar */}
       <div className="border-b border-border bg-background px-4 py-3 flex items-center justify-between">
@@ -762,7 +763,7 @@ function ReserverPage() {
         )}
         <StepBar current={step} />
 
-        <div id="booking-start" className={`scroll-mt-44 grid gap-8 items-start ${!showCategories && step < 4 ? "lg:grid-cols-[1fr_300px]" : "grid-cols-1"}`}>
+        <div id="booking-start" tabIndex={-1} className={`scroll-mt-44 grid gap-8 items-start ${!showCategories && step < 4 ? "lg:grid-cols-[1fr_300px]" : "grid-cols-1"}`}>
 
           {/* ── CONTENU PRINCIPAL ── */}
           <div className="relative overflow-hidden w-full">
@@ -1128,11 +1129,11 @@ function ReserverPage() {
 
       {/* ── FOOTER MOBILE — Steps 2 & 3 ── */}
       {step >= 2 && step < 4 && !showCategories && (
-        <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden border-t border-border/60 bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col gap-2">
+        <div className={mobileCheckoutClass}>
 
           {/* Récap extensible */}
           {showSummaryMobile && (
-            <div className="border-b border-border/40 pb-3 max-h-52 overflow-y-auto space-y-2 text-xs">
+            <div className="border-b border-border/40 pb-3 max-h-[min(13rem,25dvh)] overflow-y-auto space-y-2 text-xs">
               <div className="flex justify-between items-center border-b border-border/30 pb-1.5">
                 <span className="font-bold text-sm text-foreground">Votre réservation</span>
                 <button onClick={() => setShowSummaryMobile(false)} className="text-[10px] text-muted-foreground underline">Fermer</button>
@@ -1173,7 +1174,9 @@ function ReserverPage() {
           )}
 
           {/* Ligne total cliquable */}
-          <div
+          <button
+            type="button"
+            aria-expanded={showSummaryMobile}
             onClick={() => setShowSummaryMobile(!showSummaryMobile)}
             className="flex justify-between items-center cursor-pointer py-0.5"
           >
@@ -1181,7 +1184,7 @@ function ReserverPage() {
               Total {showSummaryMobile ? "▼" : "▲ voir le détail"}
             </span>
             <span className="font-bold text-primary">{total} €</span>
-          </div>
+          </button>
 
           {/* Boutons */}
           <div className="flex gap-2">
@@ -1207,7 +1210,7 @@ function ReserverPage() {
 
       {/* ── FOOTER MOBILE — Step 4 ── */}
       {step === 4 && (
-        <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden border-t border-border/60 bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col gap-2">
+        <div className={mobileCheckoutClass}>
           <div className="flex justify-between items-center text-[10px] text-muted-foreground">
             <span>💳 Paiement sur place</span>
             <span>🔓 Annulation gratuite jusqu'à 24h avant</span>

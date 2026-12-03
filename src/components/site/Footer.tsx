@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { CalendarCheck, Mail, Phone, MessageCircle, Instagram, Facebook, ChevronDown } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { CalendarCheck, Mail, Phone, Bot, Instagram, Facebook, ChevronDown } from "lucide-react";
 import { COMPANY, MENU_BATIMENT, MENU_TEXTILE } from "@/data/site";
 import { serviceIntent } from "@/lib/serviceIntent";
 
@@ -148,44 +148,47 @@ export function Footer() {
   );
 }
 
-import { useLocation } from "@tanstack/react-router";
-
-export function StickyCallCta() {
-  const location = useLocation();
-  const intent = serviceIntent(location.pathname);
-  
-  if (location.pathname === "/reserver") {
-    return null;
-  }
+export function StickyCallCta({ helpOpen, onHelp }: { helpOpen: boolean; onHelp: () => void }) {
+  const pathname = useLocation({ select: location => location.pathname });
+  const intent = serviceIntent(pathname);
+  const inBooking = /^\/reserver\/?$/.test(pathname);
+  const phoneManagement = /^\/(annuler|upsell)\/?$/.test(pathname);
+  const reserveClass = "inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-accent-gradient px-3 text-sm font-bold text-accent-foreground shadow-[var(--shadow-soft)] min-[600px]:h-11 min-[600px]:px-6";
+  const returnToBooking = () => {
+    if (helpOpen) onHelp();
+    const currentStep = document.getElementById("booking-start");
+    currentStep?.focus({ preventScroll: true });
+    currentStep?.scrollIntoView({ block: "start" });
+  };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border/60 bg-background px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
-      <div className="flex gap-2">
+    <nav aria-label="Actions rapides" data-checkout={inBooking || undefined} className="site-actions fixed inset-x-0 bottom-0 z-50 border-t border-border/70 bg-background shadow-[0_-3px_15px_rgba(15,35,60,0.07)]">
+      <div className="mx-auto flex justify-center gap-2 min-[600px]:gap-3">
         <a
           href={COMPANY.phoneHref}
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary-gradient text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)]"
+          data-conversion-location="sticky_actions"
+          className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary-gradient px-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] min-[600px]:h-11 min-[600px]:flex-none min-[600px]:px-6"
         >
-          <Phone className="size-4" /><span className="sm:hidden">Appeler</span><span className="hidden sm:inline">{COMPANY.phone}</span>
+          <Phone aria-hidden="true" className="size-4" /><span className="min-[600px]:hidden">Appeler</span><span className="hidden min-[600px]:inline">{COMPANY.phone}</span>
         </a>
-        {intent.kind === 'quote' ? <Link
-          to="/contactez-nous"
-          search={{ service: intent.service }}
-          data-conversion-location="mobile_sticky"
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent-gradient px-3 text-sm font-bold text-accent-foreground shadow-[var(--shadow-soft)]"
-        >
-          <Mail className="size-4" /> Mon devis
-        </Link> : <Link
-          to="/formules"
-          search={{ service: intent.service }}
-          data-conversion-location="mobile_sticky"
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent-gradient px-3 text-sm font-bold text-accent-foreground shadow-[var(--shadow-soft)]"
-        >
-          <CalendarCheck className="size-4" /> Je réserve
-        </Link>}
-        {!/^\/(annuler|upsell)(\/|$)/.test(location.pathname) && <button id="mobile-help-trigger" type="button" onClick={() => window.dispatchEvent(new Event('cleanfresh:open-help'))} aria-label="Ouvrir l’assistant Clean&Fresh" aria-haspopup="dialog" className="inline-flex h-12 flex-col items-center justify-center rounded-xl border border-primary/20 px-3 text-xs font-semibold text-primary">
-          <MessageCircle className="size-4" /> Aide
-        </button>}
+        {inBooking ? (
+          <button type="button" className={reserveClass} onClick={returnToBooking}>
+            <CalendarCheck aria-hidden="true" className="size-4" /> Ma réservation
+          </button>
+        ) : (
+          <>
+            {intent.kind === "quote" && <Link to="/contactez-nous" search={{ service: intent.service }} data-conversion-location="sticky_actions" className={reserveClass}>
+              <Mail aria-hidden="true" className="size-4" /> Mon devis
+            </Link>}
+            <Link to="/formules" search={intent.kind === "booking" ? { service: intent.service } : {}} data-conversion-location="sticky_actions" className={intent.kind === "quote" ? reserveClass + " hidden min-[600px]:inline-flex" : reserveClass}>
+              <CalendarCheck aria-hidden="true" className="size-4" /> Je réserve
+            </Link>
+          </>
+        )}
+        <button id="site-help-trigger" type="button" onClick={onHelp} aria-label={helpOpen ? "Fermer l’assistant Clean&Fresh" : "Ouvrir l’assistant Clean&Fresh"} aria-haspopup="dialog" aria-expanded={helpOpen} aria-controls={helpOpen ? "cleanfresh-chat" : undefined} className={`${phoneManagement ? "hidden min-[600px]:inline-flex" : "inline-flex"} h-12 flex-col items-center justify-center gap-0.5 rounded-xl border border-primary/25 px-3 text-xs font-semibold text-primary hover:bg-primary/5 min-[600px]:h-11 min-[600px]:flex-row min-[600px]:gap-2 min-[600px]:px-5 min-[600px]:text-sm`}>
+          <Bot aria-hidden="true" className="size-5" /> Aide
+        </button>
       </div>
-    </div>
+    </nav>
   );
 }
