@@ -19,7 +19,7 @@ export function AudienceConsent() {
   };
   if (!ready || !publicAnalyticsPath(pathname)) return null;
   return <>
-    <div className="bg-background px-4 py-3 text-center text-xs">
+    <div className={`bg-background px-4 py-3 text-center text-xs ${pathname === '/' ? 'lg:hidden' : ''}`}>
       <button type="button" onClick={() => setOpen(true)} className="min-h-11 underline underline-offset-4">Gérer mes cookies de mesure d’audience</button>
     </div>
     {open && <section role="region" aria-label="Choix des cookies de mesure d’audience" className="fixed inset-x-3 bottom-[calc(3.75rem+max(0.5rem,env(safe-area-inset-bottom)))] z-[60] mx-auto max-w-[320px] rounded-xl border border-slate-200 bg-white p-2.5 text-slate-800 shadow-[0_8px_32px_rgba(15,23,42,0.12)] lg:inset-x-auto lg:bottom-5 lg:left-5 lg:mx-0 lg:w-[300px]">

@@ -1,8 +1,9 @@
+import { AutoPowerConfirmation } from "@/components/site/AutoPowerConfirmation";
 import { AutoPreparation } from "@/components/site/AutoPreparation";
 import { DesktopPriceSummary } from "@/components/site/DesktopPriceSummary";
 import { useBookingMetrics, bookingMetric, bookingConfirmedMetric } from "@/lib/bookingMetrics";
 import { analyticsTestMode } from "@/lib/analyticsPolicy";
-import { optionDescription } from "@/data/optionDescriptions";
+import { BookingOptions, OptionDetails } from "@/components/BookingOptions";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
@@ -291,7 +292,7 @@ function ReserverPage() {
   }, []);
 
   const [form, setForm] = useState({ name: "", phone: "", email: "", street: "", zip: "", city: "" });
-  const [autoAccess, setAutoAccess] = useState({ electricity: "", water: "" });
+  const [electricityConfirmed, setElectricityConfirmed] = useState(false);
   const hasAuto = service?.id === "auto" || formule?.id === "cuir-auto" || cart.some(item => item.service.id === "auto" || item.formule.id === "cuir-auto");
   const [bookingError, setBookingError] = useState("");
   const [emailSent, setEmailSent] = useState(false);
@@ -431,7 +432,7 @@ function ReserverPage() {
     e.preventDefault();
     if (submitting) return;
     if (!formule || !selectedDate || !selectedTime || !service) return;
-    if (hasAuto && (!autoAccess.electricity || !autoAccess.water)) return;
+    if (hasAuto && !electricityConfirmed) return;
     setBookingError("");
     setSubmitting(true);
 
@@ -496,7 +497,7 @@ function ReserverPage() {
           client_street: form.street,
           client_zip:   form.zip,
           client_city:  form.city,
-          auto_access: hasAuto ? { electricity: autoAccess.electricity === "yes", water: autoAccess.water === "yes" } : undefined,
+          auto_access: hasAuto ? { electricity: electricityConfirmed } : undefined,
           cancel_token: cancelToken,
           gcal_event_id: preGeneratedGcalId,
           analytics_test: analyticsTestMode(),
@@ -899,51 +900,31 @@ function ReserverPage() {
                 </div>
                 <DesktopPriceSummary service={service} formule={formule} optionsTotal={currentOptTotal} />
                 {["chaises-6", "cuir-chaises-6"].includes(formule.id) && (
-                  <div className="mb-4 rounded-2xl border border-border bg-card p-5">
-                    <label htmlFor="additional-chairs" className="block font-semibold text-sm">Chaises supplémentaires — +15 € / chaise</label>
-                    <p className="mt-1 text-xs text-muted-foreground">En complément du lot de 6. Le montant et la durée se mettent à jour automatiquement.</p>
-                    <Input id="additional-chairs" type="number" min={0} max={100} step={1}
-                      className="mt-3 w-24" value={formule.additionalChairs ?? 0}
-                      onChange={(event) => {
-                        const count = Number(event.target.value);
-                        if (!Number.isSafeInteger(count) || count < 0 || count > 100) return;
-                        const base = service.formules.find(f => f.id === formule.id)!;
-                        setFormule(withAdditionalChairs(base, count));
-                        setSelectedTime(null);
-                      }} />
+                  <div className="mb-3 rounded-2xl border border-border bg-card px-4 py-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <label htmlFor="additional-chairs" className="text-sm font-semibold">Chaises supplémentaires · +15 € / chaise</label>
+                      <Input id="additional-chairs" type="number" min={0} max={100} step={1}
+                        className="w-20 shrink-0" value={formule.additionalChairs ?? 0}
+                        onChange={(event) => {
+                          const count = Number(event.target.value);
+                          if (!Number.isSafeInteger(count) || count < 0 || count > 100) return;
+                          const base = service.formules.find(f => f.id === formule.id)!;
+                          setFormule(withAdditionalChairs(base, count));
+                          setSelectedTime(null);
+                        }} />
+                    </div>
+                    <OptionDetails name="Chaises supplémentaires" description="En complément du lot de 6. Le montant et la durée se mettent à jour automatiquement." />
                   </div>
                 )}
-                <div className="divide-y divide-border rounded-2xl border border-border bg-card overflow-hidden">
-                  {formule.options.map(opt => {
-                    const checked = selectedOptions.includes(opt.id);
-                    return (
-                      <label key={opt.id} className={`flex cursor-pointer items-start gap-4 px-5 py-4 transition-colors hover:bg-secondary/40 ${checked ? "bg-primary/5" : ""}`}>
-                        <div className={`mt-2 flex size-5 shrink-0 items-center justify-center rounded border-2 transition-colors ${checked ? "border-primary bg-primary" : "border-border bg-background"}`}>
-                          {checked && <Check className="size-3 text-primary-foreground" />}
-                        </div>
-                        <input type="checkbox" className="sr-only" checked={checked} onChange={() => toggleOption(opt.id)} />
-                        
-                        <div className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-colors ${checked ? "bg-primary text-white" : "bg-primary/10 text-primary"}`}>
-                          {opt.icon}
-                        </div>
-
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-semibold text-sm">{opt.name}</span>
-                            {opt.popular && (
-                              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">Populaire</span>
-                            )}
-                          </div>
-                          <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">{optionDescription(opt.name, opt.desc, service?.id === "auto" || formule?.id === "cuir-auto")}</p>
-                        </div>
-                        <span className="shrink-0 font-bold text-sm text-primary mt-1">+{opt.price} €</span>
-                      </label>
-                    );
-                  })}
-                </div>
+                <BookingOptions
+                  options={formule.options}
+                  selected={selectedOptions}
+                  auto={service.id === "auto" || formule.id === "cuir-auto"}
+                  onToggle={toggleOption}
+                />
                 <div className="mt-4 flex items-start gap-2 rounded-xl border border-border bg-card px-4 py-3">
                   <Info className="size-4 shrink-0 text-muted-foreground mt-0.5" />
-                  <p className="text-xs text-muted-foreground">Les options sont facultatives et peuvent être ajustées avec votre accord le jour de l’intervention. Anti-odeur : odeurs incrustées. Enzymatique : résidus organiques (urine, vomi). En cas de doute, nous vous conseillons avant tout supplément.</p>
+                  <p className="text-xs text-muted-foreground">Toutes les options sont facultatives. Tout supplément le jour de l’intervention nécessite votre accord.</p>
                 </div>
               </>
             )}
@@ -1067,28 +1048,7 @@ function ReserverPage() {
                   </div>
 
                   {hasAuto && (
-                    <fieldset className="rounded-2xl border border-border p-5 space-y-4">
-                      <legend className="px-2 text-sm font-semibold">Accès pour le nettoyage auto</legend>
-                      {([
-                        ["electricity", "Une prise électrique est-elle disponible à moins de 60 m du véhicule ?"],
-                        ["water", "Un accès à l’eau est-il disponible à proximité du véhicule ?"],
-                      ] as const).map(([key, question]) => (
-                        <fieldset key={key}>
-                          <legend className="text-sm font-semibold">{question} *</legend>
-                          <div className="mt-2 flex gap-6">
-                            {([['yes', 'Oui'], ['no', 'Non']] as const).map(([value, label]) => (
-                              <label key={value} className="flex items-center gap-2 py-2 text-sm">
-                                <input type="radio" name={`auto-${key}`} value={value} required
-                                  checked={autoAccess[key] === value}
-                                  onChange={() => setAutoAccess(previous => ({ ...previous, [key]: value }))}
-                                  className="size-4 accent-primary" />
-                                {label}
-                              </label>
-                            ))}
-                          </div>
-                        </fieldset>
-                      ))}
-                    </fieldset>
+                    <AutoPowerConfirmation checked={electricityConfirmed} onChange={setElectricityConfirmed} />
                   )}
 
                   {/* Récap final */}

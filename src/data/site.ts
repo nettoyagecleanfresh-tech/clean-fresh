@@ -3,8 +3,9 @@ export const OG_IMAGE = `${SITE_URL}/realisations/photo-02.webp`;
 export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=13567664120853672354";
 
 /** Nombre d'avis Google — à mettre à jour ici pour propager partout */
-export const GOOGLE_REVIEW_COUNT = 143;
+export const GOOGLE_REVIEW_COUNT = 145;
 export const GOOGLE_REVIEW_RATING = 4.9;
+export const GOOGLE_REVIEW_RATING_FR = GOOGLE_REVIEW_RATING.toLocaleString("fr-FR");
 
 export const COMPANY = {
   name: "Clean&Fresh",
@@ -119,7 +120,7 @@ export const SERVICES: Service[] = [
       "Choisissez le format de votre canapé, puis les options utiles : poils d'animaux, détachage intensif, traitement anti-odeur ou anti-acariens. Le prix de la formule et des suppléments est visible avant de réserver ; le règlement s'effectue en fin de prestation.",
       "Sur les tissus compatibles, l'injection-extraction associe une solution nettoyante et l'aspiration des salissures. La fibre, les couleurs et l'étiquette d'entretien sont vérifiées au préalable. La vapeur est un complément réservé aux matières qui la supportent. Un canapé en cuir reçoit un nettoyage manuel spécifique.",
       "La galerie permet notamment de comparer le résultat sur un canapé côtelé, un convertible gris et un canapé d’angle à coussins. Une tache ancienne, une décoloration ou une usure peuvent rester visibles : nous expliquons les possibilités de traitement après diagnostic, sans promettre un résultat identique sur tous les meubles.",
-      "Préparez l'accès au canapé, retirez les objets et prévoyez de l'eau et une prise électrique. Le séchage demande généralement 2 à 4 heures, parfois davantage selon le tissu et l'aération. Les créneaux disponibles à Toulouse, Blagnac, Colomiers, Balma et alentours se consultent directement en ligne."
+      "Préparez l'accès au canapé, retirez les objets et prévoyez une prise électrique accessible. Le séchage demande généralement 2 à 4 heures, parfois davantage selon le tissu et l'aération. Les créneaux disponibles à Toulouse, Blagnac, Colomiers, Balma et alentours se consultent directement en ligne."
     ],
     treated: [
       "Canapés 2, 3, 4 et 5 places",
@@ -211,7 +212,7 @@ export const SERVICES: Service[] = [
       "La formule comprend l'injection-extraction des textiles compatibles et le traitement courant des taches et auréoles. Vous pouvez ajouter un détachage intensif, un traitement anti-odeur, anti-acariens ou enzymatique selon le besoin. Les options sélectionnées figurent dans le récapitulatif de réservation.",
       "Pour les traces d'urine ou de transpiration, précisez l'ancienneté de la tache et les produits déjà appliqués. Le traitement dépend de la fibre et de la profondeur des salissures. Les photos avant/après de matelas présentées sur cette page illustrent des résultats obtenus, sans garantir la disparition de toutes les auréoles.",
       "Un nettoyage aide à retirer les poussières et allergènes accumulés. Il ne répare pas une mousse affaissée et ne suffit pas à rendre utilisable un matelas dont l'intérieur est dégradé ou contaminé. En cas de moisissures importantes, envoyez des photos avant de réserver pour vérifier si la prestation convient.",
-      "Dégagez les côtés du lit pour permettre le retournement du matelas et prévoyez de l'eau et une prise électrique. Le séchage prend généralement 3 à 6 heures, parfois davantage selon l'épaisseur et l'aération. Réservez de préférence assez tôt pour laisser le couchage sécher complètement avant la nuit."
+      "Dégagez les côtés du lit pour permettre le retournement du matelas et prévoyez une prise électrique accessible. Le séchage prend généralement 3 à 6 heures, parfois davantage selon l'épaisseur et l'aération. Réservez de préférence assez tôt pour laisser le couchage sécher complètement avant la nuit."
     ],
     treated: [
       "Matelas enfant, une place et deux places",
@@ -348,7 +349,7 @@ export const SERVICES: Service[] = [
       },
       {
         "q": "Faut-il vous déposer le tapis ?",
-        "a": "Non, la prestation est réalisée à votre adresse à Toulouse ou dans l'agglomération. Dégagez le tapis, prévoyez un accès à l'eau et à l'électricité et signalez un sol fragile pour préparer l'installation."
+        "a": "Non, la prestation est réalisée à votre adresse à Toulouse ou dans l'agglomération. Dégagez le tapis, prévoyez une prise électrique accessible et signalez un sol fragile pour préparer l'installation."
       }
     ],
   },
@@ -373,7 +374,7 @@ export const SERVICES: Service[] = [
       "Nous intervenons aussi dans l’agglomération toulousaine. Nous avons notamment nettoyé un intérieur de voiture à Colomiers en septembre 2026 et un autre à Tournefeuille en octobre 2026.",
       "Les sièges en tissu compatibles sont traités par injection-extraction. Le cuir bénéficie d'un nettoyage manuel adapté, avec un soin nourrissant proposé en option. La formule de nettoyage des sièges ne comprend pas de réparation des coutures, de recoloration ni de restauration des revêtements usés.",
       "Avant une vente, après des trajets avec des animaux ou pour entretenir l'habitacle, choisissez le pack selon les zones à nettoyer. Une odeur de tabac ou d'urine peut avoir plusieurs sources : le traitement complète le nettoyage des surfaces accessibles et son efficacité dépend de l'état des matériaux.",
-      "Avant notre arrivée, videz entièrement l’habitacle et le coffre de vos effets personnels. Prévoyez un accès à l’eau et une prise électrique disponible à moins de 60 m du véhicule. Signalez un SUV, un utilitaire ou un état particulièrement encrassé pour une estimation adaptée. Après un shampouinage, laissez les textiles sécher complètement avant utilisation."
+      "Avant notre arrivée, videz entièrement l’habitacle et le coffre de vos effets personnels. Une prise électrique à moins de 60 m du véhicule est indispensable. Signalez un SUV, un utilitaire ou un état particulièrement encrassé pour une estimation adaptée. Après un shampouinage, laissez les textiles sécher complètement avant utilisation."
     ],
     treated: [
       "Habitacle et coffre : aspiration selon le pack",
@@ -421,7 +422,7 @@ export const SERVICES: Service[] = [
       },
       {
         "q": "Que faut-il prévoir pour un nettoyage auto à domicile ?",
-        "a": "Prévoyez un stationnement autorisé, assez de place pour ouvrir les portes, un accès à l’eau et une prise électrique à moins de 60 mètres du véhicule. Avant notre arrivée, retirez tous vos effets personnels de l’habitacle et du coffre."
+        "a": "Prévoyez un stationnement autorisé, assez de place pour ouvrir les portes et une prise électrique à moins de 60 mètres du véhicule. Avant notre arrivée, retirez tous vos effets personnels de l’habitacle et du coffre."
       },
       {
         "q": "Le traitement anti-odeur enlève-t-il toujours le tabac ou les odeurs d'animaux ?",
@@ -519,7 +520,7 @@ export const SERVICES: Service[] = [
     intro: [
       "Redonnez un aspect propre à votre terrasse, votre cour ou vos allées avec un nettoyage adapté au revêtement. Clean&Fresh intervient à Toulouse pour retirer les salissures, traces de végétaux et dépôts présents sur les sols extérieurs compatibles.",
       "Une terrasse ombragée peut accumuler des dépôts verts, tandis qu’une allée très passante retient davantage la terre et les traces d’usage. La surface visible ne suffit donc pas à fixer le tarif : les joints, la pente et l’écoulement des eaux comptent aussi. Le résultat et l’entretien à prévoir sont expliqués selon le matériau, sans promettre une protection permanente contre les mousses.",
-      "Le devis tient compte de la surface, de l'état des joints, de l'accès à l'eau et de l'évacuation des eaux de lavage. Dalles, béton, carrelage, bois ou composite ne se nettoient pas tous avec la même pression ni les mêmes produits.",
+      "Le devis tient compte de la surface, de l'état des joints et de l'évacuation des eaux de lavage. Dalles, béton, carrelage, bois ou composite ne se nettoient pas tous avec la même pression ni les mêmes produits.",
       "Avant l'intervention, nous vérifions le support et choisissons une méthode appropriée. Une pression excessive peut marquer le bois, fragiliser les joints ou altérer une surface : le nettoyage haute pression n'est donc pas systématique.",
       "Un traitement complémentaire anti-mousse ou hydrofuge peut être étudié selon le matériau et sera précisé dans le devis. Sa durée d'action dépend de l'exposition, de l'humidité et de l'entretien ; le nettoyage ne répare pas les dalles fissurées ni les joints abîmés.",
       "Envoyez des photos d'ensemble et des zones les plus marquées pour une estimation à Toulouse, Muret, Cugnaux, Tournefeuille ou alentours. Dégagez le mobilier et signalez les plantations, prises ou équipements à protéger."
@@ -537,7 +538,7 @@ export const SERVICES: Service[] = [
       "Traces de terre et de végétaux",
       "Salissures incrustées dans les joints",
     ],
-    priceNote: "Pour chiffrer votre terrasse, indiquez sa surface approximative, son revêtement (bois, pierre ou carrelage) et l’accès à un point d’eau.",
+    priceNote: "Pour chiffrer votre terrasse, indiquez sa surface approximative et son revêtement (bois, pierre ou carrelage).",
     method: [
       "Diagnostic du revêtement, des joints, des accès et de l'évacuation des eaux.",
       "Protection des abords et préparation des zones à nettoyer.",
@@ -546,7 +547,7 @@ export const SERVICES: Service[] = [
     ],
     faq: [
       { q: "Peut-on nettoyer une terrasse en bois sans l’abîmer ?", a: "La méthode dépend de l’essence, de la finition et de l’état des lames. Une haute pression mal adaptée peut marquer le bois : le support est examiné avant de confirmer la prestation. Le nettoyage ne remplace pas un ponçage ou une remise en état des lames." },
-      { q: "Que faut-il préciser pour le nettoyage d’une allée ou d’une cour ?", a: "Indiquez la surface approximative, le matériau, les accès, la présence d’un point d’eau et l’endroit où les eaux de lavage peuvent s’écouler. Ajoutez une vue d’ensemble et une photo des zones les plus encrassées." },
+      { q: "Que faut-il préciser pour le nettoyage d’une allée ou d’une cour ?", a: "Indiquez la surface approximative, le matériau, les accès et l’endroit où les eaux de lavage peuvent s’écouler. Ajoutez une vue d’ensemble et une photo des zones les plus encrassées." },
       {
         "q": "Combien coûte le nettoyage d'une terrasse à Toulouse ?",
         "a": "Le tarif est établi sur devis selon la surface, le matériau, l'état, l'accès et les traitements éventuels. Des photos d'ensemble permettent de préparer une estimation gratuite sous 24 h."
@@ -565,7 +566,7 @@ export const SERVICES: Service[] = [
       },
       {
         "q": "Comment préparer la terrasse avant votre venue ?",
-        "a": "Retirez le mobilier et les objets, rendez l'accès à l'eau disponible et indiquez les surfaces ou équipements fragiles. La possibilité d'évacuer les eaux de lavage est vérifiée avant confirmation."
+        "a": "Retirez le mobilier et les objets, puis indiquez les surfaces ou équipements fragiles. La possibilité d'évacuer les eaux de lavage est vérifiée avant confirmation."
       }
     ],
   },
@@ -588,7 +589,7 @@ export const SERVICES: Service[] = [
       "Un grand nettoyage ponctuel vise les zones que l’entretien habituel ne suffit plus à remettre au propre : graisses de cuisine, calcaire des sanitaires ou poussières accumulées. Il se distingue d’un ménage régulier, d’un nettoyage après travaux et d’une remise en état avant un état des lieux. Préciser votre objectif permet de prévoir les tâches utiles et le temps nécessaire.",
       "Le devis détaille les zones à nettoyer : sols, surfaces accessibles, cuisine, salle de bain, WC, vitres et intérieur des placards selon le besoin. Les équipements à dégraisser ou détartrer sont précisés pour connaître exactement les prestations comprises.",
       "Le nettoyage de murs et plafonds est proposé uniquement en option après vérification de la compatibilité du revêtement. Canapés, matelas, tapis et moquettes nécessitent une prestation textile distincte, que vous pouvez ajouter à votre demande.",
-      "Un logement peut rester meublé si les zones à traiter sont accessibles. Pour une remise en état plus complète, retirez les objets fragiles et videz les placards ou appareils dont vous souhaitez faire nettoyer l'intérieur. L'accès à l'eau et à l'électricité doit être maintenu.",
+      "Un logement peut rester meublé si les zones à traiter sont accessibles. Pour une remise en état plus complète, retirez les objets fragiles et videz les placards ou appareils dont vous souhaitez faire nettoyer l'intérieur. Gardez l’électricité en service jusqu’à notre passage.",
       "Nous établissons des devis à Toulouse et dans les communes voisines pour les particuliers comme pour des bureaux et locaux professionnels compatibles. Indiquez l'adresse, la surface approximative, la date souhaitée et joignez quelques photos pour recevoir une proposition claire."
     ],
     treated: [
@@ -659,7 +660,7 @@ export const SERVICES: Service[] = [
       "Cuisine, salle de bain, placards, plinthes, radiateurs et rails de fenêtres sont repérés avec vous. Les résidus de colle, peinture ou enduit font l'objet d'un diagnostic pour choisir une méthode compatible avec le revêtement neuf.",
       "Le nettoyage est organisé après le départ des artisans afin de limiter les nouveaux dépôts de poussière. Les gravats, déchets lourds et travaux inachevés ne relèvent pas d'un nettoyage courant : leur prise en charge éventuelle doit être précisée séparément.",
       "Un test est réalisé avant de traiter une trace adhérente. Le nettoyage ne corrige pas une rayure, un défaut de pose ou un dommage sur le sol ou le vitrage. Murs et plafonds ne sont traités que si une option compatible a été convenue au devis.",
-      "Pour estimer l'intervention à Toulouse et alentours, transmettez la surface, la nature des travaux, des photos et la date de livraison souhaitée. Nous confirmons les disponibilités et les besoins d'accès à l'eau et à l'électricité avant de fixer le créneau."
+      "Pour estimer l'intervention à Toulouse et alentours, transmettez la surface, la nature des travaux, des photos et la date de livraison souhaitée. Nous confirmons les disponibilités et les conditions d’accès à l’électricité avant de fixer le créneau."
     ],
     treated: [
       "Sols : carrelage, parquet, béton ciré",
@@ -701,7 +702,7 @@ export const SERVICES: Service[] = [
       },
       {
         "q": "Quels accès faut-il prévoir sur le chantier ?",
-        "a": "Les pièces doivent être accessibles et les travaux terminés. Maintenez l'eau et l'électricité, dégagez les surfaces à nettoyer et signalez les matériaux fragiles ou les consignes des poseurs."
+        "a": "Les pièces doivent être accessibles et les travaux terminés. Gardez l’électricité en service, dégagez les surfaces à nettoyer et signalez les matériaux fragiles ou les consignes des poseurs."
       },
       {
         "q": "Intervenez-vous pour les artisans et les agences ?",
@@ -728,7 +729,7 @@ export const SERVICES: Service[] = [
       "Le périmètre standard comprend les sols, surfaces accessibles, cuisine, salle de bain, WC, vitres, interrupteurs, radiateurs et intérieur des placards. Le devis précise les appareils et équipements à nettoyer, notamment le four, la hotte ou le réfrigérateur lorsqu'ils sont concernés.",
       "Les murs et plafonds sont exclus de la prestation standard. Leur nettoyage peut être ajouté en option après vérification de la matière et de la tenue de la peinture. Les textiles — canapé, matelas, tapis ou moquette — sont à signaler pour une prestation distincte.",
       "Nous traitons les graisses, le calcaire et les salissures avec des méthodes adaptées aux supports. Le nettoyage ne répare pas les rayures du parquet, les trous, les joints dégradés ou les peintures abîmées. La restitution du dépôt de garantie reste une décision du bailleur, indépendante de la seule propreté.",
-      "Envoyez la surface approximative, quelques photos, l'adresse et la date de l'état des lieux. Prévoyez un logement dégagé, l'eau et l'électricité disponibles. Après accord et réception de l'acompte, le créneau convenu est définitivement bloqué."
+      "Envoyez la surface approximative, quelques photos, l'adresse et la date de l'état des lieux. Dégagez le logement et gardez l’électricité en service. Après accord et réception de l'acompte, le créneau convenu est définitivement bloqué."
     ],
     treated: [
       "Cuisine : évier, surfaces et équipements précisés au devis",
@@ -775,7 +776,7 @@ export const SERVICES: Service[] = [
       },
       {
         "q": "Comment préparer le logement et confirmer le créneau ?",
-        "a": "Dégagez les surfaces, videz les placards et appareils concernés et maintenez l'eau et l'électricité. Après accord sur le devis et réception de l'acompte, le créneau convenu est définitivement bloqué ; le solde est payé en fin de prestation."
+        "a": "Dégagez les surfaces, videz les placards et appareils concernés et gardez l’électricité en service. Après accord sur le devis et réception de l'acompte, le créneau convenu est définitivement bloqué ; le solde est payé en fin de prestation."
       }
     ],
   },
@@ -870,7 +871,7 @@ export const SERVICES: Service[] = [
       "Quand un logement est resté longtemps sans entretien, commencez par les pièces dont vous avez besoin en premier. Une vue générale et une photo des dépôts sur les surfaces nous aident à chiffrer la remise au propre de la cuisine, de la salle d’eau ou des sols.",
       "Une remise au propre après une longue période sans entretien demande d’évaluer séparément l’encombrement, les graisses, le calcaire et les surfaces dégradées. Nous distinguons ce qui peut être nettoyé de ce qui nécessite une réparation ou un remplacement. Signalez les accès difficiles, nuisibles et déchets particuliers avant la visite pour éviter de sous-estimer les besoins du chantier.",
       "La prestation peut associer débarras, dégraissage, détartrage et nettoyage approfondi des zones compatibles. Le devis distingue chaque étape, l'évacuation éventuelle et les traitements complémentaires pour adapter l'intervention à votre besoin réel.",
-      "Après un départ de locataire ou une période d'inoccupation, les priorités sont définies avec le propriétaire ou la personne responsable du logement. Les biens à conserver sont identifiés avant tout débarras. L'eau, l'électricité et un accès sûr doivent être disponibles pour les opérations prévues.",
+      "Après un départ de locataire ou une période d'inoccupation, les priorités sont définies avec le propriétaire ou la personne responsable du logement. Les biens à conserver sont identifiés avant tout débarras. Un accès sûr au logement et une prise électrique sont nécessaires à l’intervention.",
       "Le nettoyage ne constitue pas une rénovation du bâtiment. Les surfaces dégradées, moisissures profondes, nuisibles ou déchets particuliers doivent être signalés dès la demande : une intervention spécialisée ou des réparations peuvent être nécessaires. Les murs et plafonds sont étudiés séparément selon leur compatibilité.",
       "Adresse, surface approximative, photos et contraintes d'accès permettent de préparer un devis confidentiel à Toulouse et dans l'agglomération. Le créneau et la durée sont confirmés après examen de la situation et accord sur les prestations."
     ],
@@ -895,7 +896,7 @@ export const SERVICES: Service[] = [
       "Traitements complémentaires retenus et contrôle des zones nettoyées."
     ],
     faq: [
-      { q: "Comment préparer un logement très encrassé ?", a: "Signalez les pièces à traiter, les surfaces fragiles, la présence d’eau ou d’électricité et les objets à laisser en place. Des photos d’ensemble puis des zones les plus marquées permettent de préciser les traitements au devis." },
+      { q: "Comment préparer un logement très encrassé ?", a: "Signalez les pièces à traiter, les surfaces fragiles, l’emplacement des prises électriques et les objets à laisser en place. Des photos d’ensemble puis des zones les plus marquées permettent de préciser les traitements au devis." },
       { q: "Quelle différence entre nettoyage extrême et nettoyage Diogène ?", a: "Le nettoyage extrême concerne un niveau important de salissures ou un logement très dégradé. Une situation de Diogène peut aussi impliquer un encombrement et un tri à organiser avec la personne concernée. Le diagnostic détermine les étapes nécessaires, sans déduire la situation personnelle de l’état du logement." },
       { q: "Un logement très sale peut-il être remis en usage en un passage ?", a: "Cela dépend de son état et des opérations nécessaires. Un nettoyage ne remet pas en état une installation défectueuse ni un revêtement irrécupérable. Le devis indique les travaux de nettoyage retenus et les éventuels besoins distincts à traiter avant la remise en usage." },
       {

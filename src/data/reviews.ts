@@ -1,4 +1,30 @@
+export const RECENT_GOOGLE_REVIEWS = [
+  {
+    name: "aurore boucher",
+    initials: "A",
+    color: "#0d7483",
+    time: "Décembre 2026",
+    stars: 5,
+    text: "Nettoyage de notre tapis blanc. Nous recommandons ce prestataire sur Toulouse, efficace et qui donne de bons conseils d'entretien !",
+    categories: ["tapis"],
+    theme: "Tapis",
+    avatarUrl: "",
+  },
+  {
+    name: "Héloïse Benoit",
+    initials: "H",
+    color: "#2563eb",
+    time: "Novembre 2026",
+    stars: 5,
+    text: "Très contente de la prestation ! Mon canapé est vraiment ressorti propre, je ne pensais pas retrouver un résultat comme ça.",
+    categories: ["canape"],
+    theme: "Canapé",
+    avatarUrl: "",
+  },
+];
+
 export const ALL_REVIEWS = [
+  ...RECENT_GOOGLE_REVIEWS,
   {
     name: "Elise",
     initials: "E",

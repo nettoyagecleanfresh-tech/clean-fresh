@@ -65,7 +65,7 @@ function CGVPage() {
 
             <h2>5. Conditions d'intervention</h2>
             <p>
-              Le client s'engage à garantir au technicien un accès à l'eau et à l'électricité, nécessaires au bon fonctionnement du matériel d'injection-extraction et de nettoyage.
+              Le client met à disposition une prise électrique accessible pour le matériel de nettoyage. Pour un nettoyage auto, cette prise doit se trouver à moins de 60 mètres du véhicule.
               Le client doit s'assurer que la zone d'intervention est accessible.
             </p>
 

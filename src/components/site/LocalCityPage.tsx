@@ -415,7 +415,7 @@ export function LocalCityPage({ commune }: Props) {
             {
               title: "Préparez l’accès",
               detail:
-                "Dégagez les zones à traiter et gardez l’eau et l’électricité accessibles. Après le nettoyage, suivez les conseils de séchage avant réutilisation.",
+                "Dégagez les zones à traiter et laissez une prise électrique accessible. Après le nettoyage, suivez les conseils de séchage avant réutilisation.",
             },
           ].map((step, index) => (
             <li key={step.title} className="rounded-2xl border border-border p-5">

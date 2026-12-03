@@ -12,13 +12,13 @@ import { fetchBusySlotsServerFn } from "@/lib/gcalFreeBusy.functions";
 export type BusySlot = { start: string; end: string };
 
 /**
- * Récupère les créneaux occupés pour une journée donnée via l'API freebusy.
+ * Récupère les créneaux occupés du premier au dernier jour inclus (une seule journée par défaut).
  * Retourne [] si la configuration n'est pas définie (→ tous les créneaux affichés comme dispo).
  */
-export async function fetchBusySlots(date: Date, strict = false): Promise<BusySlot[]> {
+export async function fetchBusySlots(date: Date, strict = false, lastDate = date): Promise<BusySlot[]> {
   const timeMin = new Date(date);
   timeMin.setHours(0, 0, 0, 0);
-  const timeMax = new Date(date);
+  const timeMax = new Date(lastDate);
   timeMax.setHours(23, 59, 59, 999);
 
   try {

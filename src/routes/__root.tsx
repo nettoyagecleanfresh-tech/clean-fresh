@@ -20,7 +20,6 @@ import { OG_IMAGE, COMPANY } from "@/data/site";
 import { Header } from "@/components/site/Header";
 import { Footer, StickyCallCta } from "@/components/site/Footer";
 import { TopBanner } from "@/components/site/TopBanner";
-import { Toaster } from "@/components/ui/sonner";
 // Chatbot chargé en lazy — évite d'alourdir le bundle initial (Framer Motion + FAQ + Ollama)
 const Chatbot = lazy(() =>
   import("@/components/site/Chatbot").then((m) => ({ default: m.Chatbot }))
@@ -242,7 +241,6 @@ function RootComponent() {
         </Suspense>
       ) : null}
       {!loadChatbot && !/^\/(reserver|annuler|upsell)(\/|$)/.test(location.pathname) && <button type="button" aria-label="Ouvrir l’assistant Clean&Fresh" aria-haspopup="dialog" onClick={() => { setLoadChatbot(true); setHelpRequest(value => value + 1); }} className="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-full bg-primary px-5 py-4 font-bold text-white shadow-lg lg:inline-flex"><MessageCircle className="size-5" /> Aide</button>}
-      <Toaster />
       <ConversionTracking />
       <AudienceConsent />
       <Analytics beforeSend={sanitizeAnalyticsEvent} />

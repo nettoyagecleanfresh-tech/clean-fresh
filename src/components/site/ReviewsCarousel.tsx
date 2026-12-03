@@ -1,7 +1,7 @@
 import { Star, ExternalLink, ChevronRight, ChevronLeft } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState } from "react";
-import { GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING, GOOGLE_REVIEWS_URL } from "@/data/site";
+import { GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING, GOOGLE_REVIEW_RATING_FR, GOOGLE_REVIEWS_URL } from "@/data/site";
 
 import { ALL_REVIEWS } from "@/data/reviews";
 
@@ -67,12 +67,12 @@ export function ReviewsCarousel({ category }: { category?: string }) {
                 <span className="text-lg font-bold text-foreground">Avis Google</span>
               </div>
               <div className="mt-1 flex items-center gap-1.5">
-                <span className="text-3xl font-bold leading-none text-foreground">{GOOGLE_REVIEW_RATING}</span>
+                <span className="text-3xl font-bold leading-none text-foreground">{GOOGLE_REVIEW_RATING_FR}</span>
                 <div className="flex gap-0.5">
                   {[1,2,3,4].map(i => <Star key={i} className="size-4 fill-amber-400 text-amber-400" />)}
                   <span className="relative inline-block size-4">
                     <Star className="absolute size-4 text-gray-200" />
-                    <span className="absolute inset-0 overflow-hidden" style={{ width: "55%" }}>
+                    <span className="absolute inset-0 overflow-hidden" style={{ width: `${Math.round((GOOGLE_REVIEW_RATING - 4) * 100)}%` }}>
                       <Star className="size-4 fill-amber-400 text-amber-400" />
                     </span>
                   </span>

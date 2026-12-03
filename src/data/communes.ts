@@ -29,7 +29,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     faq: [
       {
         q: "Comment préparer une intervention dans un appartement ?",
-        a: "Dégagez le passage et l’espace autour des éléments à nettoyer. Signalez les escaliers ou un stationnement éloigné ; un point d’eau et une prise électrique accessibles sont nécessaires.",
+        a: "Dégagez le passage et l’espace autour des éléments à nettoyer. Prévoyez une prise électrique accessible et signalez les escaliers ou un stationnement éloigné.",
       },
       {
         q: "Comment connaître le prix du déplacement à Toulouse ?",
@@ -54,7 +54,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     faq: [
       {
         q: "Peut-on faire nettoyer sa voiture sur son lieu de travail à Colomiers ?",
-        a: "Oui, si l’emplacement est autorisé, accessible et adapté au travail autour du véhicule. Prévoyez un point d’eau et une prise électrique accessibles ; précisez ces conditions avant le rendez-vous.",
+        a: "Oui, si l’emplacement est autorisé, accessible et adapté au travail autour du véhicule. Une prise électrique à moins de 60 mètres du véhicule est indispensable.",
       },
       {
         q: "Comment connaître le prix du déplacement à Colomiers ?",
@@ -153,7 +153,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     para1:
       "À Cugnaux, réservez le nettoyage de votre canapé ou de votre literie, ou demandez un devis pour remettre votre logement au propre après un départ ou des travaux.",
     para2:
-      "Pour un logement vide, gardez l’eau et l’électricité en service jusqu’à l’intervention. Si vous avez déjà déménagé, précisez les modalités de remise et de restitution des clés.",
+      "Pour un logement vide, gardez l’électricité en service jusqu’à l’intervention. Si vous avez déjà déménagé, précisez les modalités de remise et de restitution des clés.",
     faq: [
       {
         q: "Le logement doit-il être vide pour une remise en état ?",
@@ -235,7 +235,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     faq: [
       {
         q: "Quand prévoir le nettoyage avant un emménagement ?",
-        a: "Privilégiez un créneau après les derniers travaux et avant l’installation des meubles, avec eau et électricité disponibles. La date et le périmètre sont confirmés avec le devis.",
+        a: "Privilégiez un créneau après les derniers travaux et avant l’installation des meubles. Gardez l’électricité en service jusqu’à notre passage. La date et le périmètre sont confirmés avec le devis.",
       },
       {
         q: "Comment connaître le prix du déplacement à Castanet-Tolosan ?",
@@ -257,7 +257,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     para1:
       "À Plaisance-du-Touch, choisissez un nettoyage de canapé, de matelas, de tapis ou d’auto à domicile. Les surfaces du logement et les extérieurs font l’objet d’un devis.",
     para2:
-      "Pour une terrasse, une vue d’ensemble et une photo rapprochée du revêtement sont utiles. Précisez la surface approximative et l’accès à l’eau ; la méthode est choisie après vérification du support.",
+      "Pour une terrasse, une vue d’ensemble et une photo rapprochée du revêtement sont utiles. Indiquez la surface approximative. Nous choisirons la méthode après vérification du support.",
     faq: [
       {
         q: "Peut-on prévoir une terrasse et des textiles dans la même demande ?",
@@ -572,7 +572,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     faq: [
       {
         q: "Que prévoir pour un nettoyage auto sur parking ?",
-        a: "Un emplacement autorisé où les portes peuvent s’ouvrir, un accès au véhicule, une prise électrique et un point d’eau accessibles. Décrivez la distance jusqu’aux branchements pour que nous vérifiions la faisabilité.",
+        a: "Prévoyez une place de stationnement autorisée avec assez d’espace pour ouvrir les portes du véhicule. Une prise électrique à moins de 60 mètres du véhicule est indispensable.",
       },
       {
         q: "Comment connaître le prix du déplacement à Cornebarrieu ?",
@@ -624,7 +624,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     faq: [
       {
         q: "Comment préparer une intervention dans une maison avec portail ?",
-        a: "Indiquez le code ou les modalités d’ouverture, l’emplacement de stationnement et l’accès à l’eau et à l’électricité. Libérez le passage entre le véhicule d’intervention et les éléments à nettoyer.",
+        a: "Indiquez le code ou les modalités d’ouverture, l’emplacement de stationnement et l’emplacement de la prise électrique. Libérez le passage entre le véhicule d’intervention et les éléments à nettoyer.",
       },
       {
         q: "Comment connaître le prix du déplacement à Aussonne ?",
@@ -1008,11 +1008,11 @@ export const COMMUNES_DATA: CommuneData[] = [
     para1:
       "Clean&Fresh intervient à Pins-Justaret pour nettoyer canapé, literie, tapis et intérieur automobile, et pour les prestations de logement sur devis.",
     para2:
-      "Avant notre passage, repérez un point d’eau et une prise accessibles près de la zone de travail. Indiquez les escaliers ou la distance à parcourir avec le matériel depuis le stationnement.",
+      "Avant notre passage, repérez une prise électrique accessible près de la zone de travail. Indiquez les escaliers ou la distance à parcourir avec le matériel depuis le stationnement.",
     faq: [
       {
-        q: "Faut-il prévoir de l’eau et de l’électricité ?",
-        a: "Oui, prévoyez des accès disponibles pendant l’intervention. Signalez toute difficulté ou distance importante avant le rendez-vous afin que nous puissions vérifier la faisabilité avec le matériel prévu.",
+        q: "Où doit se trouver la prise électrique pour un nettoyage auto ?",
+        a: "La prise doit se trouver à moins de 60 mètres du véhicule et rester accessible pendant l’intervention.",
       },
       {
         q: "Comment connaître le prix du déplacement à Pins-Justaret ?",

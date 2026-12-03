@@ -286,7 +286,7 @@ function ContactPage() {
             <div className="space-y-4 pb-4">
               <div className="grid gap-1">
                 <Label htmlFor="acces" className="text-sm text-muted-foreground font-normal">Précisions sur l’accès</Label>
-                <Input id="acces" name="acces" aria-invalid={!!errors["acces"]} aria-describedby={errors["acces"] ? "acces-error" : undefined} maxLength={300} placeholder="Ex. étage, ascenseur, accès à l’eau ou au stationnement" className="rounded-none border-0 border-b border-border bg-transparent px-0 py-2 text-sm shadow-none focus-visible:ring-0 focus-visible:border-primary transition-colors" />
+                <Input id="acces" name="acces" aria-invalid={!!errors["acces"]} aria-describedby={errors["acces"] ? "acces-error" : undefined} maxLength={300} placeholder="Ex. étage, ascenseur, stationnement" className="rounded-none border-0 border-b border-border bg-transparent px-0 py-2 text-sm shadow-none focus-visible:ring-0 focus-visible:border-primary transition-colors" />
                 {errors["acces"] && <p id="acces-error" className="text-xs text-destructive">{errors["acces"]}</p>}
               </div>
 

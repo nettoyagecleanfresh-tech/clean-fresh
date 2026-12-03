@@ -1,12 +1,12 @@
-import heroPhoto from "@/assets/salon-vapeur.webp";
-import heroMobile from "@/assets/salon-vapeur-mobile.webp";
+import { HomeHeroMedia } from "@/components/site/HomeHeroMedia";
 import { buildLocalBusinessSchema } from "@/lib/businessSchema";
 import { DesktopBookingChoices } from "@/components/site/DesktopBookingChoices";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Armchair, BadgeCheck, BedDouble, CalendarCheck, Car, CheckCircle2, ChevronLeft, ChevronRight, Clock, Images, KeyRound, Layers, MapPin, PackageOpen, Pause, Phone, Play, Quote, Star } from "lucide-react";
-import { COMMUNES, COMPANY, DISPLACEMENT_RULES, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING, GOOGLE_REVIEWS_URL, SITE_URL } from "@/data/site";
+import { Armchair, BadgeCheck, BedDouble, CalendarCheck, Car, CheckCircle2, ChevronLeft, ChevronRight, Clock, Images, KeyRound, Layers, MapPin, PackageOpen, Phone, Star } from "lucide-react";
+import { COMMUNES, COMPANY, DISPLACEMENT_RULES, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING_FR, GOOGLE_REVIEWS_URL, SITE_URL } from "@/data/site";
 import { Button } from "@/components/ui/button";
+import { RECENT_GOOGLE_REVIEWS } from "@/data/reviews";
 import { realisationDimensions } from "@/data/realisationDimensions";
 
 const TITLE = "Entreprise de nettoyage à Toulouse | Clean&Fresh";
@@ -47,6 +47,7 @@ const QUICK_SERVICES = [
 ];
 
 const HERO_DESKTOP_REVIEWS = [
+  ...RECENT_GOOGLE_REVIEWS,
   {
     "name": "Fabien Solar",
     "stars": 5,
@@ -234,8 +235,9 @@ const HERO_DESKTOP_REVIEWS = [
 function DesktopHeroReviews() {
   const reviewRef = useRef<HTMLElement>(null);
   const [reviewIndex, setReviewIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [interacting, setInteracting] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const interacting = hovered || focused;
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1024px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -243,7 +245,7 @@ function DesktopHeroReviews() {
     let visible = false;
     const update = () => {
       window.clearInterval(timer);
-      if (visible && document.visibilityState === 'visible' && desktop.matches && !reducedMotion.matches && !paused && !interacting) {
+      if (visible && document.visibilityState === 'visible' && desktop.matches && !reducedMotion.matches && !interacting) {
         timer = window.setInterval(() => setReviewIndex((current) => (current + 1) % HERO_DESKTOP_REVIEWS.length), 9000);
       }
     };
@@ -254,51 +256,40 @@ function DesktopHeroReviews() {
     desktop.addEventListener('change', update);
     reducedMotion.addEventListener('change', update);
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update); window.clearInterval(timer); desktop.removeEventListener('change', update); reducedMotion.removeEventListener('change', update); };
-  }, [paused, interacting]);
+  }, [interacting]);
   const review = HERO_DESKTOP_REVIEWS[reviewIndex] ?? HERO_DESKTOP_REVIEWS[0]!;
   const changeReview = (direction: number) => {
-    setPaused(true);
     setReviewIndex((current) => (current + direction + HERO_DESKTOP_REVIEWS.length) % HERO_DESKTOP_REVIEWS.length);
   };
 
   return (
-    <section ref={reviewRef} aria-label="Avis de nos clients" className="relative w-full" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-5 rounded-full bg-cyan-400/15 blur-3xl" />
-      <div className="relative overflow-hidden rounded-[28px] border border-white/30 bg-white shadow-[0_24px_70px_rgba(0,0,0,0.3)]">
-        <div className="flex items-center justify-between border-b border-sky-100 bg-gradient-to-r from-sky-50 to-white px-6 py-4">
-          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-800">Ils nous font confiance</span>
-          <BadgeCheck className="size-6 fill-blue-600 text-white" aria-hidden="true" />
-        </div>
-        <figure className="px-6 pt-5 pb-6" aria-live={paused || interacting ? "polite" : "off"} aria-atomic="true">
-          <div className="flex items-center justify-between">
-            <div className="flex gap-1 text-amber-400" aria-label="5 étoiles sur 5">
-              {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="size-4 fill-current" aria-hidden="true" />)}
-            </div>
-            <Quote className="size-8 fill-sky-100 text-sky-100" aria-hidden="true" />
-          </div>
-          <p className="mt-3 text-xs font-bold text-sky-800">{review.theme}</p>
-          <blockquote className="mt-3 h-[216px] overflow-y-auto text-sm font-medium leading-6 text-slate-800">« {review.text} »</blockquote>
-          <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-5">
-            <span className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sky-100 font-bold text-sky-800">
+    <section ref={reviewRef} aria-label="Avis de nos clients" className="w-full overflow-hidden rounded-2xl border border-white/60 bg-white text-slate-900 shadow-xl"
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+        <figure className="px-4 pt-3.5 pb-2.5" aria-live={interacting ? "polite" : "off"} aria-atomic="true">
+          <figcaption className="flex items-center gap-2">
+            <span aria-hidden="true" className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sky-100 text-sm font-bold text-sky-800">
               {review.name.charAt(0)}
               {review.avatarUrl && <img key={review.avatarUrl} src={review.avatarUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} />}
             </span>
             <div className="min-w-0">
               <p className="flex items-center gap-1.5 text-sm font-bold text-slate-900"><span className="truncate">{review.name}</span><BadgeCheck className="size-4 shrink-0 fill-blue-600 text-white" aria-hidden="true" /></p>
-              <p className="mt-0.5 text-xs text-slate-500">Extrait d’avis · Google</p>
+              <p className="truncate text-xs text-slate-600">Avis Google · {review.theme}</p>
             </div>
+            <span className="ml-auto flex shrink-0 gap-0.5 text-amber-500" role="img" aria-label="5 étoiles sur 5">
+              {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="size-3 fill-current" aria-hidden="true" />)}
+            </span>
           </figcaption>
+          <blockquote className="mt-2.5 line-clamp-3 h-[3.75rem] text-sm leading-5 text-slate-800">« {review.text} »</blockquote>
         </figure>
-        <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-5 py-3">
-          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 whitespace-nowrap rounded text-[11px] font-bold text-sky-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-sky-600">Voir les avis Google ↗</a>
+        <div className="flex items-center justify-between border-t border-slate-100 px-4 py-1">
+          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center rounded text-xs font-bold text-sky-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-sky-600">Voir les avis Google</a>
           <div className="flex items-center gap-1">
-            <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Activer le défilement automatique" : "Mettre les avis en pause"} className="flex size-8 items-center justify-center rounded-full text-slate-700 hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-sky-600">{paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}</button>
             <button type="button" onClick={() => changeReview(-1)} aria-label="Avis précédent" className="flex size-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-sky-600"><ChevronLeft className="size-4" /></button>
             <span className="min-w-8 text-center text-[11px] tabular-nums text-slate-500">{reviewIndex + 1}/{HERO_DESKTOP_REVIEWS.length}</span>
             <button type="button" onClick={() => changeReview(1)} aria-label="Avis suivant" className="flex size-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-sky-600"><ChevronRight className="size-4" /></button>
           </div>
         </div>
-      </div>
     </section>
   );
 }
@@ -322,18 +313,13 @@ function CityLinks({ cities }: { cities: string[] }) {
 function Index() {
   return (
     <div className="pb-16 lg:pb-0">
-      <section className="relative isolate flex flex-col overflow-hidden bg-stone-800 lg:min-h-[60vh]">
-        <picture aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <source media="(max-width: 767px)" srcSet={heroMobile} />
-          <img src={heroPhoto} alt="" width={1535} height={1024} fetchPriority="high" loading="eager"
-            className="block h-full w-full object-cover object-[45%_55%] lg:object-[50%_60%]" />
-        </picture>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,14,19,0.58),rgba(8,14,19,0.49)_55%,rgba(8,14,19,0.62))] lg:bg-[linear-gradient(100deg,rgba(8,14,19,0.77),rgba(8,14,19,0.60)_42%,rgba(8,14,19,0.23)_72%,rgba(8,14,19,0.34))]" />
+      <section className="relative isolate flex flex-col overflow-hidden bg-slate-900 lg:min-h-[60vh]">
+        <HomeHeroMedia />
 
         <div className="relative flex-1 flex items-center">
           <div className="mx-auto w-full max-w-6xl px-4 py-4 md:py-8 lg:py-12 flex flex-col lg:flex-row items-center justify-between gap-10">
-            <div className="flex-1 max-w-3xl text-center md:text-left">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur mx-auto md:mx-0 mb-4 md:mb-6">
+            <div className="w-full flex-1 max-w-3xl text-center md:mr-auto md:max-w-[37rem] md:text-left xl:max-w-[42rem]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur mx-auto md:mx-0 mb-4 md:mb-0">
                 <MapPin className="size-3" /> Toulouse & Haute-Garonne
               </span>
 
@@ -341,7 +327,7 @@ function Index() {
                 Entreprise de nettoyage à Toulouse
               </h1>
 
-              <p className="mt-3 text-sm text-white/90 leading-relaxed font-medium md:mt-6 md:text-lg">
+              <p className="mt-3 text-sm text-white/95 leading-relaxed font-medium md:mt-4 md:text-lg">
                 Demandez un devis confidentiel pour un <Link to="/nettoyage-diogene-toulouse" className="underline underline-offset-4">nettoyage Diogène</Link> ou la <Link to="/nettoyage-extreme-toulouse" className="underline underline-offset-4">remise en état d’un logement insalubre</Link>. Pour vos textiles et votre intérieur auto, réservez en ligne.
               </p>
 
@@ -350,14 +336,12 @@ function Index() {
                 <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> Plus de 500 interventions réalisées</span>
                 <span className="inline-flex items-center gap-1.5"><Clock className="size-4 text-accent" /> Devis gratuit sous 24 h</span>
                 <span className="inline-flex items-center gap-1.5"><MapPin className="size-4 text-accent" /> Intervention à domicile</span>
-                <span className="inline-flex items-center gap-1.5"><CalendarCheck className="size-4 text-accent" /> Réservation en ligne</span>
               </div>
 
-              <div className="relative hidden md:inline-flex mt-6 items-center gap-2 rounded-full bg-accent/20 border border-accent/40 px-4 py-1.5 text-sm font-bold text-accent">
+              <Link to="/formules" className="hidden md:inline-flex mt-5 items-center gap-2 rounded-full bg-sky-950/55 border border-sky-200/45 px-4 py-1.5 text-sm font-semibold text-sky-100 hover:bg-sky-950/80">
                 <CalendarCheck className="size-4" />
                 Consultez les prochains créneaux disponibles
-                <Link to="/formules" aria-label="Consulter les créneaux disponibles" className="absolute inset-0 hidden rounded-full focus-visible:outline-2 focus-visible:outline-white lg:block" />
-              </div>
+              </Link>
 
               <div className="mt-8 flex flex-wrap justify-center md:justify-start gap-2.5 md:mt-6">
                 <Button
@@ -387,7 +371,7 @@ function Index() {
                 <Button asChild size="xl" className="lg:hidden bg-blue-950 text-white font-bold text-xs md:text-sm lg:text-base hover:bg-blue-900 border border-blue-300/40 px-4 md:px-6 h-10 md:h-12">
                   <Link to="/nos-realisations" resetScroll><Images className="size-4 mr-1.5" /> Avant / Après — Voir les résultats</Link>
                 </Button>
-                <div className="hidden w-full items-center gap-2.5 lg:flex">
+                <div className="hidden lg:contents">
                 <Button asChild size="xl" className="bg-blue-950 text-white font-bold text-xs xl:text-sm hover:bg-blue-900 border border-blue-300/40 px-3 xl:px-4 h-10 md:h-12">
                   <Link to="/nos-realisations" resetScroll><Images className="size-4 mr-1.5" /> Avant / Après — Voir les résultats</Link>
                 </Button>
@@ -408,7 +392,7 @@ function Index() {
                     <span className="font-bold text-gray-900 text-[13px]">Avis Google</span>
                   </div>
                   <div className="flex items-center gap-1.5 mt-1.5 leading-none">
-                    <span className="font-black text-gray-900 text-base tracking-tight">{GOOGLE_REVIEW_RATING}</span>
+                    <span className="font-black text-gray-900 text-base tracking-tight">{GOOGLE_REVIEW_RATING_FR}</span>
                     <div className="flex text-[#FBBC04] gap-0.5">
                       <Star className="size-3.5 fill-current" />
                       <Star className="size-3.5 fill-current" />
@@ -442,7 +426,7 @@ function Index() {
                       <span className="font-bold text-gray-900 text-[13px]">Avis Google</span>
                     </div>
                     <div className="flex items-center gap-1.5 mt-1.5 leading-none">
-                      <span className="font-black text-gray-900 text-base tracking-tight">{GOOGLE_REVIEW_RATING}</span>
+                      <span className="font-black text-gray-900 text-base tracking-tight">{GOOGLE_REVIEW_RATING_FR}</span>
                       <div className="flex text-[#FBBC04] gap-0.5">
                         <Star className="size-3.5 fill-current" />
                         <Star className="size-3.5 fill-current" />
@@ -458,9 +442,8 @@ function Index() {
             </div>
 
             {/* Avis clients — desktop uniquement, colonne droite */}
-            <div className="flex w-full max-w-[340px] shrink-0 flex-col items-center gap-4 lg:items-stretch">
-
-              <div className="hidden w-full lg:block"><DesktopHeroReviews /></div>
+            <div className="hidden w-full max-w-80 shrink-0 self-end lg:block">
+              <DesktopHeroReviews />
             </div>
           </div>
         </div>

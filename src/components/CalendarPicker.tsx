@@ -23,8 +23,8 @@ export function CalendarPicker({
   onSelect: (d: Date) => void;
 }) {
   const today = new Date();
-  const [viewYear, setViewYear] = useState(today.getFullYear());
-  const [viewMonth, setViewMonth] = useState(today.getMonth());
+  const [viewYear, setViewYear] = useState((selectedDate ?? today).getFullYear());
+  const [viewMonth, setViewMonth] = useState((selectedDate ?? today).getMonth());
   const [busyByDay, setBusyByDay] = useState<Record<string, boolean>>({});
   const [loadingMonth, setLoadingMonth] = useState(false);
 
@@ -43,21 +43,23 @@ export function CalendarPicker({
       const minBooking = new Date(Date.now() + 24 * 60 * 60 * 1000);
       const pad2 = (n: number) => String(n).padStart(2, "0");
 
-      const promises = Array.from({ length: days }, async (_, i) => {
-        const d = new Date(viewYear, viewMonth, i + 1);
-        if (d < today) return;
-        const lastSlot = new Date(viewYear, viewMonth, i + 1);
-        lastSlot.setHours(21, 0, 0, 0);
-        if (lastSlot <= minBooking) return;
+      const dates = Array.from({ length: days }, (_, i) => new Date(viewYear, viewMonth, i + 1))
+        .filter(date => new Date(viewYear, viewMonth, date.getDate(), 21) > minBooking);
 
-        const busy = await fetchBusySlots(d);
-        const slotsWithout24h = buildSlots(d, totalDuration, busy).filter(
-          s => { const [h, m] = s.time.split(":").map(Number); const sd = new Date(d); sd.setHours(h!, m!, 0, 0); return sd > minBooking; }
-        );
-        const key = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(i + 1)}`;
-        newBusy[key] = slotsWithout24h.length > 0 && slotsWithout24h.every(s => !s.available);
-      });
-      await Promise.all(promises);
+      if (dates.length > 0) {
+        const busy = await fetchBusySlots(dates[0]!, false, dates[dates.length - 1]!);
+        if (cancelled) return;
+
+        for (const date of dates) {
+          const day = date.getDate();
+          const start = date.getTime();
+          const end = new Date(viewYear, viewMonth, day + 1).getTime();
+          // Keep the same daily intervals used by the time picker, including overnight events.
+          const dayBusy = busy.filter(slot => Date.parse(slot.start) < end && Date.parse(slot.end) > start);
+          const key = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
+          newBusy[key] = !buildSlots(date, totalDuration, dayBusy).some(slot => slot.available);
+        }
+      }
       if (!cancelled) {
         setBusyByDay(newBusy);
         setLoadingMonth(false);

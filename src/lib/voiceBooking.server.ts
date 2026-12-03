@@ -311,11 +311,12 @@ export async function voiceResponse(request: Request): Promise<Response> {
       q.minutes !== duration
     )
       return reply({ statut: "NOUVELLE_OFFRE_NECESSAIRE" });
-    if (
-      cart.some((x) => x.service.id === "auto") &&
-      (c.eau === undefined || c.electricite === undefined)
-    )
-      return reply({ statut: "PRECISER_EAU_ET_PRISE" });
+    const hasAuto = cart.some(x => x.service.id === "auto" || x.formule.id === "cuir-auto");
+    if (hasAuto && !c.electricite)
+      return reply({
+        statut: "PRISE_ELECTRIQUE_REQUISE",
+        message: "Une prise électrique à moins de 60 m du véhicule est indispensable pour confirmer la réservation.",
+      });
     const result = await createBooking(
       {
         items,
@@ -329,10 +330,7 @@ export async function voiceResponse(request: Request): Promise<Response> {
         client_street: c.rue,
         client_zip: c.code_postal,
         client_city: c.ville,
-        auto_access:
-          c.eau !== undefined && c.electricite !== undefined
-            ? { water: c.eau, electricity: c.electricite }
-            : undefined,
+        auto_access: hasAuto ? { electricity: true } : undefined,
         cancel_token: "pending",
         gcal_event_id: eventId,
       },

@@ -72,8 +72,8 @@ export const faqData: FAQNode[] = [
       },
       {
         id: "logistique-auto",
-        question: "Logistique (Électricité, Eau, Parking, Pluie)",
-        answer: "Merci de vider la voiture (objets, sièges enfants) avant notre arrivée. Nous avons besoin d'un accès raisonnable à une prise électrique et d'un point d'eau. En parking souterrain ou dans la rue, cela dépend de l'espace et des accès. En cas de forte pluie sans abri, la prestation extérieure peut être reportée."
+        question: "Comment préparer le véhicule et son stationnement ?",
+        answer: "Videz l’habitacle et le coffre, y compris les vide-poches, et retirez les sièges enfants. Une prise électrique à moins de 60 mètres du véhicule est indispensable. En parking souterrain ou dans la rue, prévoyez assez d’espace pour ouvrir les portes. En cas de forte pluie sans abri, le rendez-vous peut être reporté."
       }
     ]
   },

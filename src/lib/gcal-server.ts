@@ -363,7 +363,7 @@ export function buildEventDescription(params: {
   client_street: string;
   client_zip: string;
   client_city: string;
-  auto_access?: { electricity: boolean; water: boolean };
+  auto_access?: { electricity: boolean };
   items: {
     service_name: string;
     formule_name: string;
@@ -396,7 +396,6 @@ ${itemsDetails}
 ${params.auto_access ? `
 🚗 ACCÈS AUTO :
 Prise électrique à moins de 60 m du véhicule : ${params.auto_access.electricity ? "Oui" : "Non"}
-Accès à l’eau à proximité : ${params.auto_access.water ? "Oui" : "Non"}
 ` : ""}
 💶 TOTAL : ${params.total_price} €
 

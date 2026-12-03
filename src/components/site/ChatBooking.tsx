@@ -1,9 +1,10 @@
+import { AutoPowerConfirmation } from "@/components/site/AutoPowerConfirmation";
 import { AutoPreparation } from "@/components/site/AutoPreparation";
 import { useBookingMetrics, bookingMetric, bookingConfirmedMetric } from "@/lib/bookingMetrics";
 import { analyticsTestMode } from "@/lib/analyticsPolicy";
 import { useEffect, useRef, useState } from 'react';
 import { SERVICES, type CartItem, type ServiceDef, type Formule } from '@/data/bookingCatalogue';
-import { optionDescription } from '@/data/optionDescriptions';
+import { BookingOptions } from "@/components/BookingOptions";
 import { fetchBusySlots, buildSlots } from '@/lib/gcal';
 import { createBookingServerFn } from '@/lib/bookingServerFn';
 import { bookingTotals, bookingItems, confirmAssistantBooking } from '@/lib/assistantBooking';
@@ -38,7 +39,7 @@ export function ChatBooking({ onBusy }: { onBusy: (busy: boolean) => void }) {
   const [error, setError] = useState('');
   const [field, setField] = useState(0);
   const [details, setDetails] = useState({ name: '', phone: '', email: '', street: '', zip: '', city: '' });
-  const [access, setAccess] = useState({ electricity: '', water: '' });
+  const [electricityConfirmed, setElectricityConfirmed] = useState(false);
   const [sending, setSending] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [help, setHelp] = useState('');
@@ -51,6 +52,7 @@ export function ChatBooking({ onBusy }: { onBusy: (busy: boolean) => void }) {
   const totals = bookingTotals(items);
   const hasAuto = items.some(i => i.service.id === 'auto' || i.formule.id === 'cuir-auto');
   const activeField = fields[field];
+  const lastField = hasAuto ? fields.length : fields.length - 1;
   useEffect(() => { onBusy(sending); }, [sending, onBusy]);
   const tomorrow = dateKey(new Date(Date.now() + 24 * 60 * 60 * 1000));
 
@@ -101,7 +103,7 @@ export function ChatBooking({ onBusy }: { onBusy: (busy: boolean) => void }) {
         items: bookingItems(items), total_price: totals.price, duration_min: totals.duration,
         booking_date: date, booking_time: time, client_name: details.name.trim(), client_phone: details.phone.trim(),
         client_email: details.email.trim(), client_street: details.street.trim(), client_zip: details.zip.trim(), client_city: details.city.trim(),
-        auto_access: hasAuto ? { electricity: access.electricity === 'yes', water: access.water === 'yes' } : undefined,
+        auto_access: hasAuto ? { electricity: electricityConfirmed } : undefined,
         gcal_event_id: eventId.current, cancel_token: 'pending', analytics_test: analyticsTestMode(),
       }, { create: createBookingServerFn });
       if (result.error === 'SLOT_TAKEN') {
@@ -117,8 +119,7 @@ export function ChatBooking({ onBusy }: { onBusy: (busy: boolean) => void }) {
   const nextDetail = (event: React.FormEvent) => {
     event.preventDefault();
     if (activeField && !details[activeField[0]].trim()) return;
-    if (field === 5 && !hasAuto) changeStage('review');
-    else if (field === 7) changeStage('review');
+    if (field === lastField) changeStage('review');
     else setField(v => v + 1);
   };
 
@@ -146,7 +147,12 @@ export function ChatBooking({ onBusy }: { onBusy: (busy: boolean) => void }) {
     {stage === 'options' && service && formula && <>
       <h3 className="font-semibold">Souhaitez-vous ajouter des options ?</h3>
       <p className="text-sm">{formula.name} · {formula.price} € · Les options ne prolongent pas la durée.</p>
-      {formula.options.map(o => <label key={o.id} className={button + ' flex items-start gap-2'}><input type="checkbox" className="mt-1 size-4 shrink-0" checked={options.includes(o.id)} onChange={() => setOptions(old => old.includes(o.id) ? old.filter(id => id !== o.id) : [...old, o.id])} /><span><strong>{o.name} · +{o.price} €</strong><span className="mt-1 block text-xs text-muted-foreground">{optionDescription(o.name, o.desc, service.id === 'auto' || formula.id === 'cuir-auto')}</span></span></label>)}
+      <BookingOptions
+        options={formula.options}
+        selected={options}
+        auto={service.id === 'auto' || formula.id === 'cuir-auto'}
+        onToggle={id => setOptions(old => old.includes(id) ? old.filter(option => option !== id) : [...old, id])}
+      />
       <button className={primary} onClick={() => { setItems(old => [...old, { service, formule: formula, options }]); setTime(''); changeStage('basket'); }}>Valider {options.length ? 'ces options' : 'sans option'}</button>
       <button className={button} onClick={() => changeStage('formula')}>← Changer de formule</button>
     </>}
@@ -169,8 +175,8 @@ export function ChatBooking({ onBusy }: { onBusy: (busy: boolean) => void }) {
       {error && <button className={button} onClick={() => setRefresh(v => v + 1)}>Réessayer le calendrier</button>}
     </>}
     {stage === 'details' && <form onSubmit={nextDetail} className="space-y-3">
-      {activeField ? <label className="block font-semibold">{activeField[1]}<input key={activeField[0]} required type={activeField[2]} autoComplete={activeField[3]} value={details[activeField[0]]} maxLength={activeField[0] === 'zip' ? 5 : 180} pattern={activeField[0] === 'zip' ? '[0-9]{5}' : activeField[0] === 'phone' ? '[+0-9 () .-]{8,20}' : undefined} onChange={e => setDetails(old => ({ ...old, [activeField[0]]: e.target.value }))} className="mt-2 w-full rounded-xl border bg-background p-3 text-base font-normal" /></label> : <fieldset><legend className="font-semibold">{field === 6 ? 'Une prise électrique est-elle disponible à moins de 60 m du véhicule ?' : 'Un accès à l’eau est-il disponible à proximité du véhicule ?'}</legend>{['yes', 'no'].map(value => <label key={value} className={button + ' mt-2 block'}><input type="radio" required name="access" checked={access[field === 6 ? 'electricity' : 'water'] === value} onChange={() => setAccess(old => ({ ...old, [field === 6 ? 'electricity' : 'water']: value }))} /> {value === 'yes' ? 'Oui' : 'Non'}</label>)}</fieldset>}
-      <button type="submit" className={primary}>{field === (hasAuto ? 7 : 5) ? 'Voir mon récapitulatif' : 'Continuer'}</button>
+      {activeField ? <label className="block font-semibold">{activeField[1]}<input key={activeField[0]} required type={activeField[2]} autoComplete={activeField[3]} value={details[activeField[0]]} maxLength={activeField[0] === 'zip' ? 5 : 180} pattern={activeField[0] === 'zip' ? '[0-9]{5}' : activeField[0] === 'phone' ? '[+0-9 () .-]{8,20}' : undefined} onChange={e => setDetails(old => ({ ...old, [activeField[0]]: e.target.value }))} className="mt-2 w-full rounded-xl border bg-background p-3 text-base font-normal" /></label> : <AutoPowerConfirmation checked={electricityConfirmed} onChange={setElectricityConfirmed} />}
+      <button type="submit" className={primary}>{field === lastField ? 'Voir mon récapitulatif' : 'Continuer'}</button>
       <button type="button" className={button} onClick={() => field > 0 ? setField(v => v - 1) : changeStage('date')}>← Question précédente</button>
       <p className="text-xs text-muted-foreground">Vos coordonnées servent à organiser le rendez-vous. <a href="/politique-confidentialite" className="underline">Confidentialité</a></p>
     </form>}
@@ -181,8 +187,7 @@ export function ChatBooking({ onBusy }: { onBusy: (busy: boolean) => void }) {
         <p><strong>{totals.price} € · {totals.duration} min</strong></p>
         <p>{fromDate(date).toLocaleDateString('fr-FR')} à {time} (Toulouse)</p>
         <p>{details.name} · {details.phone}<br />{details.email}<br />{details.street}, {details.zip} {details.city}</p>
-        {hasAuto && <p>Prise à moins de 60 m : {access.electricity === 'yes' ? 'oui' : 'non'} · Eau : {access.water === 'yes' ? 'oui' : 'non'}</p>}
-        {hasAuto && (access.electricity === 'no' || access.water === 'no') && <p>Un accès manque : appelez-nous pour vérifier les possibilités d’intervention.</p>}
+        {hasAuto && <p>Prise électrique à moins de 60 m du véhicule confirmée.</p>}
         <p>Règlement en fin de prestation. Déplacement offert jusqu’à 20 km ; au-delà, frais à confirmer avec l’équipe.</p>
       </div>
       <button className={primary} disabled={sending} onClick={submit}>{sending ? 'Confirmation en cours…' : 'Confirmer définitivement ma réservation'}</button>

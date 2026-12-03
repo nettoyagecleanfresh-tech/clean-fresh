@@ -21,11 +21,15 @@ export const BookingInputSchema = z.object({
   client_street: z.string(),
   client_zip: z.string(),
   client_city: z.string(),
-  auto_access: z.object({ electricity: z.boolean(), water: z.boolean() }).optional(),
+  auto_access: z.object({ electricity: z.boolean() }).optional(),
   cancel_token: z.string().min(1).max(3000), // token base64 déjà généré côté client
   gcal_event_id: z.string().regex(/^[a-v0-9]{5,1024}$/),
   analytics_test: z.boolean().optional(),
-});
+}).refine(
+  data => !data.items.some(item => item.service_id === "auto" || item.formule_id === "cuir-auto") ||
+    data.auto_access?.electricity === true,
+  { path: ["auto_access", "electricity"], message: "Une prise électrique à moins de 60 m du véhicule est indispensable." },
+);
 
 export type BookingInput = z.infer<typeof BookingInputSchema>;
 

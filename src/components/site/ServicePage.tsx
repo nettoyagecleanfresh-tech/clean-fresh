@@ -11,7 +11,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CalendarCheck, Check, MapPin, Phone, Sparkles, ArrowRight, Clock, Star, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { COMMUNES, COMPANY, SERVICES, type Service, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING, GOOGLE_REVIEWS_URL } from "@/data/site";
+import { COMMUNES, COMPANY, SERVICES, type Service, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING_FR, GOOGLE_REVIEWS_URL } from "@/data/site";
 import { ReviewsCarousel } from "@/components/site/ReviewsCarousel";
 import { FadeIn } from "@/components/ui/fade-in";
 import { SchemaService, SchemaFAQ, SchemaBreadcrumb } from "@/components/site/SchemaOrg";
@@ -145,7 +145,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
               ))}
             </ul>
             <p className="mt-1 text-xs leading-5 text-white/80">Selon la formule et les options choisies. Aucun paiement en ligne : règlement en fin de prestation.</p>
-            <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-white"><Star className="size-4 fill-amber-300 text-amber-300" aria-hidden="true" />{GOOGLE_REVIEW_RATING}/5 · {GOOGLE_REVIEW_COUNT} avis Google</p>
+            <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-white"><Star className="size-4 fill-amber-300 text-amber-300" aria-hidden="true" />{GOOGLE_REVIEW_RATING_FR}/5 · {GOOGLE_REVIEW_COUNT} avis Google</p>
           </div>}
           <div className="mt-4 flex flex-wrap justify-center gap-2.5 md:mt-8">
             {service.booking ? (
@@ -361,7 +361,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                         {[...Array(5)].map((_, i) => (
                           <Star key={i} className="size-3.5 fill-yellow-400 text-yellow-400" />
                         ))}
-                        <span className="ml-1 text-sm font-bold">{GOOGLE_REVIEW_RATING}</span>
+                        <span className="ml-1 text-sm font-bold">{GOOGLE_REVIEW_RATING_FR}</span>
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5">{GOOGLE_REVIEW_COUNT} avis vérifiés sur Google</p>
                     </div>

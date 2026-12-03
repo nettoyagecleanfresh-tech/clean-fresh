@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { bookingTotals, bookingItems, confirmAssistantBooking } from '../src/lib/assistantBooking';
+import { BookingInputSchema } from '../src/lib/bookingInput';
 import type { BookingInput, BookingResult } from '../src/lib/bookingServerFn';
 import type { CartItem } from '../src/data/bookingCatalogue';
 const item = { service: { id: 'auto', label: 'Auto' }, formule: { id: 'argent', name: 'Argent', price: 99, durationMin: 90, options: [{ id: 'acariens', name: 'Vapeur', price: 19 }] }, options: ['acariens'] } as CartItem;
@@ -8,6 +9,17 @@ assert.deepEqual(bookingTotals([item, item]), { price: 236, duration: 180 });
 assert.equal(bookingItems([item])[0]?.options[0]?.name, 'Vapeur');
 assert.equal(bookingItems([{ ...item, options: ['unknown'] }])[0]?.options.length, 0);
 const data = { items: bookingItems([item]), total_price: 118, duration_min: 90, booking_date: '2030-01-02', booking_time: '10:00', client_name: 'Test', client_email: 'test@example.com', client_phone: '0600000000', client_street: 'Rue test', client_zip: '31000', client_city: 'Toulouse', cancel_token: 'pending', gcal_event_id: 'abcde' } satisfies BookingInput;
+// Only vehicle services need a confirmed outlet. Older clients may still send water.
+const withPower = { ...data, auto_access: { electricity: true } };
+assert.ok(BookingInputSchema.safeParse(withPower).success);
+assert.deepEqual(BookingInputSchema.parse({ ...withPower, auto_access: { electricity: true, water: false } }), withPower);
+assert.equal(BookingInputSchema.safeParse(data).success, false);
+assert.equal(BookingInputSchema.safeParse({ ...data, auto_access: { electricity: false } }).success, false);
+const furniture = { ...data.items[0]!, service_id: 'cuir', formule_id: 'cuir-canape' };
+const carLeather = { ...furniture, formule_id: 'cuir-auto' };
+assert.ok(BookingInputSchema.safeParse({ ...data, items: [furniture] }).success);
+assert.equal(BookingInputSchema.safeParse({ ...data, items: [furniture, carLeather] }).success, false);
+assert.ok(BookingInputSchema.safeParse({ ...withPower, items: [furniture, carLeather] }).success);
 let creates = 0, emails = 0;
 let response: BookingResult = { success: true, gcal_event_id: 'abcde', cancel_token: 'signed' };
 const deps = { create: async () => { creates++; return response; }, email: async () => { emails++; } };
