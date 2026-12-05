@@ -46,7 +46,7 @@ export function Footer() {
           <ul className={`mt-4 space-y-2.5 text-sm text-ink-foreground/65 md:block ${textileOpen ? "block" : "hidden"}`}>
             {MENU_TEXTILE.map((s) => (
               <li key={s.slug}>
-                <Link to={s.slug} className="hover:text-ink-foreground transition-colors">
+                <Link to={s.slug} className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-ink-foreground focus-visible:outline-2 md:min-h-8">
                   {s.navLabel}
                 </Link>
               </li>
@@ -68,7 +68,7 @@ export function Footer() {
           <ul className={`mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 md:grid-cols-1 md:block text-sm text-ink-foreground/65 ${batimentOpen ? "grid" : "hidden"}`}>
             {MENU_BATIMENT.map((s) => (
               <li key={s.slug}>
-                <Link to={s.slug} className="hover:text-ink-foreground transition-colors">
+                <Link to={s.slug} className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-ink-foreground focus-visible:outline-2 md:min-h-8">
                   {s.navLabel}
                 </Link>
               </li>
@@ -98,7 +98,7 @@ export function Footer() {
                 <Mail className="size-4 shrink-0" /> {COMPANY.email}
               </a>
             </li>
-            <li className="text-ink-foreground/45">Toulouse & agglomération (31)</li>
+            <li className="text-ink-foreground/70">Toulouse & agglomération (31)</li>
             <li>
               <Link
                 to="/tarifs"
@@ -135,7 +135,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-ink-foreground/10 py-6 text-center text-xs text-ink-foreground/40 space-y-2">
+      <div className="border-t border-ink-foreground/10 py-6 text-center text-xs text-ink-foreground/70 space-y-2">
         <p>© 2026 Clean&Fresh — Tous droits réservés — Toulouse, Haute-Garonne</p>
         <div className="flex flex-wrap justify-center gap-4 text-ink-foreground/50">
           <Link to="/a-propos" className="hover:text-ink-foreground transition-colors">À Propos</Link>
@@ -185,7 +185,7 @@ export function StickyCallCta({ helpOpen, onHelp }: { helpOpen: boolean; onHelp:
             </Link>
           </>
         )}
-        <button id="site-help-trigger" type="button" onClick={onHelp} aria-label={helpOpen ? "Fermer l’assistant Clean&Fresh" : "Ouvrir l’assistant Clean&Fresh"} aria-haspopup="dialog" aria-expanded={helpOpen} aria-controls={helpOpen ? "cleanfresh-chat" : undefined} className={`${phoneManagement ? "hidden min-[600px]:inline-flex" : "inline-flex"} h-12 flex-col items-center justify-center gap-0.5 rounded-xl border border-primary/25 px-3 text-xs font-semibold text-primary hover:bg-primary/5 min-[600px]:h-11 min-[600px]:flex-row min-[600px]:gap-2 min-[600px]:px-5 min-[600px]:text-sm`}>
+        <button id="site-help-trigger" type="button" onClick={onHelp} aria-label={helpOpen ? "Aide, fermer l’assistant Clean&Fresh" : "Aide, ouvrir l’assistant Clean&Fresh"} aria-haspopup="dialog" aria-expanded={helpOpen} aria-controls={helpOpen ? "cleanfresh-chat" : undefined} className={`${phoneManagement ? "hidden min-[600px]:inline-flex" : "inline-flex"} h-12 flex-col items-center justify-center gap-0.5 rounded-xl border border-primary/25 px-3 text-xs font-semibold text-primary hover:bg-primary/5 min-[600px]:h-11 min-[600px]:flex-row min-[600px]:gap-2 min-[600px]:px-5 min-[600px]:text-sm`}>
           <Bot aria-hidden="true" className="size-5" /> Aide
         </button>
       </div>

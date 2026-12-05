@@ -20,7 +20,7 @@ export function TopBanner() {
   if (!visible) return null;
 
   return (
-    <div className="relative z-50 bg-accent-gradient text-accent-foreground">
+    <section aria-label="Réservation en ligne" className="relative z-50 bg-accent-gradient text-accent-foreground">
       <div className="flex items-center justify-center gap-2 px-3 py-1 pr-12 sm:gap-3 sm:px-4 sm:py-2 sm:pr-12">
         <CalendarCheck className="size-4 shrink-0" />
         <p className="text-sm font-semibold hidden sm:block">
@@ -44,6 +44,6 @@ export function TopBanner() {
       >
         <X className="size-3.5" />
       </button>
-    </div>
+    </section>
   );
 }
