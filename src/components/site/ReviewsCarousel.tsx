@@ -7,7 +7,7 @@ import { ALL_REVIEWS, reviewsForService } from "@/data/reviews";
 
 function GoogleLogo() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" className="shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
       <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
       <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
@@ -65,25 +65,27 @@ export function ReviewsCarousel({ category, subject }: { category?: string; subj
       <div className="mx-auto max-w-6xl px-4">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <GoogleLogo />
-                <h2 className="text-lg font-bold text-foreground">{heading}</h2>
-              </div>
-              <div className="mt-1 flex items-center gap-1.5">
-                <span className="text-3xl font-bold leading-none text-foreground">{GOOGLE_REVIEW_RATING_FR}</span>
-                <div className="flex gap-0.5">
-                  {[1,2,3,4].map(i => <Star key={i} className="size-4 fill-amber-400 text-amber-400" />)}
-                  <span className="relative inline-block size-4">
-                    <Star className="absolute size-4 text-gray-200" />
+          <div className="min-w-0 max-w-full">
+            <div className="flex items-center gap-2">
+              <GoogleLogo />
+              <h2 className="min-w-0 text-lg font-bold text-foreground">{heading}</h2>
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <div className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap">
+                <span className="shrink-0 whitespace-nowrap text-3xl font-bold leading-none tabular-nums text-foreground">
+                  {GOOGLE_REVIEW_RATING_FR}<span className="sr-only"> sur 5</span>
+                </span>
+                <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-px text-[min(1rem,20px)]">
+                  {[1, 2, 3, 4].map(i => <Star key={i} className="size-[1em] fill-amber-400 text-amber-400" />)}
+                  <span className="relative size-[1em]">
+                    <Star className="absolute inset-0 size-[1em] text-gray-200" />
                     <span className="absolute inset-0 overflow-hidden" style={{ width: `${Math.round((GOOGLE_REVIEW_RATING - 4) * 100)}%` }}>
-                      <Star className="size-4 fill-amber-400 text-amber-400" />
+                      <Star className="size-[1em] fill-amber-400 text-amber-400" />
                     </span>
                   </span>
-                </div>
-                <span className="text-sm text-muted-foreground">({GOOGLE_REVIEW_COUNT} avis sur l’entreprise)</span>
+                </span>
               </div>
+              <span className="min-w-0 basis-full text-sm text-muted-foreground sm:basis-auto">{GOOGLE_REVIEW_COUNT} avis sur l’entreprise</span>
             </div>
           </div>
 

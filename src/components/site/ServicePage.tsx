@@ -151,7 +151,10 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
               ))}
             </ul>
             <p className="mt-1 text-xs leading-5 text-white/80">Selon la formule et les options choisies. Aucun paiement en ligne : règlement en fin de prestation.</p>
-            <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-white"><Star className="size-4 fill-amber-300 text-amber-300" aria-hidden="true" />{GOOGLE_REVIEW_RATING_FR}/5 · {GOOGLE_REVIEW_COUNT} avis Google</p>
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-white">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap"><Star className="size-4 shrink-0 fill-amber-300 text-amber-300" aria-hidden="true" />{GOOGLE_REVIEW_RATING_FR}/5</span>
+              <span>· {GOOGLE_REVIEW_COUNT} avis Google</span>
+            </p>
           </div>}
           <div className="mt-4 flex flex-wrap justify-center gap-2.5 md:mt-8">
             {service.booking ? (
@@ -366,13 +369,13 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                       </svg>
                     </div>
                     <div className="min-w-0 flex-1 @max-[11rem]:order-2 @max-[11rem]:basis-full">
-                      <div className="flex items-center gap-1 @max-[11rem]:flex-wrap">
-                        <span aria-hidden="true" className="flex min-w-0 max-w-full items-center gap-1">
+                      <div className="flex min-w-0 items-center gap-1">
+                        <span aria-hidden="true" className="flex min-w-0 items-center gap-1 @max-[11rem]:gap-[3px]">
                           {[...Array(5)].map((_, i) => (
                             <Star key={i} className="size-3.5 min-w-0 fill-yellow-400 text-yellow-400" />
                           ))}
                         </span>
-                        <span className="ml-1 text-sm font-bold">{GOOGLE_REVIEW_RATING_FR}</span>
+                        <span className="ml-1 shrink-0 whitespace-nowrap text-sm font-bold @max-[11rem]:ml-0">{GOOGLE_REVIEW_RATING_FR}</span>
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5">{GOOGLE_REVIEW_COUNT} avis vérifiés sur Google</p>
                     </div>
