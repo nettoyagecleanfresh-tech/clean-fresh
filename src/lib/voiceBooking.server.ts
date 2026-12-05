@@ -315,7 +315,7 @@ export async function voiceResponse(request: Request): Promise<Response> {
     if (hasAuto && !c.electricite)
       return reply({
         statut: "PRISE_ELECTRIQUE_REQUISE",
-        message: "Une prise électrique à moins de 60 m du véhicule est indispensable pour confirmer la réservation.",
+        message: "Une prise électrique à 60 m maximum du véhicule est indispensable pour confirmer la réservation.",
       });
     const result = await createBooking(
       {

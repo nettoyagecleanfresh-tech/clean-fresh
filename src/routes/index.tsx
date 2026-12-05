@@ -1,3 +1,6 @@
+import sofaThumbnail from "@/assets/photo-07-480.webp";
+import hoodThumbnail from "@/assets/photo-05-480.webp";
+import { AudienceConsentNotice } from "@/components/site/AudienceConsent";
 import { HomeHeroMedia } from "@/components/site/HomeHeroMedia";
 import { buildLocalBusinessSchema } from "@/lib/businessSchema";
 import { DesktopBookingChoices } from "@/components/site/DesktopBookingChoices";
@@ -5,7 +8,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Armchair, BadgeCheck, BedDouble, CalendarCheck, Car, CheckCircle2, ChevronLeft, ChevronRight, Clock, Images, KeyRound, Layers, MapPin, PackageOpen, Phone, Star } from "lucide-react";
 import { COMMUNES, COMPANY, DISPLACEMENT_RULES, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING_FR, GOOGLE_REVIEWS_URL, SITE_URL } from "@/data/site";
-import { RECENT_GOOGLE_REVIEWS } from "@/data/reviews";
+import { DEEP_CLEAN_APARTMENT_REVIEW, RECENT_GOOGLE_REVIEWS } from "@/data/reviews";
 import { Button } from "@/components/ui/button";
 import { realisationDimensions } from "@/data/realisationDimensions";
 
@@ -55,13 +58,7 @@ const HERO_DESKTOP_REVIEWS = [
     "theme": "Appartement",
     "avatarUrl": ""
   },
-  {
-    "name": "Ludivine Lecerf",
-    "stars": 5,
-    "text": "l'appartement etait dans un état déplorable et le résultat final tout est parfait tout a était dégraisser nettoyer et désinfecter",
-    "theme": "Logement insalubre",
-    "avatarUrl": ""
-  },
+  DEEP_CLEAN_APARTMENT_REVIEW,
   {
     "name": "Mohammed Daoughi",
     "stars": 5,
@@ -295,8 +292,8 @@ function DesktopHeroReviews() {
 }
 
 const featuredWork = [
-  { photo: "/realisations/photo-07.webp", title: "Canapé en tissu", detail: "Détachage des assises et des accoudoirs.", page: "/nettoyage-canape-toulouse", link: "Nettoyage de canapé" },
-  { photo: "/realisations/photo-05.webp", title: "Hotte de cuisine", detail: "Dégraissage des surfaces de la hotte.", page: "/nettoyage-dappartement-ou-maison", link: "Grand nettoyage de logement" },
+  { photo: "/realisations/photo-07.webp", thumbnail: sofaThumbnail, title: "Canapé en tissu", detail: "Détachage des assises et des accoudoirs.", page: "/nettoyage-canape-toulouse", link: "Nettoyage de canapé" },
+  { photo: "/realisations/photo-05.webp", thumbnail: hoodThumbnail, title: "Hotte de cuisine", detail: "Dégraissage des surfaces de la hotte.", page: "/nettoyage-dappartement-ou-maison", link: "Grand nettoyage de logement" },
 ] as const;
 
 function CityLinks({ cities }: { cities: string[] }) {
@@ -486,6 +483,8 @@ function Index() {
         </div>
       </section>
 
+      <AudienceConsentNotice />
+
       <DesktopBookingChoices />
 
       <section className="mx-auto max-w-6xl px-4 py-7 sm:py-10" aria-labelledby="home-results">
@@ -498,8 +497,8 @@ function Index() {
             const [width, height] = realisationDimensions[work.photo] ?? [900, 1200];
             return <article key={work.photo} className="overflow-hidden rounded-xl border border-slate-200 bg-white sm:flex sm:items-center">
               <Link to="/nos-realisations" aria-label={`Voir les photos avant et après : ${work.title}`} className="relative block shrink-0 bg-slate-50 sm:w-32">
-                <img src={work.photo} width={width} height={height} loading="lazy" decoding="async" alt={`${work.title} avant et après nettoyage`} className="mx-auto h-auto w-full max-w-52" />
-                <img src="/logo.webp" width="400" height="400" loading="lazy" decoding="async" alt="" className="pointer-events-none absolute left-1/2 top-1/2 w-1/4 max-w-10 -translate-x-1/2 -translate-y-1/2 opacity-75" />
+                <img src={work.thumbnail} srcSet={`${work.thumbnail} 480w, ${work.photo} ${width}w`} sizes="(min-width: 640px) 8rem, min(46vw, 13rem)" width={width} height={height} loading="lazy" decoding="async" alt={`${work.title} avant et après nettoyage`} className="mx-auto h-auto w-full max-w-52" />
+                <img src="/logo-192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" className="pointer-events-none absolute left-1/2 top-1/2 w-1/4 max-w-10 -translate-x-1/2 -translate-y-1/2 opacity-75" />
               </Link>
               <div className="p-3 sm:p-4"><h3 className="font-bold leading-tight">{work.title}</h3><p className="my-2 text-sm text-slate-600">{work.detail}</p><Link to={work.page} className="text-sm font-semibold text-sky-900 underline underline-offset-4">{work.link}</Link></div>
             </article>;

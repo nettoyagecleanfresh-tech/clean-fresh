@@ -12,7 +12,7 @@ import { SERVICES, withAdditionalChairs } from "@/data/bookingCatalogue";
 import { signManagementToken, createCalendarEvent, buildEventDescription, checkSlotAvailable } from "@/lib/gcal-server";
 
 import { sendBookingEmailsRaw } from "./emailService";
-import { ensureEventActions, eventLinks, patchEvent } from "./calendarLifecycle";
+import { ensureEventActions, eventLinks } from "./calendarLifecycle";
 import { journalConversion } from "./metricJournal";
 
 import type { BookingInput, BookingResult } from "./bookingInput";
@@ -135,7 +135,7 @@ export async function createBooking(data: BookingInput, voiceFingerprint?: strin
       const summaryTitle = data.items.length > 1 ? `${firstItem?.formule_name} + ${data.items.length - 1} autre(s)` : firstItem?.formule_name;
 
       const gcalEvent = {
-        extendedProperties: { private: { cfConfirmationPending: "true", cfTotalPrice: String(data.total_price), cfPaymentAtEnd: "true", ...(voiceFingerprint ? { cfVoiceFingerprint: voiceFingerprint } : {}), cfAnalyticsSource: voiceFingerprint ? "phone" : "website", cfAnalyticsTest: data.analytics_test ? "true" : "false" } },
+        extendedProperties: { private: { cfConfirmationPending: "true", cfOwnerNotificationPending: "true", cfTotalPrice: String(data.total_price), cfPaymentAtEnd: "true", ...(voiceFingerprint ? { cfVoiceFingerprint: voiceFingerprint } : {}), cfAnalyticsSource: voiceFingerprint ? "phone" : "website", cfAnalyticsTest: data.analytics_test ? "true" : "false" } },
         id: data.gcal_event_id,
         summary: `${emoji} ${summaryTitle} — ${data.client_name}`,
         description,
@@ -176,7 +176,6 @@ export async function createBooking(data: BookingInput, voiceFingerprint?: strin
       const gcal_event_id = created.id;
       if (!gcal_event_id) return { success: false, gcal_event_id: null, cancel_token: data.cancel_token, error: created.error };
       await journalConversion('booking_confirmed', gcal_event_id, data.analytics_test === true);
-      let emailSent = false;
       try {
         await ensureEventActions(gcalEvent);
         // Utiliser le modèle détaillé bleu/blanc avec deux contenus séparés :
@@ -196,19 +195,13 @@ export async function createBooking(data: BookingInput, voiceFingerprint?: strin
           cancel_url: cancelUrl,
           review_url: (await eventLinks(gcalEvent)).review,
           estimated_duration: `${data.duration_min} min environ`,
-        });
-        await patchEvent(gcalEvent, {
-          cfConfirmationStart: startLocalStr,
-          cfConfirmationPending: "false",
-          cfOwnerSent: "true",
-        });
-        emailSent = true;
+        }, gcalEvent);
       } catch (error) {
         console.error('[booking] Email pending; scheduled retry', error instanceof Error ? error.message : 'unknown');
       }
       return {
         success: true,
-        emailSent,
+        emailSent: gcalEvent.extendedProperties.private.cfConfirmationPending === "false",
         gcal_event_id,
         cancel_token: data.cancel_token,
       };

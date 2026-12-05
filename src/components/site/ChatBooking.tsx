@@ -187,7 +187,7 @@ export function ChatBooking({ onBusy }: { onBusy: (busy: boolean) => void }) {
         <p><strong>{totals.price} € · {totals.duration} min</strong></p>
         <p>{fromDate(date).toLocaleDateString('fr-FR')} à {time} (Toulouse)</p>
         <p>{details.name} · {details.phone}<br />{details.email}<br />{details.street}, {details.zip} {details.city}</p>
-        {hasAuto && <p>Prise électrique à moins de 60 m du véhicule confirmée.</p>}
+        {hasAuto && <p>Prise électrique à 60 m maximum du véhicule confirmée.</p>}
         <p>Règlement en fin de prestation. Déplacement offert jusqu’à 20 km ; au-delà, frais à confirmer avec l’équipe.</p>
       </div>
       <button className={primary} disabled={sending} onClick={submit}>{sending ? 'Confirmation en cours…' : 'Confirmer définitivement ma réservation'}</button>

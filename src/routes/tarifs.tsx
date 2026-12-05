@@ -452,7 +452,7 @@ function TarifsPage() {
               },
               {
                 q: "Pouvez-vous intervenir le soir ou le week-end ?",
-                a: "Oui, nous sommes disponibles 7j/7, de 8h00 à 21h00 selon les créneaux proposés à la réservation en ligne.",
+                a: "Oui, y compris le dimanche. Vous pouvez nous appeler tous les jours de 6 h à 23 h. Les rendez-vous en ligne débutent entre 8 h et 21 h, selon la prestation et les créneaux disponibles.",
               },
             ].map(({ q, a }) => (
               <details

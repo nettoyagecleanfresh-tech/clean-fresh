@@ -217,7 +217,10 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                 </>
               )}
               {service.slug === "/nettoyage-extreme-toulouse" && (
-                <p className="mt-4 text-muted-foreground">Lorsque des objets accumulés empêchent l’accès aux pièces, découvrez comment nous organisons le <Link to="/nettoyage-diogene-toulouse" className="text-primary underline">tri et le débarras après un syndrome de Diogène</Link>.</p>
+                <>
+                  <p className="mt-4 text-muted-foreground">Découvrez en photos la remise au propre d’une <a href="/nos-realisations#salle-de-bain-encrassee" className="text-primary underline">salle de bain encrassée</a> et le nettoyage des <a href="/nos-realisations#cuisine-encrassee" className="text-primary underline">sols et surfaces d’une cuisine</a>.</p>
+                  <p className="mt-4 text-muted-foreground">Lorsque des objets accumulés empêchent l’accès aux pièces, découvrez comment nous organisons le <Link to="/nettoyage-diogene-toulouse" className="text-primary underline">tri et le débarras après un syndrome de Diogène</Link>.</p>
+                </>
               )}
               {service.slug === "/nettoyage-dappartement-ou-maison" && (
                 <p className="mt-4 text-muted-foreground">Pour un <Link to="/nettoyage-extreme-toulouse" className="text-primary underline">logement insalubre ou très encrassé</Link>, précisez l’état des surfaces pour obtenir un devis adapté.</p>
@@ -541,11 +544,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
       </FadeIn>}
 
       {/* ── AVIS CLIENTS ── */}
-      {bookingServiceId ? (
-        <ReviewsCarousel category={bookingServiceId} />
-      ) : (
-        <ReviewsCarousel />
-      )}
+      <ReviewsCarousel key={service.slug} category={intent.service} subject={service.short} />
 
       {/* ── MÉTHODE ── */}
       <FadeIn delay={0.1}>

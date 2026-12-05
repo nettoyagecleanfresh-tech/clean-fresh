@@ -23,8 +23,21 @@ export const RECENT_GOOGLE_REVIEWS = [
   },
 ];
 
+export const DEEP_CLEAN_APARTMENT_REVIEW = {
+  name: "Ludivine Lecerf",
+  initials: "L",
+  color: "#0f766e",
+  time: "Avis Google",
+  stars: 5,
+  text: "l'appartement etait dans un état déplorable et le résultat final tout est parfait tout a était dégraisser nettoyer et désinfecter",
+  categories: ["extreme"],
+  theme: "Appartement très encrassé",
+  avatarUrl: "",
+};
+
 export const ALL_REVIEWS = [
   ...RECENT_GOOGLE_REVIEWS,
+  DEEP_CLEAN_APARTMENT_REVIEW,
   {
     name: "Elise",
     initials: "E",
@@ -158,7 +171,7 @@ export const ALL_REVIEWS = [
     time: "Avis Google",
     stars: 5,
     text: "Contacté pour le nettoyage d'un appartement avant aménagement, la prestation a été très profesionnelle et de grande qualité, que se soit pour le ménage ou le nettoyage et la desinfection du canapé. Je recommande fortement",
-    categories: ["appartement", "canape", "fin-de-bail"],
+    categories: ["appartement", "canape"],
   },
   {
     name: "Lelièvre-Oury Floriane",
@@ -185,7 +198,7 @@ export const ALL_REVIEWS = [
     time: "Avis Google",
     stars: 5,
     text: "Très bon service, efficaces et professionnels. Ils ont fait un très bon travail de nettoyage, parfaitement adapté pour un état des lieux. Je recommande.",
-    categories: ["fin-de-bail", "appartement"],
+    categories: ["fin-de-bail"],
   },
   {
     name: "Sylvain Gil",
@@ -278,3 +291,9 @@ export const ALL_REVIEWS = [
     categories: ["canape", "tapis"],
   },
 ];
+
+export function reviewsForService(serviceId: string) {
+  const categories: Record<string, string> = { logement: "appartement", bail: "fin-de-bail" };
+  const category = categories[serviceId] ?? serviceId;
+  return ALL_REVIEWS.filter(review => review.categories.includes(category));
+}

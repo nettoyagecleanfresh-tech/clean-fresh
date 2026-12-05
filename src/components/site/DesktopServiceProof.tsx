@@ -3,7 +3,8 @@ import { Link } from '@tanstack/react-router';
 import { ArrowRight, Camera, Images, Maximize2, Star } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { realisations, type Realisation } from '@/data/realisations';
-import { ALL_REVIEWS } from '@/data/reviews';
+import { reviewsForService } from '@/data/reviews';
+import { serviceIntent } from '@/lib/serviceIntent';
 import { realisationDimensions } from '@/data/realisationDimensions';
 
 
@@ -35,9 +36,9 @@ export function ProofPhoto({ photo, enlarged = false, thumbnail = false }: { pho
 
 export function DesktopServiceProof({ slug, bookingServiceId }: { slug: string; bookingServiceId: string | null }) {
   const photos = selectedPhotos(slug, bookingServiceId);
-  const reviewCategory = bookingServiceId ?? (/appartement|fin-de-bail/.test(slug) ? 'appartement' : '');
-  const review = reviewCategory ? ALL_REVIEWS.find(item => item.stars === 5 && item.categories.includes(reviewCategory)) : undefined;
-  const quoteService = /diogene/.test(slug) ? 'diogene' : /extreme/.test(slug) ? 'extreme' : /fin-de-chantier/.test(slug) ? 'chantier' : /fin-de-bail/.test(slug) ? 'bail' : /appartement/.test(slug) ? 'logement' : /vitres/.test(slug) ? 'vitres' : /terrasse/.test(slug) ? 'terrasse' : '';
+  const intent = serviceIntent(slug);
+  const review = intent.service ? reviewsForService(intent.service)[0] : undefined;
+  const quoteService = intent.kind === 'quote' ? intent.service : undefined;
   if (!photos.length) return null;
   return <section id="resultats" aria-label="Avant / Après de nos interventions" className="border-b border-blue-100 bg-slate-50 py-3 lg:py-4">
       <div className="mx-auto max-w-6xl px-4">

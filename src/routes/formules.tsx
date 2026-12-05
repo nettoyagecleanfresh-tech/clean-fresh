@@ -1,4 +1,6 @@
 import { AutoPreparation } from "@/components/site/AutoPreparation";
+import { SERVICES as bookingServices } from "@/data/bookingCatalogue";
+import { serviceDisplayOptions } from "@/components/site/servicePresentation";
 import { optionDescription } from "@/data/optionDescriptions";
 import { useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -14,8 +16,23 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { BookingAvailabilityBanner } from "@/components/BookingAvailabilityBanner";
 import { BookingTrustBanner } from "@/components/BookingTrustBanner";
 
+const bookingFormules = new Map(bookingServices.flatMap(service => service.formules.map(formule => [formule.id, formule] as const)));
+
+function bookingFormule(id: string) {
+  const formule = bookingFormules.get(id);
+  if (!formule) throw new Error(`Formule de réservation introuvable : ${id}`);
+  return formule;
+}
+
+function withBookingDetails<T extends { id: string }>(items: T[]) {
+  return items.map(item => {
+    const { price, duration, options } = bookingFormule(item.id);
+    return { ...item, price: `${price} €`, duration, options };
+  });
+}
+
 const TITLE = "Réserver un nettoyage à Toulouse | Clean&Fresh";
-const DESC = "Réservez votre nettoyage à Toulouse : canapé dès 79 €, matelas et tapis dès 49 €, auto dès 69 €. Cuir et moquette : formules et créneaux en ligne.";
+const DESC = `Réservez votre nettoyage à Toulouse : canapé dès ${bookingFormule("canape-2").price} €, matelas dès ${bookingFormule("matelas-enfant").price} €, tapis dès ${bookingFormule("tapis-1").price} €, auto dès ${bookingFormule("bronze").price} €. Cuir et moquette sur rendez-vous.`;
 
 type FormulesSearch = {
   service?: string;
@@ -59,128 +76,51 @@ export const Route = createFileRoute("/formules")({
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
-const CANAPE_ITEMS = [
-  { id: "fauteuil",  label: "Fauteuil",           price: "49 €",        duration: "45 min", desc: "Injection-extraction de l'assise et du dossier. Résultat visible en moins d'1h." },
-  { id: "canape-2",  label: "Canapé 2 / 3 places", price: "79 €",       duration: "1h",     popular: true, desc: "Notre prestation la plus demandée. Assise, dossier et coussins amovibles traités en profondeur." },
-  { id: "canape-45", label: "Canapé 4 / 5 places", price: "99 €",       duration: "1h",     desc: "Grande surface traitée intégralement. Idéal même pour les canapés très encrassés." },
-  { id: "canape-angle", label: "Canapé textile d’angle ou en U", price: "99 €", duration: "1h", desc: "99 € par canapé, d’angle ou en U. Méridienne incluse. Options en supplément." },
-  { id: "pouf",      label: "Pouf",                price: "19 €",       duration: "30 min", desc: "Tissu, velours, toutes matières. Idéal à combiner avec le nettoyage canapé." },
-  { id: "chaise", label: "Lot de 4 chaises rembourrées", price: "69 €", duration: "1h", desc: "Nettoyage en profondeur des assises et dossiers de 4 chaises rembourrées." },
-  { id: "chaises-5", label: "Lot de 5 chaises rembourrées", price: "79 €", duration: "1h", desc: "Nettoyage en profondeur des assises et dossiers de 5 chaises rembourrées." },
-  { id: "chaises-6", label: "Lot de 6 chaises rembourrées", price: "89 €", duration: "1h", desc: "Nettoyage en profondeur des assises et dossiers de 6 chaises rembourrées. Chaise supplémentaire : +15 €." },
-];
+const CANAPE_ITEMS = withBookingDetails([
+  { id: "fauteuil",  label: "Fauteuil",           desc: "Injection-extraction de l'assise et du dossier. Résultat visible en moins d'1h." },
+  { id: "canape-2",  label: "Canapé 2 / 3 places", popular: true, desc: "Notre prestation la plus demandée. Assise, dossier et coussins amovibles traités en profondeur." },
+  { id: "canape-45", label: "Canapé 4 / 5 places", desc: "Grande surface traitée intégralement. Idéal même pour les canapés très encrassés." },
+  { id: "canape-angle", label: "Canapé textile d’angle ou en U", desc: "Prix par canapé, d’angle ou en U. Méridienne incluse. Options en supplément." },
+  { id: "pouf",      label: "Pouf",                desc: "Tissu, velours, toutes matières. Idéal à combiner avec le nettoyage canapé." },
+  { id: "chaise", label: "Lot de 4 chaises rembourrées", desc: "Nettoyage en profondeur des assises et dossiers de 4 chaises rembourrées." },
+  { id: "chaises-5", label: "Lot de 5 chaises rembourrées", desc: "Nettoyage en profondeur des assises et dossiers de 5 chaises rembourrées." },
+  { id: "chaises-6", label: "Lot de 6 chaises rembourrées", desc: "Nettoyage en profondeur des assises et dossiers de 6 chaises rembourrées. Chaise supplémentaire : +15 €." },
+]);
 
-const CANAPE_OPTIONS = [
-  { name: "Traitement anti-acariens et bactériens", price: 19, desc: "Élimination des acariens et bactéries (traitement professionnel). Recommandé pour les personnes sensibles.", popular: true },
-  { name: "Élimination des poils d'animaux", price: 15, desc: "Brossage mécanique spécifique avant l'injection-extraction.", popular: true },
-  { name: "Détachage intensif", price: 19, desc: "Traitement ciblé pour les tâches anciennes (sang, vin, encre, café).", popular: false },
-  { name: "Traitement anti-odeur", price: 15, desc: "Neutralisation moléculaire des mauvaises odeurs incrustées.", popular: true },
-];
+const CUIR_ITEMS = withBookingDetails([
+  { id: "cuir-fauteuil",  label: "Fauteuil",           desc: "Nettoyage manuel doux et respectueux." },
+  { id: "cuir-canape-2",  label: "Canapé 2/3 places",  popular: true, desc: "Nettoyage manuel du cuir. Soin nourrissant en option." },
+  { id: "cuir-canape-4",  label: "Canapé 4/5 places",  desc: "Nettoyage manuel des grandes assises. Soin nourrissant en option." },
+  { id: "cuir-canape-angle", label: "Canapé en U ou en angle", desc: "Nettoyage intégral grand format." },
+  { id: "cuir-pouf",      label: "Pouf",               desc: "Nettoyage manuel doux." },
+  { id: "cuir-chaise", label: "Lot de 4 chaises en cuir", desc: "Nettoyage manuel doux des assises et dossiers de 4 chaises en cuir." },
+  { id: "cuir-chaises-5", label: "Lot de 5 chaises en cuir", desc: "Nettoyage manuel doux des assises et dossiers de 5 chaises en cuir." },
+  { id: "cuir-chaises-6", label: "Lot de 6 chaises en cuir", desc: "Nettoyage manuel doux des assises et dossiers de 6 chaises en cuir. Chaise supplémentaire : +15 €." },
+  { id: "cuir-auto",      label: "Sièges auto cuir", desc: "Nettoyage manuel des sièges en cuir de l’habitacle." },
+]);
 
-const CUIR_ITEMS = [
-  { id: "cuir-fauteuil",  label: "Fauteuil",           price: "49 €",        duration: "45 min", desc: "Nettoyage manuel doux et respectueux." },
-  { id: "cuir-canape-2",  label: "Canapé 2/3 places",  price: "79 €",       duration: "1h",     popular: true, desc: "Soin complet et nettoyage à la main." },
-  { id: "cuir-canape-4",  label: "Canapé 4/5 places",  price: "99 €",       duration: "1h",     desc: "Soin complet et nettoyage à la main pour grand canapé." },
-  { id: "cuir-canape-angle", label: "Canapé en U ou en angle", price: "99 €", duration: "1h", desc: "Nettoyage intégral grand format." },
-  { id: "cuir-pouf",      label: "Pouf",               price: "19 €",       duration: "30 min", desc: "Nettoyage manuel doux." },
-  { id: "cuir-chaise", label: "Lot de 4 chaises en cuir", price: "69 €", duration: "1h", desc: "Nettoyage manuel doux des assises et dossiers de 4 chaises en cuir." },
-  { id: "cuir-chaises-5", label: "Lot de 5 chaises en cuir", price: "79 €", duration: "1h", desc: "Nettoyage manuel doux des assises et dossiers de 5 chaises en cuir." },
-  { id: "cuir-chaises-6", label: "Lot de 6 chaises en cuir", price: "89 €", duration: "1h", desc: "Nettoyage manuel doux des assises et dossiers de 6 chaises en cuir. Chaise supplémentaire : +15 €." },
-  { id: "cuir-auto",      label: "Sièges auto cuir", price: "59 €",    duration: "1h",     desc: "Tous les sièges du véhicule en cuir sont nettoyés pour 59 €." },
-];
-
-const CUIR_OPTIONS = [
-  { name: "Soin nourrissant & protecteur cuir", price: 25, desc: "Hydrate, assouplit et protège le cuir contre le craquèlement.", popular: true },
-  { name: "Détachage intensif", price: 19, desc: "Traitement ciblé pour les taches spécifiques.", popular: false },
-  { name: "Traitement anti-odeur", price: 15, desc: "Neutralisation moléculaire des mauvaises odeurs incrustées.", popular: false },
-];
-
-const CUIR_CARE_PRICES: Record<string, number> = {
-  "cuir-fauteuil": 19,
-  "cuir-canape-2": 25,
-  "cuir-canape-4": 29,
-  "cuir-canape-angle": 29,
-  "cuir-pouf": 15,
-  "cuir-chaise": 15,
-  "cuir-chaises-5": 15,
-  "cuir-chaises-6": 15,
-  "cuir-auto": 25,
-};
-
-const TAPIS_OPTIONS = [
-  { name: "Traitement anti-acariens et bactériens", price: 19, desc: "Élimination des acariens et bactéries (traitement professionnel) dans les fibres du tapis.", popular: true },
-  { name: "Nettoyage recto-verso", price: 25, desc: "Nettoyage des deux faces du tapis pour un résultat total." },
-  { name: "Détachage intensif", price: 19, desc: "Traitement ciblé pour les tâches anciennes (sang, vin, encre, café)." },
-  { name: "Traitement anti-odeur", price: 15, desc: "Neutralisation moléculaire des mauvaises odeurs incrustées.", popular: true },
-];
-
-const MATELAS_OPTIONS = [
-  { name: "Traitement anti-acariens et bactériens", price: 19, desc: "Élimination des acariens et bactéries (traitement professionnel). Indispensable pour les allergiques.", popular: true },
-  { name: "Détachage intensif", price: 19, desc: "Traitement ciblé pour les tâches résistantes (transpiration, sang…)." },
-  { name: "Traitement anti-odeur", price: 15, desc: "Neutralisation moléculaire des mauvaises odeurs incrustées.", popular: true },
-  { name: "Traitement enzymatique intensif", price: 19, desc: "Traitement ciblé des résidus organiques sur les textiles compatibles." },
-];
-
-const AUTO_PACKS = [
+const AUTO_PACKS = withBookingDetails([
   {
-    id: "bronze", emoji: "🥉", name: "Pack Bronze", price: "69 €", tagline: "Entretien régulier", duration: "1h",
+    id: "bronze", emoji: "🥉", name: "Pack Bronze", tagline: "Entretien régulier",
     badge: null as string | null, featured: false,
     included: ["Aspiration complète de l'habitacle", "Aspiration complète du coffre", "Nettoyage et dégraissage de tous les plastiques du véhicule", "Nettoyage et dégraissage des plastiques du coffre"],
-    options: [
-      { name: "Protection UV & antistatique plastiques", price: 19, popular: true },
-      { name: "Traitement anti-acariens et bactériens", price: 19, popular: false },
-      { name: "Élimination des poils d'animaux", price: 25, popular: false },
-      { name: "Traitement anti-odeur (tabac, animaux)", price: 15, popular: true },
-      { name: "Nettoyage du ciel de toit", price: 29, popular: false },
-      { name: "Nettoyage des sièges auto", price: 39, popular: false },
-      { name: "Soin nourrissant & protecteur du cuir", price: 25, popular: false },
-    ],
   },
   {
-    id: "argent", emoji: "🥈", name: "Pack Argent", price: "99 €", tagline: "Nettoyage complet", duration: "1h30",
+    id: "argent", emoji: "🥈", name: "Pack Argent", tagline: "Nettoyage complet",
     badge: "⭐ Le + vendu" as string | null, featured: true,
     included: ["Tout le Pack Bronze inclus", "Shampouinage de tous les sièges du véhicule", "Méthode adaptée au revêtement des sièges", "Nettoyage des vitres sans traces"],
-    options: [
-      { name: "Traitement enzymatique intensif", price: 19, popular: false },
-      { name: "Protection UV & antistatique plastiques", price: 19, popular: false },
-      { name: "Traitement anti-acariens et bactériens", price: 19, popular: false },
-      { name: "Élimination des poils d'animaux", price: 25, popular: false },
-      { name: "Détachage intensif — siège très taché", price: 19, popular: false },
-      { name: "Traitement anti-odeur (tabac, animaux)", price: 15, popular: true },
-      { name: "Nettoyage du ciel de toit", price: 29, popular: false },
-      { name: "Shampouinage des tapis de sol", price: 15, popular: false },
-      { name: "Soin nourrissant & protecteur du cuir", price: 25, popular: false },
-    ],
   },
   {
-    id: "or", emoji: "🥇", name: "Pack Or", price: "129 €", tagline: "État showroom", duration: "2h",
+    id: "or", emoji: "🥇", name: "Pack Or", tagline: "État showroom",
     badge: "✨ Premium" as string | null, featured: false,
     included: ["Tout le Pack Argent inclus", "Shampouinage de toute la moquette de l'habitacle et du coffre", "Shampouinage des tapis", "Nettoyage des contours et bas de portes", "Nettoyage du contour de coffre"],
-    options: [
-      { name: "Traitement enzymatique intensif", price: 19, popular: false },
-      { name: "Protection UV & antistatique plastiques", price: 19, popular: false },
-      { name: "Traitement anti-acariens et bactériens", price: 19, popular: false },
-      { name: "Élimination des poils d'animaux", price: 25, popular: false },
-      { name: "Détachage intensif — tâche résistante", price: 19, popular: false },
-      { name: "Traitement anti-odeur (tabac, animaux)", price: 15, popular: true },
-      { name: "Nettoyage du ciel de toit", price: 29, popular: false },
-      { name: "Soin nourrissant & protecteur du cuir", price: 25, popular: false },
-    ],
   },
   {
-    id: "siege", emoji: "💺", name: "Rénovation siège", price: "59 €", tagline: "Ciblé", duration: "45 min",
+    id: "siege", emoji: "💺", name: "Rénovation siège", tagline: "Ciblé",
     badge: null as string | null, featured: false,
     included: ["Shampouinage de tous les sièges du véhicule", "Méthode et produits adaptés à chaque revêtement", "Tissu, Alcantara, cuir, velours et matières compatibles", "Traitement courant des taches et auréoles"],
-    options: [
-      { name: "Traitement enzymatique intensif", price: 19, popular: false },
-      { name: "Traitement anti-acariens et bactériens", price: 19, popular: true },
-      { name: "Élimination des poils d'animaux", price: 25, popular: false },
-      { name: "Détachage intensif — siège très taché", price: 19, popular: false },
-      { name: "Traitement anti-odeur (tabac, animaux)", price: 15, popular: true },
-      { name: "Soin nourrissant & protecteur du cuir", price: 25, popular: false },
-    ],
   },
-];
+]);
 
 // ─── SHARED COMPONENTS ────────────────────────────────────────────────────────
 
@@ -222,7 +162,7 @@ function MiniPriceCard({ title, price, items, badge, featured, icon }: {
   );
 }
 
-function OptionsBlock({ options, auto = false }: { auto?: boolean; options: { name: string; price: number; desc: string; popular?: boolean }[] }) {
+function OptionsBlock({ options, auto = false }: { auto?: boolean; options: { name: string; price: number | string; desc: string; popular?: boolean }[] }) {
   return (
     <div className="mt-5 rounded-2xl border border-dashed border-border bg-secondary/30 p-5">
       <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
@@ -337,7 +277,7 @@ function CanapeDetail() {
         </div>
       </div>
 
-      <OptionsBlock options={CANAPE_OPTIONS} />
+      <OptionsBlock options={item.options} />
     </div>
   );
 }
@@ -359,9 +299,6 @@ const CUIR_IMAGES: Record<string, string> = {
 function CuirDetail() {
   const [selected, setSelected] = useState("cuir-canape-2");
   const item = CUIR_ITEMS.find((i) => i.id === selected)!;
-  const options = CUIR_OPTIONS.map((option, index) =>
-    index === 0 ? { ...option, price: CUIR_CARE_PRICES[selected] ?? option.price } : option
-  );
 
   return (
     <div>
@@ -427,7 +364,7 @@ function CuirDetail() {
         </div>
       </div>
 
-      <OptionsBlock options={options} />
+      <OptionsBlock options={item.options} />
     </div>
   );
 }
@@ -558,11 +495,11 @@ const SVG_MATELAS_2PLACES = (
 
 // ─── TAPIS DETAIL ─────────────────────────────────────────────────────────────
 
-const TAPIS_ITEMS = [
-  { id: "tapis-1", label: "1 tapis", price: "49 €", duration: "45 min", desc: "Fibres et couleurs ravivées, Traitement des taches et odeurs. Résultat professionnel." },
-  { id: "tapis-2", label: "2 tapis", price: "79 €", duration: "1h",     desc: "Économisez 19 € vs 2 × 1 tapis. Traitement des taches et odeurs. Résultat professionnel." },
-  { id: "tapis-3", label: "3 tapis", price: "99 €", duration: "1h15",   desc: "Toute la maison en 1 visite. Traitement des taches et odeurs. Résultat professionnel." },
-];
+const TAPIS_ITEMS = withBookingDetails([
+  { id: "tapis-1", label: "1 tapis", desc: "Fibres et couleurs ravivées, Traitement des taches et odeurs. Résultat professionnel." },
+  { id: "tapis-2", label: "2 tapis", desc: "Deux tapis standard, jusqu’à 4 m² chacun, nettoyés au même rendez-vous." },
+  { id: "tapis-3", label: "3 tapis", desc: "Toute la maison en 1 visite. Traitement des taches et odeurs. Résultat professionnel." },
+]);
 
 function TapisDetail() {
   const [selected, setSelected] = useState("tapis-2");
@@ -640,7 +577,7 @@ function TapisDetail() {
         </div>
       </div>
 
-      <OptionsBlock options={TAPIS_OPTIONS} />
+      <OptionsBlock options={item.options} />
     </div>
   );
 }
@@ -713,7 +650,8 @@ function AutoDetail() {
               ["Aspiration et plastiques", "Oui", "Oui", "Oui"],
               ["Nettoyage des sièges", "Option", "Oui", "Oui"],
               ["Vitres intérieures", "Option", "Oui", "Oui"],
-              ["Shampouinage moquettes et tapis", "Non", "Non", "Oui"],
+              ["Shampouinage des tapis de sol", "Option", "Option", "Oui"],
+              ["Shampouinage de la moquette de l’habitacle", "Non", "Non", "Oui"],
               ["Contours de portes et coffre", "Non", "Non", "Oui"],
             ].map(([label, ...values]) => <tr key={label} className="border-b border-border/50 last:border-0">
               <th scope="row" className="py-3 pr-2 font-normal text-muted-foreground">{label}</th>
@@ -758,7 +696,7 @@ function AutoDetail() {
       </div>
 
       {item.options && item.options.length > 0 && (
-        <OptionsBlock auto options={item.options.map(o => ({...o, desc: "S'ajoute au tarif de base lors de la réservation."}))} />
+        <OptionsBlock auto options={item.options} />
       )}
     </div>
   );
@@ -766,11 +704,11 @@ function AutoDetail() {
 
 // ─── MATELAS DETAIL ───────────────────────────────────────────────────────────
 
-const MATELAS_ITEMS = [
-  { id: "matelas-enfant", label: "Matelas enfant",   price: "49 €", duration: "30 min", desc: "Largeur inférieure à 90 cm. Nettoyage des deux faces toujours inclus, sous réserve de compatibilité du textile. Traitement anti-acariens en option." },
-  { id: "matelas-1",      label: "Matelas 1 place",  price: "69 €", duration: "1h",     desc: "Largeur de 90 à 130 cm. Nettoyage des deux faces et traitement courant des taches et odeurs." },
-  { id: "matelas-2",      label: "Matelas 2 places", price: "99 €", duration: "1h",     desc: "Largeur à partir de 140 cm. Nettoyage des deux faces et traitement courant des taches et odeurs." },
-];
+const MATELAS_ITEMS = withBookingDetails([
+  { id: "matelas-enfant", label: "Matelas enfant",   desc: "Largeur inférieure à 90 cm. Nettoyage des deux faces toujours inclus, sous réserve de compatibilité du textile. Traitement anti-acariens en option." },
+  { id: "matelas-1",      label: "Matelas 1 place",  desc: "Largeur de 90 à 130 cm. Nettoyage des deux faces et traitement courant des taches et odeurs." },
+  { id: "matelas-2",      label: "Matelas 2 places", desc: "Largeur à partir de 140 cm. Nettoyage des deux faces et traitement courant des taches et odeurs." },
+]);
 
 function MatelasDetail() {
   const [selected, setSelected] = useState("matelas-1");
@@ -854,52 +792,55 @@ function MatelasDetail() {
         </div>
       </div>
 
-      <OptionsBlock options={MATELAS_OPTIONS} />
+      <OptionsBlock options={item.options} />
     </div>
   );
 }
 
-const MOQUETTE_ITEMS = [
-  { id: "moquette-petite", label: "Petite moquette", surface: "Moins de 12 m²", price: "99 €", duration: "1h", image: "/images/moquette/petite-piece.webp" },
-  { id: "moquette-standard", label: "Moquette moyenne", surface: "De 12 à 20 m²", price: "149 €", duration: "1h30", image: "/images/moquette/piece-standard.webp" },
-  { id: "moquette-grande", label: "Grande moquette", surface: "Plus de 20 m²", price: "199 €", duration: "2h", image: "/images/moquette/grande-piece.webp" },
-];
+const MOQUETTE_ITEMS = withBookingDetails([
+  { id: "moquette-petite", label: "Petite moquette", surface: "Moins de 12 m²", image: "/images/moquette/petite-piece.webp" },
+  { id: "moquette-standard", label: "Moquette moyenne", surface: "De 12 à 20 m²", image: "/images/moquette/piece-standard.webp" },
+  { id: "moquette-grande", label: "Grande moquette", surface: "Plus de 20 m²", image: "/images/moquette/grande-piece.webp" },
+]);
 
 function MoquetteDetail() {
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {MOQUETTE_ITEMS.map((item) => (
-        <div key={item.id} className="flex flex-col rounded-2xl border border-border bg-white p-6 shadow-sm">
-          <div className="mb-4 flex h-36 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-2">
-            <img
-              src={item.image}
-              alt={`${item.label} — nettoyage de moquette à Toulouse`}
-              className="h-full w-full object-contain mix-blend-multiply"
-              loading="lazy"
-              decoding="async"
-            />
+    <div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {MOQUETTE_ITEMS.map((item) => (
+          <div key={item.id} className="flex flex-col rounded-2xl border border-border bg-white p-6 shadow-sm">
+            <div className="mb-4 flex h-36 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-2">
+              <img
+                src={item.image}
+                alt={`${item.label} — nettoyage de moquette à Toulouse`}
+                className="h-full w-full object-contain mix-blend-multiply"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p className="text-sm font-bold text-foreground">{item.label}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{item.surface}</p>
+            <p className="mt-4 text-4xl font-black text-primary">{item.price}</p>
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Clock className="size-3.5" /> Environ {item.duration} d'intervention
+            </p>
+            <ul className="my-5 flex-1 space-y-2 text-sm text-foreground/80">
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /> Injection-extraction professionnelle</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /> Traitement courant des taches</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /> Options spécialisées disponibles</li>
+            </ul>
+            <Link
+              to="/reserver" reloadDocument
+              search={{ service: "moquette", formule: item.id, from: "formules" }}
+              onClick={() => window.scrollTo(0, 0)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            >
+              <CalendarCheck className="size-4" /> Je réserve
+            </Link>
           </div>
-          <p className="text-sm font-bold text-foreground">{item.label}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{item.surface}</p>
-          <p className="mt-4 text-4xl font-black text-primary">{item.price}</p>
-          <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Clock className="size-3.5" /> Environ {item.duration} d'intervention
-          </p>
-          <ul className="my-5 flex-1 space-y-2 text-sm text-foreground/80">
-            <li className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /> Injection-extraction professionnelle</li>
-            <li className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /> Traitement courant des taches</li>
-            <li className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /> Options spécialisées disponibles</li>
-          </ul>
-          <Link
-            to="/reserver" reloadDocument
-            search={{ service: "moquette", formule: item.id, from: "formules" }}
-            onClick={() => window.scrollTo(0, 0)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
-          >
-            <CalendarCheck className="size-4" /> Je réserve
-          </Link>
-        </div>
-      ))}
+        ))}
+      </div>
+      <OptionsBlock options={serviceDisplayOptions("moquette")} />
     </div>
   );
 }
@@ -912,7 +853,7 @@ const CATEGORY_CATALOG = [
     icon: <Armchair className="size-7" />,
     title: "Nettoyage Canapés, Fauteuils & Chaises",
     sub: "Injection-extraction sur textiles compatibles",
-    priceFrom: "49 €",
+    priceFrom: `${bookingFormule("fauteuil").price} €`,
     priceLabel: "Fauteuil",
     bullets: ["Fauteuil, canapé 2/3, 4/5 places", "Canapé U/angle, pouf, chaise", "Options anti-acariens, anti-odeur"],
     recommended: false,
@@ -924,7 +865,7 @@ const CATEGORY_CATALOG = [
     icon: <BedDouble className="size-7" />,
     title: "Nettoyage Matelas",
     sub: "Nettoyage des deux faces toujours inclus · Option anti-acariens",
-    priceFrom: "49 €",
+    priceFrom: `${bookingFormule("matelas-enfant").price} €`,
     priceLabel: "Matelas enfant",
     bullets: ["Matelas enfant, 1 place, 2 places", "Deux faces incluses pour chaque matelas", "Traitement anti-acariens en option"],
     recommended: false,
@@ -936,7 +877,7 @@ const CATEGORY_CATALOG = [
     icon: <Layers className="size-7" />,
     title: "Nettoyage Tapis",
     sub: "Méthode selon la fibre · Séchage selon l’épaisseur et l’aération",
-    priceFrom: "49 €",
+    priceFrom: `${bookingFormule("tapis-1").price} €`,
     priceLabel: "1 tapis",
     bullets: ["1 tapis, 2 tapis, 3 tapis", "Format standard jusqu'à 4 m² par tapis", "Options anti-acariens, recto-verso"],
     recommended: false,
@@ -948,9 +889,9 @@ const CATEGORY_CATALOG = [
     icon: <Layers className="size-7" />,
     title: "Nettoyage Moquette",
     sub: "Injection-extraction · Réservation en ligne",
-    priceFrom: "99 €",
+    priceFrom: `${bookingFormule("moquette-petite").price} €`,
     priceLabel: "Moins de 12 m²",
-    bullets: ["Moins de 12 m² : 99 €", "De 12 à 20 m² : 149 €", "Plus de 20 m² : 199 €"],
+    bullets: MOQUETTE_ITEMS.map(item => `${item.surface} : ${item.price}`),
     recommended: false,
     offers: MOQUETTE_ITEMS.map(item => ({ label: item.label + " · " + item.surface, price: item.price })),
     content: <MoquetteDetail />,
@@ -960,7 +901,7 @@ const CATEGORY_CATALOG = [
     icon: <Car className="size-7" />,
     title: "Nettoyage Auto",
     sub: "Nettoyage intérieur sur place · À domicile ou sur votre lieu de travail",
-    priceFrom: "69 €",
+    priceFrom: `${bookingFormule("bronze").price} €`,
     priceLabel: "Pack Bronze",
     bullets: ["Bronze : aspiration et plastiques", "Argent : Bronze + sièges et vitres", "Or : Argent + moquettes, tapis et contours"],
     recommended: false,
@@ -972,7 +913,7 @@ const CATEGORY_CATALOG = [
     icon: <Armchair className="size-7" />,
     title: "Nettoyage Cuir — Canapés, Fauteuils & Chaises",
     sub: "Nettoyage manuel doux · Soin nourrissant en option",
-    priceFrom: "49 €",
+    priceFrom: `${bookingFormule("cuir-fauteuil").price} €`,
     priceLabel: "Fauteuil en cuir",
     bullets: ["Fauteuil, canapé 2/3, 4/5 places", "Chaises et sièges auto cuir", "Traitement nourrissant en option"],
     recommended: false,

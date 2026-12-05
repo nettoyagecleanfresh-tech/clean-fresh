@@ -28,7 +28,7 @@ export const BookingInputSchema = z.object({
 }).refine(
   data => !data.items.some(item => item.service_id === "auto" || item.formule_id === "cuir-auto") ||
     data.auto_access?.electricity === true,
-  { path: ["auto_access", "electricity"], message: "Une prise électrique à moins de 60 m du véhicule est indispensable." },
+  { path: ["auto_access", "electricity"], message: "Une prise électrique à 60 m maximum du véhicule est indispensable." },
 );
 
 export type BookingInput = z.infer<typeof BookingInputSchema>;

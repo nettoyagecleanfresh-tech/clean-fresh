@@ -140,10 +140,19 @@ function serviceLink(photo: Realisation) {
   return pages[photo.category] ?? '/nettoyage-dappartement-ou-maison';
 }
 
+const photoAnchors: Record<string, string> = {
+  "/realisations/photo-22.webp": "chambre-encombree",
+  "/realisations/photo-39.webp": "salle-de-bain-encrassee",
+  "/realisations/photo-40.webp": "cuisine-encrassee",
+};
+
 function GalleryBookingLink({ photo }: { photo: Realisation }) {
   const intent = serviceIntent(serviceLink(photo));
   const classes = "mt-3 flex min-h-11 items-center justify-center rounded-full bg-blue-950 px-5 py-3 text-sm font-bold text-white hover:bg-blue-900";
-  return intent.kind === "booking" && intent.service ? (
+  if (intent.kind === "quote") {
+    return <Link to="/contactez-nous" search={{ service: intent.service }} className={classes}>Demander un devis<ArrowUpRight className="ml-2 size-4" /></Link>;
+  }
+  return intent.service ? (
     <RealisationBookingLink photo={photo} service={intent.service} from="gallery" className={classes} />
   ) : (
     <Link to="/formules" resetScroll className={classes}>Réserver en ligne<ArrowUpRight className="ml-2 size-4" /></Link>
@@ -185,7 +194,7 @@ function GaleriePage() {
       </div>
       <p aria-live="polite" className="mb-6 text-center text-sm text-slate-600">{photos.length} réalisations · Appuyez sur une photo pour l’agrandir</p>
       <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
-        {photos.map(photo => <figure key={photo.src} id={photo.src === "/realisations/photo-22.webp" ? "chambre-encombree" : undefined} className="mb-6 scroll-mt-24 break-inside-avoid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+        {photos.map(photo => <figure key={photo.src} id={photoAnchors[photo.src]} className="mb-6 scroll-mt-24 break-inside-avoid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
           <button type="button" onClick={event => { opener.current = event.currentTarget; setSelected(photo); }} aria-label={`Agrandir : ${photo.title}`} className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-blue-900">
             <Photo photo={photo} />
             <span aria-hidden="true" className="absolute bottom-3 right-3 rounded-full bg-white/95 p-2 text-slate-800 shadow-sm transition-transform group-hover:scale-110"><ZoomIn className="size-4" /></span>
@@ -222,7 +231,7 @@ function GaleriePage() {
       <h2 className="text-2xl font-bold text-slate-900">Un problème de taches, de poils ou d’odeurs ?</h2>
       <div className="mt-5 space-y-3">
         <details className="rounded-2xl border bg-white p-5"><summary className="cursor-pointer font-semibold">Nettoyage insalubre et après syndrome de Diogène à Toulouse</summary><p className="mt-3 text-sm leading-relaxed text-slate-600">Pour un logement très encombré ou insalubre, décrivez les pièces, les surfaces et les déchets à prendre en charge. Les photos permettent de préparer un devis adapté. Une situation liée au syndrome de Diogène doit être précisée dans votre demande : elle ne se déduit pas du seul aspect d’une pièce.</p></details>
-        <details className="rounded-2xl border bg-white p-5"><summary className="cursor-pointer font-semibold">Nettoyage des taches d’urine de chat sur un canapé ou un matelas</summary><p className="mt-3 text-sm leading-relaxed text-slate-600">Précisez l’origine de la tache, son ancienneté et les produits déjà utilisés dans votre demande. Une photo aide à évaluer le tissu et les auréoles, mais ne permet pas de mesurer les odeurs. Le traitement et le résultat possible dépendent du support et de la profondeur de l’imprégnation.</p></details>
+        <details className="rounded-2xl border bg-white p-5"><summary className="cursor-pointer font-semibold">Nettoyage des taches d’urine de chat sur un canapé ou un matelas</summary><p className="mt-3 text-sm leading-relaxed text-slate-600">Pour un <Link to="/nettoyage-canape-toulouse" className="font-semibold text-blue-900 underline">canapé en tissu</Link> ou un <Link to="/nettoyage-matelas-toulouse" className="font-semibold text-blue-900 underline">matelas</Link>, indiquez la date de la tache et les produits déjà utilisés. Une photo aide à évaluer les auréoles. Précisez aussi si une odeur persiste car le traitement dépend de la profondeur de l’imprégnation.</p></details>
         <details className="rounded-2xl border bg-white p-5"><summary className="cursor-pointer font-semibold">Retrait des poils de chien et de chat dans une voiture</summary><p className="mt-3 text-sm leading-relaxed text-slate-600">Les poils peuvent s’accrocher aux sièges, aux tapis et à la moquette du coffre. Envoyez une vue d’ensemble et une photo rapprochée des zones concernées pour préciser votre demande de nettoyage intérieur.</p></details>
         <details className="rounded-2xl border bg-white p-5"><summary className="cursor-pointer font-semibold">Traitement des odeurs et des taches d’origine organique</summary><p className="mt-3 text-sm leading-relaxed text-slate-600">Indiquez la source de l’odeur si vous la connaissez, le textile concerné et la date de l’incident. Une tache visible et une odeur persistante nécessitent une évaluation différente : nous vous orientons selon votre situation, sans promettre un résultat identique sur tous les supports.</p></details>
       </div>
