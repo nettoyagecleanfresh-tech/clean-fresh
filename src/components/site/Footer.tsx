@@ -153,7 +153,7 @@ export function StickyCallCta({ helpOpen, onHelp }: { helpOpen: boolean; onHelp:
   const intent = serviceIntent(pathname);
   const inBooking = /^\/reserver\/?$/.test(pathname);
   const phoneManagement = /^\/(annuler|upsell)\/?$/.test(pathname);
-  const reserveClass = "inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-accent-gradient px-3 text-sm font-bold text-accent-foreground shadow-[var(--shadow-soft)] min-[600px]:h-11 min-[600px]:px-6";
+  const reserveClass = "site-action flex rounded-xl bg-accent-gradient font-bold text-accent-foreground shadow-[var(--shadow-soft)]";
   const returnToBooking = () => {
     if (helpOpen) onHelp();
     const currentStep = document.getElementById("booking-start");
@@ -163,30 +163,35 @@ export function StickyCallCta({ helpOpen, onHelp }: { helpOpen: boolean; onHelp:
 
   return (
     <nav aria-label="Actions rapides" data-checkout={inBooking || undefined} className="site-actions fixed inset-x-0 bottom-0 z-50 border-t border-border/70 bg-background shadow-[0_-3px_15px_rgba(15,35,60,0.07)]">
-      <div className="mx-auto flex justify-center gap-2 min-[600px]:gap-3">
-        <a
-          href={COMPANY.phoneHref}
-          data-conversion-location="sticky_actions"
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary-gradient px-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] min-[600px]:h-11 min-[600px]:flex-none min-[600px]:px-6"
-        >
-          <Phone aria-hidden="true" className="size-4" /><span className="min-[600px]:hidden">Appeler</span><span className="hidden min-[600px]:inline">{COMPANY.phone}</span>
-        </a>
+      <div className="site-actions-row">
+        {intent.kind !== "quote" && (
+          <a
+            href={COMPANY.phoneHref}
+            data-conversion-location="sticky_actions"
+            className="site-action flex rounded-xl bg-primary-gradient font-bold text-primary-foreground shadow-[var(--shadow-soft)]"
+          >
+            <Phone aria-hidden="true" className="size-4" />
+            <span className="site-call-label">Appeler</span><span className="site-call-number">{COMPANY.phone}</span>
+          </a>
+        )}
         {inBooking ? (
           <button type="button" className={reserveClass} onClick={returnToBooking}>
-            <CalendarCheck aria-hidden="true" className="size-4" /> Ma réservation
+            <CalendarCheck aria-hidden="true" className="size-4" /><span>Ma réservation</span>
           </button>
         ) : (
           <>
-            {intent.kind === "quote" && <Link to="/contactez-nous" search={{ service: intent.service }} data-conversion-location="sticky_actions" className={reserveClass}>
-              <Mail aria-hidden="true" className="size-4" /> Mon devis
-            </Link>}
-            <Link to="/formules" search={intent.kind === "booking" ? { service: intent.service } : {}} data-conversion-location="sticky_actions" className={intent.kind === "quote" ? reserveClass + " hidden min-[600px]:inline-flex" : reserveClass}>
-              <CalendarCheck aria-hidden="true" className="size-4" /> Je réserve
+            {intent.kind === "quote" && (
+              <Link to="/contactez-nous" search={{ service: intent.service }} data-conversion-location="sticky_actions" className={reserveClass}>
+                <Mail aria-hidden="true" className="size-4" /><span>Mon devis</span>
+              </Link>
+            )}
+            <Link to="/formules" search={intent.kind === "booking" ? { service: intent.service } : {}} data-conversion-location="sticky_actions" className={reserveClass}>
+              <CalendarCheck aria-hidden="true" className="size-4" /><span>Je réserve</span>
             </Link>
           </>
         )}
-        <button id="site-help-trigger" type="button" onClick={onHelp} aria-label={helpOpen ? "Aide, fermer l’assistant Clean&Fresh" : "Aide, ouvrir l’assistant Clean&Fresh"} aria-haspopup="dialog" aria-expanded={helpOpen} aria-controls={helpOpen ? "cleanfresh-chat" : undefined} className={`${phoneManagement ? "hidden min-[600px]:inline-flex" : "inline-flex"} h-12 flex-col items-center justify-center gap-0.5 rounded-xl border border-primary/25 px-3 text-xs font-semibold text-primary hover:bg-primary/5 min-[600px]:h-11 min-[600px]:flex-row min-[600px]:gap-2 min-[600px]:px-5 min-[600px]:text-sm`}>
-          <Bot aria-hidden="true" className="size-5" /> Aide
+        <button id="site-help-trigger" type="button" onClick={onHelp} aria-label={helpOpen ? "Aide, fermer l’assistant Clean&Fresh" : "Aide, ouvrir l’assistant Clean&Fresh"} aria-haspopup="dialog" aria-expanded={helpOpen} aria-controls={helpOpen ? "cleanfresh-chat" : undefined} className={`site-action rounded-xl border border-primary/25 font-semibold text-primary hover:bg-primary/5 ${phoneManagement ? "hidden min-[600px]:flex" : "flex"}`}>
+          <Bot aria-hidden="true" className="size-4" /><span>Aide</span>
         </button>
       </div>
     </nav>
