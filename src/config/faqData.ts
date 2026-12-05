@@ -36,7 +36,7 @@ export const faqData: FAQNode[] = [
       {
         id: "horaires",
         question: "Quels sont vos horaires et travaillez-vous le dimanche ?",
-        answer: "Nous travaillons du lundi au dimanche, 7j/7, de 8h00 à 21h00 selon les disponibilités du planning. Des interventions sont possibles le dimanche."
+        answer: "Vous pouvez nous appeler tous les jours de 6 h à 23 h. Les rendez-vous en ligne débutent entre 8 h et 21 h selon les disponibilités, y compris le dimanche."
       },
       {
         id: "devis-photos",
@@ -73,7 +73,7 @@ export const faqData: FAQNode[] = [
       {
         id: "logistique-auto",
         question: "Comment préparer le véhicule et son stationnement ?",
-        answer: "Videz l’habitacle et le coffre, y compris les vide-poches, et retirez les sièges enfants. Une prise électrique à moins de 60 mètres du véhicule est indispensable. En parking souterrain ou dans la rue, prévoyez assez d’espace pour ouvrir les portes. En cas de forte pluie sans abri, le rendez-vous peut être reporté."
+        answer: "Videz l’habitacle et le coffre, y compris les vide-poches, et retirez les sièges enfants. Une prise électrique à 60 m maximum du véhicule est indispensable. En parking souterrain ou dans la rue, prévoyez assez d’espace pour ouvrir les portes. En cas de forte pluie sans abri, le rendez-vous peut être reporté."
       }
     ]
   },

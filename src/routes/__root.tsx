@@ -1,5 +1,5 @@
 import { ConversionTracking } from "@/components/site/ConversionTracking";
-import { AudienceConsent } from "@/components/site/AudienceConsent";
+import { AudienceConsentNotice, AudienceConsentProvider, AudienceConsentSettings } from "@/components/site/AudienceConsent";
 import { sanitizeAnalyticsEvent } from "@/lib/analyticsPolicy";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -15,6 +15,8 @@ import { useEffect, useState, lazy, Suspense, type ReactNode } from "react";
 import { Home, CalendarCheck, Sofa, Sparkles, Phone } from "lucide-react";
 
 import appCss from "../styles.css?url";
+import bodyFont from "@/assets/fonts/figtree-latin.woff2?url";
+import headingFont from "@/assets/fonts/outfit-latin.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { OG_IMAGE, COMPANY } from "@/data/site";
 import { Header } from "@/components/site/Header";
@@ -173,12 +175,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600&display=swap",
-      },
+      { rel: "preload", as: "font", type: "font/woff2", href: bodyFont, crossOrigin: "anonymous" },
+      { rel: "preload", as: "font", type: "font/woff2", href: headingFont, crossOrigin: "anonymous" },
       { rel: "icon", href: "/favicon.ico", sizes: "64x64" },
       // DNS prefetch pour les services tiers
       { rel: "dns-prefetch", href: "https://api.web3forms.com" },
@@ -226,6 +224,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AudienceConsentProvider pathname={location.pathname}>
       <div className="flex min-h-screen flex-col overflow-x-clip w-full">
         <div className="sticky top-0 z-50" data-home-header={location.pathname === "/" || undefined}>
           {!location.pathname.startsWith("/reserver") && <TopBanner />}
@@ -235,6 +234,7 @@ function RootComponent() {
         <main className="flex-1">
           <Outlet />
         </main>
+        {location.pathname !== "/" && <AudienceConsentNotice />}
         <Footer />
       </div>
       <StickyCallCta helpOpen={chatOpen} onHelp={toggleHelp} />
@@ -246,10 +246,11 @@ function RootComponent() {
         </div>
       )}
       <ConversionTracking />
-      <AudienceConsent />
+      <AudienceConsentSettings />
       <div aria-hidden="true" className="h-[var(--site-actions-height)]" />
       <Analytics beforeSend={sanitizeAnalyticsEvent} />
       <SpeedInsights beforeSend={sanitizeAnalyticsEvent} />
+      </AudienceConsentProvider>
     </QueryClientProvider>
   );
 }

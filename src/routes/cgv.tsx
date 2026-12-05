@@ -65,7 +65,7 @@ function CGVPage() {
 
             <h2>5. Conditions d'intervention</h2>
             <p>
-              Le client met à disposition une prise électrique accessible pour le matériel de nettoyage. Pour un nettoyage auto, cette prise doit se trouver à moins de 60 mètres du véhicule.
+              Le client met à disposition une prise électrique accessible pour le matériel de nettoyage. Pour un nettoyage auto, cette prise doit se trouver à 60 m maximum du véhicule.
               Le client doit s'assurer que la zone d'intervention est accessible.
             </p>
 

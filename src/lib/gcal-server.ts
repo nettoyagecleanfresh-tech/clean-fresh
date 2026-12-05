@@ -395,7 +395,7 @@ export function buildEventDescription(params: {
 ${itemsDetails}
 ${params.auto_access ? `
 🚗 ACCÈS AUTO :
-Prise électrique à moins de 60 m du véhicule : ${params.auto_access.electricity ? "Oui" : "Non"}
+Prise électrique à 60 m maximum du véhicule : ${params.auto_access.electricity ? "Oui" : "Non"}
 ` : ""}
 💶 TOTAL : ${params.total_price} €
 

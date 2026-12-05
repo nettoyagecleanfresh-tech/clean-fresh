@@ -4,9 +4,8 @@ import { DesktopPriceSummary } from "@/components/site/DesktopPriceSummary";
 import { useBookingMetrics, bookingMetric, bookingConfirmedMetric } from "@/lib/bookingMetrics";
 import { analyticsTestMode } from "@/lib/analyticsPolicy";
 import { BookingOptions, OptionDetails } from "@/components/BookingOptions";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   Armchair, BedDouble, Layers, Car,
   Check, ArrowRight, ChevronLeft, ChevronRight,
@@ -18,12 +17,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { COMPANY } from "@/data/site";
 import { fetchBusySlots, buildSlots } from "@/lib/gcal";
-import { CalendarPicker } from "@/components/CalendarPicker";
-import { TimeSlotPicker } from "@/components/TimeSlotPicker";
 import { createBookingServerFn } from "@/lib/bookingServerFn";
 import { BookingAvailabilityBanner } from "@/components/BookingAvailabilityBanner";
 import { readPreferredSlot, savePreferredSlot } from "@/lib/preferredSlot";
 import { BookingTrustBanner } from "@/components/BookingTrustBanner";
+
+const CalendarPicker = lazy(() => import("@/components/CalendarPicker").then(m => ({ default: m.CalendarPicker })));
+const TimeSlotPicker = lazy(() => import("@/components/TimeSlotPicker").then(m => ({ default: m.TimeSlotPicker })));
 
 export const Route = createFileRoute("/reserver")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -766,16 +766,7 @@ function ReserverPage() {
         <div id="booking-start" tabIndex={-1} className={`scroll-mt-44 grid gap-8 items-start ${!showCategories && step < 4 ? "lg:grid-cols-[1fr_300px]" : "grid-cols-1"}`}>
 
           {/* ── CONTENU PRINCIPAL ── */}
-          <div className="relative overflow-hidden w-full">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${step}-${showCategories}`}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="w-full"
-              >
+          <div key={`${step}-${showCategories}`} className="relative w-full overflow-hidden">
 
             {hasAuto && step <= 3 && !showCategories && <AutoPreparation />}
             {/* ─ ÉTAPE 1 : Catégorie ─ */}
@@ -956,21 +947,25 @@ function ReserverPage() {
                   </p>
                 )}
 
-                <CalendarPicker
-                  totalDuration={totalDuration}
-                  selectedDate={selectedDate ?? null}
-                  onSelect={handleSelectDate}
-                />
+                <Suspense fallback={<p role="status" className="min-h-64 text-sm text-muted-foreground">Chargement du calendrier…</p>}>
+                  <CalendarPicker
+                    totalDuration={totalDuration}
+                    selectedDate={selectedDate ?? null}
+                    onSelect={handleSelectDate}
+                  />
+                </Suspense>
 
                 {selectedDate && (
                   <div className="mt-4">
-                    <TimeSlotPicker
-                      onAvailableSlots={onAvailableSlots}
-                      date={selectedDate}
-                      totalDuration={totalDuration}
-                      selected={selectedTime}
-                      onSelect={(t) => { setPreferredSlot(null); savePreferredSlot(null); setPreferredSlotMessage(""); setCheckingPreferredSlot(false); setSelectedTime(t); setSlotTaken(false); }}
-                    />
+                    <Suspense fallback={<p role="status" className="min-h-24 text-sm text-muted-foreground">Chargement des horaires…</p>}>
+                      <TimeSlotPicker
+                        onAvailableSlots={onAvailableSlots}
+                        date={selectedDate}
+                        totalDuration={totalDuration}
+                        selected={selectedTime}
+                        onSelect={(t) => { setPreferredSlot(null); savePreferredSlot(null); setPreferredSlotMessage(""); setCheckingPreferredSlot(false); setSelectedTime(t); setSlotTaken(false); }}
+                      />
+                    </Suspense>
                   </div>
                 )}
               </>
@@ -1107,8 +1102,6 @@ function ReserverPage() {
                 </form>
               </>
             )}
-              </motion.div>
-            </AnimatePresence>
           </div>
 
           {/* ── SIDEBAR ── */}

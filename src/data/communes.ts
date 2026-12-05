@@ -54,7 +54,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     faq: [
       {
         q: "Peut-on faire nettoyer sa voiture sur son lieu de travail à Colomiers ?",
-        a: "Oui, si l’emplacement est autorisé, accessible et adapté au travail autour du véhicule. Une prise électrique à moins de 60 mètres du véhicule est indispensable.",
+        a: "Oui, si l’emplacement est autorisé, accessible et adapté au travail autour du véhicule. Une prise électrique à 60 m maximum du véhicule est indispensable.",
       },
       {
         q: "Comment connaître le prix du déplacement à Colomiers ?",
@@ -572,7 +572,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     faq: [
       {
         q: "Que prévoir pour un nettoyage auto sur parking ?",
-        a: "Prévoyez une place de stationnement autorisée avec assez d’espace pour ouvrir les portes du véhicule. Une prise électrique à moins de 60 mètres du véhicule est indispensable.",
+        a: "Prévoyez une place de stationnement autorisée avec assez d’espace pour ouvrir les portes du véhicule. Une prise électrique à 60 m maximum du véhicule est indispensable.",
       },
       {
         q: "Comment connaître le prix du déplacement à Cornebarrieu ?",
@@ -1012,7 +1012,7 @@ export const COMMUNES_DATA: CommuneData[] = [
     faq: [
       {
         q: "Où doit se trouver la prise électrique pour un nettoyage auto ?",
-        a: "La prise doit se trouver à moins de 60 mètres du véhicule et rester accessible pendant l’intervention.",
+        a: "La prise doit se trouver à 60 m maximum du véhicule et rester accessible pendant l’intervention.",
       },
       {
         q: "Comment connaître le prix du déplacement à Pins-Justaret ?",

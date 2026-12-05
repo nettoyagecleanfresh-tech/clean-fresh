@@ -110,6 +110,7 @@ export function CalendarPicker({
     <div className="rounded-xl md:rounded-2xl border border-border bg-card p-3 md:p-5 shadow-sm">
       <div className="flex items-center justify-between mb-2 md:mb-4">
         <button
+          aria-label="Mois précédent"
           onClick={prevMonth}
           disabled={!canGoPrev}
           className="flex size-7 md:size-8 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
@@ -121,6 +122,7 @@ export function CalendarPicker({
           {loadingMonth && <Loader2 className="inline ml-2 size-3 animate-spin text-muted-foreground" />}
         </span>
         <button
+          aria-label="Mois suivant"
           onClick={nextMonth}
           className="flex size-7 md:size-8 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
         >
@@ -138,7 +140,7 @@ export function CalendarPicker({
 
       <div className="grid grid-cols-7 gap-0.5">
         {cells.map((day, i) => {
-          if (!day) return <div key={i} />;
+          if (!day) return <div key={`empty-${i}`} />;
           const past = isTodayOrPast(day);
           const full = isFullyBooked(day);
           const disabled = past || full;

@@ -11,6 +11,7 @@
  */
 
 import { sendMailRaw } from "@/lib/mailer";
+import { patchEvent, type ServiceEvent } from "./calendarLifecycle";
 
 // ─── Tips par service ─────────────────────────────────────────────────────────
 const SERVICE_TIP: Record<string, string> = {
@@ -177,10 +178,15 @@ function wrapEmail(content: string): string {
 // 1. CONFIRMATION DE RÉSERVATION
 // ═══════════════════════════════════════════════════════════════════════════════
 
-export async function sendBookingEmailsRaw(b: BookingPayload): Promise<string> {
+export async function sendBookingEmailsRaw(
+  b: BookingPayload,
+  event?: ServiceEvent & { id: string; start: { dateTime: string } },
+): Promise<string> {
   const ownerEmail = process.env["VITE_OWNER_EMAIL"] ?? "nettoyagecleanfresh@gmail.com";
   const fullAddress = `${b.client_street}, ${b.client_zip} ${b.client_city}`;
-  const tip = b.items.map(i => SERVICE_TIP[i.service_id]).filter(Boolean).join("<br><br>") || "";
+  const tips = b.items.map(i => SERVICE_TIP[i.service_id]).filter(Boolean);
+  if (b.auto_access?.electricity) tips.push("🔌 Prévoyez une prise électrique à 60 m maximum du véhicule.");
+  const tip = tips.join("<br><br>");
   const itemsHtml = buildItemsHtml(b.items);
   const itemsText = buildItemsText(b.items);
   const orderNumber = Math.floor(Math.random() * 90000) + 10000;
@@ -353,7 +359,7 @@ export async function sendBookingEmailsRaw(b: BookingPayload): Promise<string> {
             </tr>
             ${b.auto_access ? `
             <tr>
-              <td width="140" style="padding:6px 0;font-size:13px;color:#336699;">Prise électrique à moins de 60 m du véhicule</td>
+              <td width="140" style="padding:6px 0;font-size:13px;color:#336699;">Prise électrique à 60 m maximum du véhicule</td>
               <td style="padding:6px 0;font-size:14px;color:#003d70;">${b.auto_access.electricity ? "Oui" : "Non"}</td>
             </tr>
             ` : ""}
@@ -394,8 +400,14 @@ export async function sendBookingEmailsRaw(b: BookingPayload): Promise<string> {
     </td></tr>
     ${emailFooter()}`;
 
-  await sendGmail(b.client_email, `Confirmation de votre rendez-vous Clean&Fresh du ${formattedDate}`, wrapEmail(clientContent));
-  await sendGmail(ownerEmail, `Nouvelle commande pour ${b.client_name} — ${b.items.length} prestation(s)`, wrapEmail(adminContent));
+  if (!event?.extendedProperties?.private?.cfConfirmationStart) {
+    await sendGmail(b.client_email, `Confirmation de votre rendez-vous Clean&Fresh du ${formattedDate}`, wrapEmail(clientContent));
+    if (event) await patchEvent(event, { cfConfirmationStart: event.start.dateTime, cfConfirmationPending: "false" });
+  }
+  if (!event?.extendedProperties?.private?.cfOwnerSent) {
+    await sendGmail(ownerEmail, `Nouvelle commande pour ${b.client_name} — ${b.items.length} prestation(s)`, wrapEmail(adminContent));
+    if (event) await patchEvent(event, { cfOwnerSent: "true", cfOwnerNotificationPending: "false" });
+  }
 
   return "";
 }

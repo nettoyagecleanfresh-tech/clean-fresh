@@ -21,9 +21,16 @@ export default async function handler(request: any, response: any) {
           // Existing appointments receive links/reminders without resending old confirmations.
           const future = Date.parse(event.start.dateTime) > now;
           const props = event.extendedProperties?.private ?? {};
-          if (future && ((Date.parse(event.created ?? '') >= Date.parse(LIFECYCLE_START) && !props.cfConfirmationStart) || props.cfConfirmationPending === 'true')) {
-            await sendEventEmail(event,'confirmation');
-            await notifyOwner(event);
+          const needsConfirmation = (Date.parse(event.created ?? '') >= Date.parse(LIFECYCLE_START) && !props.cfConfirmationStart) || props.cfConfirmationPending === 'true';
+          if (future && needsConfirmation) await sendEventEmail(event,'confirmation');
+          // A confirmed client and an unnotified owner can coexist after a partial delivery.
+          if (future && !props.cfOwnerSent && (needsConfirmation || props.cfOwnerNotificationPending === 'true')) {
+            try {
+              await notifyOwner(event);
+            } catch (error) {
+              failed++;
+              console.error('[lifecycle] Owner notification pending', event.id, error instanceof Error ? error.message : 'unknown');
+            }
           }
           if (future && (reminderDue(event,now) || (parisDay(Date.parse(event.start.dateTime)) === tomorrow && event.extendedProperties?.private?.cfReminderStart !== event.start.dateTime))) { await sendEventEmail(event,'reminder'); sent++; }
         } catch (error) { failed++; console.error('[lifecycle]',event.id,error instanceof Error ? error.message : 'unknown'); }

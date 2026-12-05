@@ -15,7 +15,7 @@ export function AutoPowerConfirmation({
         onChange={event => onChange(event.target.checked)}
         className="mt-0.5 size-5 shrink-0 accent-primary"
       />
-      <span>Je confirme qu’une <strong>prise électrique à moins de 60 m du véhicule</strong> sera accessible.</span>
+      <span>Je confirme qu’une <strong>prise électrique à 60 m maximum du véhicule</strong> sera accessible.</span>
     </label>
   );
 }

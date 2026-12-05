@@ -29,8 +29,8 @@ export function buildLocalBusinessSchema() {
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '08:00',
-      closes: '21:00',
+      opens: '06:00',
+      closes: '23:00',
     }],
     hasMap: GOOGLE_REVIEWS_URL,
     sameAs: [

@@ -3,7 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState } from "react";
 import { GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING, GOOGLE_REVIEW_RATING_FR, GOOGLE_REVIEWS_URL } from "@/data/site";
 
-import { ALL_REVIEWS } from "@/data/reviews";
+import { ALL_REVIEWS, reviewsForService } from "@/data/reviews";
 
 function GoogleLogo() {
   return (
@@ -16,21 +16,16 @@ function GoogleLogo() {
   );
 }
 
-export function ReviewsCarousel({ category }: { category?: string }) {
+export function ReviewsCarousel({ category, subject }: { category?: string; subject?: string }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     dragFree: true,
     containScroll: "trimSnaps"
   });
 
-  const [mounted, setMounted] = useState(false);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [showAll, setShowAll] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -43,17 +38,27 @@ export function ReviewsCarousel({ category }: { category?: string }) {
     onSelect();
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+    };
   }, [emblaApi, onSelect]);
 
   let filteredReviews = ALL_REVIEWS;
+  let heading = "Avis Google sur Clean&Fresh";
   if (category) {
-    filteredReviews = ALL_REVIEWS.filter(r => r.categories.includes(category) || r.categories.includes("general"));
+    const matches = reviewsForService(category);
+    if (matches.length > 0) {
+      filteredReviews = matches;
+      if (category === "extreme") heading = "Avis Google sur un appartement très encrassé";
+      else if (subject) heading = `Avis Google · ${subject}`;
+    } else {
+      filteredReviews = ALL_REVIEWS.filter(review => review.categories.includes("general"));
+      heading = "Avis Google généraux sur Clean&Fresh";
+    }
   }
 
-  const maxInitialReviews = category ? 6 : 8;
-  const displayReviews = showAll ? filteredReviews : filteredReviews.slice(0, maxInitialReviews);
-  
-  if (!mounted) return null; 
+  const displayReviews = category || showAll ? filteredReviews : filteredReviews.slice(0, 8);
 
   return (
     <section className="border-t border-border bg-background py-14">
@@ -64,7 +69,7 @@ export function ReviewsCarousel({ category }: { category?: string }) {
             <div>
               <div className="flex items-center gap-2">
                 <GoogleLogo />
-                <span className="text-lg font-bold text-foreground">Avis Google</span>
+                <h2 className="text-lg font-bold text-foreground">{heading}</h2>
               </div>
               <div className="mt-1 flex items-center gap-1.5">
                 <span className="text-3xl font-bold leading-none text-foreground">{GOOGLE_REVIEW_RATING_FR}</span>
@@ -77,12 +82,12 @@ export function ReviewsCarousel({ category }: { category?: string }) {
                     </span>
                   </span>
                 </div>
-                <span className="text-sm text-muted-foreground">({GOOGLE_REVIEW_COUNT} avis)</span>
+                <span className="text-sm text-muted-foreground">({GOOGLE_REVIEW_COUNT} avis sur l’entreprise)</span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          {displayReviews.length > 1 && <div className="flex items-center gap-3">
             <button
               onClick={() => emblaApi?.scrollPrev()}
               disabled={!canScrollPrev}
@@ -99,17 +104,17 @@ export function ReviewsCarousel({ category }: { category?: string }) {
             >
               <ChevronRight className="size-5" />
             </button>
-          </div>
+          </div>}
         </div>
       </div>
 
       <div className="mx-auto max-w-6xl px-4 mt-8">
-        <div className="overflow-hidden" ref={emblaRef}>
+        <div className={emblaApi ? "overflow-hidden" : "overflow-x-auto"} ref={emblaRef}>
           <div className="flex gap-4">
-            {displayReviews.map((r, idx) => (
+            {displayReviews.map(r => (
               <figure
-                key={idx}
-                className="w-72 flex-shrink-0 rounded-2xl border border-border bg-card p-5 shadow-sm"
+                key={r.text}
+                className="w-72 max-w-full flex-shrink-0 rounded-2xl border border-border bg-card p-5 shadow-sm"
               >
                 <div className="flex items-center gap-3">
                   <div
@@ -124,19 +129,19 @@ export function ReviewsCarousel({ category }: { category?: string }) {
                   </div>
                 </div>
 
-                <div className="mt-3 flex gap-0.5">
+                <div className="mt-3 flex gap-0.5" role="img" aria-label={`${r.stars} étoiles sur 5`}>
                   {Array.from({ length: r.stars }).map((_, i) => (
                     <Star key={i} className="size-4 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
 
-                <blockquote className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3">
+                <blockquote className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {r.text}
                 </blockquote>
               </figure>
             ))}
             
-            {!showAll && filteredReviews.length > maxInitialReviews && (
+            {displayReviews.length < filteredReviews.length && (
               <div className="flex w-72 flex-shrink-0 items-center justify-center rounded-2xl border border-dashed border-border bg-card p-5 shadow-sm">
                 <button
                   onClick={() => setShowAll(true)}

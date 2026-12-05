@@ -6,7 +6,6 @@ const tapis = getService("/nettoyage-tapis-toulouse");
 const service = {
   ...tapis,
   priceNote: `${tapis.priceNote}\u2028Déplacement offert jusqu’à 20 km de Toulouse.`,
-  metaDescription: "Nettoyage de tapis à domicile à Toulouse dès 49 €. Trois tapis à 99 €, jusqu’à 4 m² chacun. Choisissez votre formule et réservez votre créneau en ligne.",
 };
 
 export const Route = createFileRoute("/nettoyage-tapis-toulouse")({

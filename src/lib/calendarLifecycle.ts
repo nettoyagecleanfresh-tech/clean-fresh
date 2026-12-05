@@ -87,7 +87,9 @@ function details(event: ServiceEvent, received?: string) {
   const when = date.toLocaleString('fr-FR', {timeZone:'Europe/Paris',dateStyle:'full',timeStyle:'short'});
   const amounts = reservationAmounts(c.plain, event.extendedProperties?.private, received);
   // Keep only the labelled service/access block, never internal notes or owner actions.
-  const serviceBlock = c.plain.match(/PRESTATIONS\s*:\s*([\s\S]*?)(?=💶|(?:^|\n)[^\p{L}\n]*TOTAL\s*:|❌|GESTION CLEAN|$)/iu)?.[1]?.trim();
+  const serviceBlock = c.plain.match(/PRESTATIONS\s*:\s*([\s\S]*?)(?=💶|(?:^|\n)[^\p{L}\n]*TOTAL\s*:|❌|GESTION CLEAN|$)/iu)?.[1]?.trim()
+    // Les anciens événements conservent le libellé de réservation d’origine.
+    .replace(/^Prise électrique à moins de 60 (?:m|mètres) du véhicule(?= *:)/gm, 'Prise électrique à 60 m maximum du véhicule');
   const rows = [
     ['Date et heure', when], ['Lieu d’intervention', c.address],
     ...(amounts.total === null ? [] : [['Montant total', formatEuros(amounts.total)]]),
@@ -128,5 +130,5 @@ export async function notifyOwner(event: ServiceEvent) {
   const links = await eventLinks(event);
   const result = await sendMailRaw({to:process.env.VITE_OWNER_EMAIL ?? 'nettoyagecleanfresh@gmail.com',subject:`Réservation — ${event.summary}`,html:brandedEmail('Prestation enregistrée', `${details(event)}<p><a href="${escapeHtml(links.review)}">⭐ Envoyer une demande d’avis</a></p><p><a href="${escapeHtml(links.deposit)}">Confirmer un acompte reçu</a></p>`),idempotencyKey:`cf-${event.id}-owner`});
   if (!result.success) throw new Error('OWNER_EMAIL_FAILED');
-  await patchEvent(event,{cfOwnerSent:'true'});
+  await patchEvent(event,{cfOwnerSent:'true',cfOwnerNotificationPending:'false'});
 }

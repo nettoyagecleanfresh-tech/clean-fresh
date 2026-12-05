@@ -35,7 +35,7 @@ export function Header() {
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 shrink-0" onClick={close}>
-          <img src="/logo.webp" alt="Clean & Fresh Logo" width="400" height="400" className="h-11 md:h-16 w-auto object-contain" />
+          <img src="/logo-192.webp" alt="Clean & Fresh Logo" width="192" height="192" className="h-11 md:h-16 w-auto object-contain" />
         </Link>
 
         {/* Desktop nav */}
