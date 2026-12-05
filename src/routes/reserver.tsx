@@ -887,7 +887,7 @@ function ReserverPage() {
                   <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">{service.icon}</div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-primary">Étape 2 — Options</p>
-                    <h2 className="text-2xl font-bold">Options pour <span className="text-accent">{formule.name}</span></h2>
+                    <h1 className="text-2xl font-bold">Options pour <span className="text-sky-800">{formule.name}</span></h1>
                   </div>
                 </div>
                 <DesktopPriceSummary service={service} formule={formule} optionsTotal={currentOptTotal} />
@@ -926,7 +926,7 @@ function ReserverPage() {
               <>
                 <div className="mb-6">
                   <p className="text-xs font-bold uppercase tracking-widest text-primary">Étape 3 — Choisir votre créneau</p>
-                  <h2 className="mt-1 text-2xl font-bold">Quand souhaitez-vous votre intervention ?</h2>
+                  <h1 className="mt-1 text-2xl font-bold">Quand souhaitez-vous votre intervention ?</h1>
                   <p className="mt-1 text-sm text-muted-foreground">Les créneaux grisés sont déjà réservés.</p>
                 </div>
 
@@ -976,7 +976,7 @@ function ReserverPage() {
               <>
                 <div className="mb-6">
                   <p className="text-xs font-bold uppercase tracking-widest text-primary">Étape 4 — Vos coordonnées</p>
-                  <h2 className="mt-1 text-2xl font-bold">Finaliser la réservation</h2>
+                  <h1 className="mt-1 text-2xl font-bold">Finaliser la réservation</h1>
                   <p className="mt-1 text-sm font-medium text-muted-foreground">
                     Vous recevrez immédiatement votre confirmation par email et un rappel la veille de votre rendez-vous.
                   </p>
