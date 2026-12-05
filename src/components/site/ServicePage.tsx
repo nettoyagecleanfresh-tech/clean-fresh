@@ -355,7 +355,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                     href={GOOGLE_REVIEWS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-card)] transition-shadow"
+                    className="@container mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-card)] transition-shadow"
                   >
                     <div className="flex shrink-0 items-center justify-center size-9 rounded-lg bg-white border border-slate-100">
                       <svg viewBox="0 0 24 24" className="size-5" fill="none">
@@ -365,16 +365,18 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                         <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                       </svg>
                     </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="size-3.5 fill-yellow-400 text-yellow-400" />
-                        ))}
+                    <div className="min-w-0 flex-1 @max-[11rem]:order-2 @max-[11rem]:basis-full">
+                      <div className="flex items-center gap-1 @max-[11rem]:flex-wrap">
+                        <span aria-hidden="true" className="flex min-w-0 max-w-full items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className="size-3.5 min-w-0 fill-yellow-400 text-yellow-400" />
+                          ))}
+                        </span>
                         <span className="ml-1 text-sm font-bold">{GOOGLE_REVIEW_RATING_FR}</span>
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5">{GOOGLE_REVIEW_COUNT} avis vérifiés sur Google</p>
                     </div>
-                    <ArrowRight className="size-4 text-muted-foreground shrink-0" />
+                    <ArrowRight className="size-4 text-muted-foreground shrink-0 @max-[11rem]:ml-auto" />
                   </a>
 
                   {/* Urgence / disponibilité */}
