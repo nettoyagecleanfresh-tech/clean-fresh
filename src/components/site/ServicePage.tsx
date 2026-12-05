@@ -16,6 +16,8 @@ import { ReviewsCarousel } from "@/components/site/ReviewsCarousel";
 import { FadeIn } from "@/components/ui/fade-in";
 import { SchemaService, SchemaFAQ, SchemaBreadcrumb } from "@/components/site/SchemaOrg";
 
+const mobileButtonLayout = "max-md:h-auto max-md:min-h-11 max-md:max-w-full max-md:whitespace-normal max-md:text-center";
+
 function getBookingServiceId(slug: string): string | null {
   if (slug.includes("canape")) return "canape";
   if (slug.includes("matelas")) return "matelas";
@@ -102,16 +104,20 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
   const categoryImages = selectedPhotos(service.slug, bookingServiceId);
 
   return (
-    <div className="pb-24 lg:pb-0">
+    <div className="pb-24 max-md:wrap-anywhere lg:pb-0">
 
       {/* ── BREADCRUMB ── */}
       <nav aria-label="Fil d'Ariane" className="mx-auto max-w-6xl px-4 pt-3 pb-1">
-        <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <ol className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
           <li><Link to="/" className="hover:text-primary transition-colors">Accueil</Link></li>
-          <li aria-hidden="true" className="text-border">›</li>
-          <li><Link to="/nos-services" className="hover:text-primary transition-colors">Nos services</Link></li>
-          <li aria-hidden="true" className="text-border">›</li>
-          <li className="text-foreground font-medium truncate">{service.navLabel}</li>
+          <li className="inline-flex items-baseline gap-1.5">
+            <span aria-hidden="true" className="text-border">›</span>
+            <Link to="/nos-services" className="whitespace-nowrap hover:text-primary transition-colors">Nos services</Link>
+          </li>
+          <li aria-current="page" className="inline-flex max-w-full items-baseline gap-1.5 text-foreground font-medium">
+            <span aria-hidden="true" className="text-border">›</span>
+            <span className="min-w-0">{service.navLabel}</span>
+          </li>
         </ol>
       </nav>
 
@@ -152,7 +158,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
               <Button
                 asChild
                 size="xl"
-                className="bg-accent-gradient text-accent-foreground font-bold shadow-[var(--shadow-card)] hover:opacity-90 px-4 md:px-6 h-12 text-sm"
+                className={`${mobileButtonLayout} bg-accent-gradient text-accent-foreground font-bold shadow-[var(--shadow-card)] hover:opacity-90 px-4 md:px-6 h-12 text-sm`}
               >
                 {bookingServiceId ? (
                   <Link to="/reserver" reloadDocument search={{ service: bookingServiceId, formule: "", from: "service_page" }} data-conversion-location="service_hero">
@@ -165,11 +171,11 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                 )}
               </Button>
             ) : (
-              <Button asChild variant="cta" size="xl" className="px-4 md:px-6 h-10 md:h-12 text-xs md:text-sm">
+              <Button asChild variant="cta" size="xl" className={`${mobileButtonLayout} px-4 md:px-6 h-10 md:h-12 text-xs md:text-sm`}>
                 <Link to="/contactez-nous" search={quoteSearch}>{service.slug === "/nettoyage-diogene-toulouse" ? "Demander un devis confidentiel" : "Devis gratuit sous 24h"}</Link>
               </Button>
             )}
-            <Button asChild variant="onDark" size="xl" className="px-4 md:px-6 h-10 md:h-12 text-xs md:text-sm">
+            <Button asChild variant="onDark" size="xl" className={`${mobileButtonLayout} px-4 md:px-6 h-10 md:h-12 text-xs md:text-sm`}>
               <a href={COMPANY.phoneHref}>
                 <Phone className="size-4 mr-1.5" /> {COMPANY.phone}
               </a>
@@ -196,7 +202,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
       {/* ── DETAIL + TARIFS côte à côte ── */}
       <FadeIn delay={0.1}>
         <section className="mx-auto max-w-6xl px-4 py-16">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-start">
 
             {/* Colonne gauche : intro + ce qu'on traite + problèmes */}
             <div>
@@ -291,7 +297,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
 
               {service.prices ? (
                 <>
-                  <div className={`mt-4 ${service.prices.length > 3 ? "grid grid-cols-2 gap-3" : "space-y-3"}`}>
+                  <div className={`mt-4 ${service.prices.length > 3 ? "grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.75rem),1fr))] gap-3 sm:grid-cols-2" : "space-y-3"}`}>
                     {service.prices.map((row) => {
                       const img = row.formuleId ? FORMULE_IMAGES[row.formuleId] : null;
                       const isGrid = service.prices!.length > 3;
@@ -323,7 +329,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                           )}
                           <Button
                             asChild
-                            className="mt-2 w-full bg-accent-gradient text-accent-foreground font-semibold hover:opacity-90 min-h-11 text-xs"
+                            className={`${mobileButtonLayout} mt-2 w-full bg-accent-gradient text-accent-foreground font-semibold hover:opacity-90 min-h-11 text-xs`}
                             size="sm"
                           >
                             {bookingServiceId ? (
@@ -385,7 +391,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                   <Button
                     asChild
                     size="lg"
-                    className="mt-3 w-full bg-accent-gradient text-accent-foreground font-bold hover:opacity-90"
+                    className={`${mobileButtonLayout} mt-3 w-full bg-accent-gradient text-accent-foreground font-bold hover:opacity-90`}
                   >
                     {bookingServiceId ? (
                       <Link to="/formules" search={{ service: bookingServiceId }}>
@@ -419,7 +425,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">500 € facturés pour cette intervention. Le devis comprenait notamment les sols des deux niveaux, l’escalier, la cuisine hors électroménager, les placards vidés, les sanitaires et la vitrerie. Votre prix dépend des tâches retenues et de l’état du logement.</p>
                     </aside>
                   )}
-                  <Button asChild size="lg" className="mt-5 w-full bg-primary-gradient text-primary-foreground font-semibold hover:opacity-90">
+                  <Button asChild size="lg" className={`${mobileButtonLayout} mt-5 w-full bg-primary-gradient text-primary-foreground font-semibold hover:opacity-90`}>
                     <Link to="/contactez-nous" search={quoteSearch}>Demander mon devis gratuit</Link>
                   </Button>
                 </div>
@@ -609,7 +615,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
               <Button
                 asChild
                 size="xl"
-                className="bg-accent-gradient text-accent-foreground font-bold hover:opacity-90"
+                className={`${mobileButtonLayout} bg-accent-gradient text-accent-foreground font-bold hover:opacity-90`}
               >
                 {bookingServiceId ? (
                   <Link to="/formules" search={{ service: bookingServiceId }}>
@@ -621,10 +627,10 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                   </Link>
                 )}
               </Button>
-              <Button asChild variant="onDark" size="xl">
+              <Button asChild variant="onDark" size="xl" className={mobileButtonLayout}>
                 <Link to="/contactez-nous" search={quoteSearch}>Devis gratuit</Link>
               </Button>
-              <Button asChild variant="onDark" size="xl">
+              <Button asChild variant="onDark" size="xl" className={mobileButtonLayout}>
                 <a href={COMPANY.phoneHref}>
                   <Phone /> {COMPANY.phone}
                 </a>
