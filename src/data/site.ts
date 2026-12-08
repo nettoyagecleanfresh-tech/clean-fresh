@@ -107,7 +107,7 @@ export const SERVICES: Service[] = [
     short: "Canapés, fauteuils et chaises en tissu",
     subtitle:
       "Le fauteuil en tissu coûte 49 €, le canapé droit de 2 ou 3 places 79 €. Pour un canapé de 4 ou 5 places ou un modèle d’angle avec méridienne, comptez 99 €.",
-    metaTitle: "Nettoyage de canapé à Toulouse dès 79 € | Clean&Fresh",
+    metaTitle: "Nettoyage canapé Toulouse : à domicile, dès 79 € | Clean&Fresh",
     metaDescription: "Faites nettoyer votre canapé en tissu à domicile à Toulouse. Un 2 ou 3 places coûte 79 €, un canapé d’angle 99 €. Choisissez votre formule et votre créneau.",
     group: "textile",
     booking: true,
@@ -993,7 +993,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "/nettoyage-cuir-toulouse",
-    guide: { text: "Vous souhaitez aussi faire nettoyer des assises textiles ? Vous pouvez les ajouter à la même réservation. Découvrez le", path: "/nettoyage-canape-toulouse", link: "nettoyage de canapé, fauteuil et chaises en tissu" },
+    guide: { text: "Vous souhaitez aussi faire nettoyer des assises textiles ? Vous pouvez les ajouter à la même réservation. Découvrez le", path: "/nettoyage-canape-toulouse", link: "nettoyage de canapé en tissu à domicile à Toulouse" },
     navLabel: "Nettoyage de canapé et de sièges en cuir",
     h1: "Nettoyage de canapé et de sièges en cuir à Toulouse",
     short: "Nettoyage du mobilier en cuir",
