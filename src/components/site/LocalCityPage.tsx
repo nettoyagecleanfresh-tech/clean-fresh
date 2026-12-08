@@ -273,7 +273,7 @@ export function LocalCityPage({ commune }: Props) {
               >
                 <h3 className="text-base font-bold">
                   <Link to={service.path} className="hover:text-primary hover:underline">
-                    {service.title}
+                    {name === "Toulouse" && service.path === "/nettoyage-canape-toulouse" ? "Nettoyage de canapé à domicile à Toulouse" : service.title}
                   </Link>
                 </h3>
                 {displayedFormula && <p className="mt-2 text-sm text-primary"><strong>{displayedFormula.price}</strong> · {displayedFormula.label}</p>}
