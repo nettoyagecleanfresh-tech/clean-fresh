@@ -360,8 +360,8 @@ export const SERVICES: Service[] = [
     short: "Nettoyage intérieur de voiture",
     subtitle:
       "Chez vous ou sur votre lieu de travail, choisissez les sièges seuls à 59 € ou un pack habitacle de 69 à 129 € selon les surfaces à nettoyer.",
-    metaTitle: "Nettoyage auto à domicile à Toulouse | Intérieur de voiture",
-    metaDescription: "Nettoyage intérieur de voiture à domicile à Toulouse. Sièges seuls 59 €, habitacle dès 69 €, sièges et vitres avec le pack Argent à 99 €. Réservation en ligne.",
+    metaTitle: "Nettoyage de voiture à Toulouse | Intérieur à domicile",
+    metaDescription: "Nettoyage de voiture à Toulouse, chez vous ou au travail. Sièges seuls à 59 €, habitacle dès 69 €. Comparez les formules et les photos avant et après.",
     group: "textile",
     booking: true,
     detailTitle: "Sièges seuls ou habitacle complet, quelle formule choisir ?",
