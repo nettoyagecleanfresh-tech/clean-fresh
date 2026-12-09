@@ -97,6 +97,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
 }) {
   const serviceOptions = serviceDisplayOptions(bookingServiceId);
   const heroPrices = serviceHeroPrices(bookingServiceId);
+  const isAuto = bookingServiceId === "auto";
   const intent = serviceIntent(service.slug);
   const quoteSearch = intent.kind === "quote" ? { service: intent.service } : {};
 
@@ -107,7 +108,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
     <div className="pb-24 max-md:wrap-anywhere lg:pb-0">
 
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Fil d'Ariane" className="mx-auto max-w-6xl px-4 pt-3 pb-1">
+      <nav aria-label="Fil d'Ariane" className={`mx-auto max-w-6xl px-4 pt-3 pb-1 ${isAuto ? "max-sm:sr-only max-sm:focus-within:not-sr-only" : ""}`}>
         <ol className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
           <li><Link to="/" className="hover:text-primary transition-colors">Accueil</Link></li>
           <li className="inline-flex items-baseline gap-1.5">
@@ -124,11 +125,11 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
       {/* ── HERO ── */}
       <section className="relative overflow-hidden bg-hero-gradient text-ink-foreground">
         <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-primary/20 blur-3xl" />
-        <div className="relative mx-auto max-w-4xl px-4 py-8 md:py-20 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/20 bg-ink-foreground/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">
+        <div className={`relative mx-auto max-w-4xl px-4 py-8 md:py-20 text-center ${isAuto ? "max-md:flex max-md:flex-col max-md:px-3 max-md:py-3" : ""}`}>
+          <span className={`inline-flex items-center gap-2 rounded-full border border-ink-foreground/20 bg-ink-foreground/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur ${isAuto ? "max-md:hidden" : ""}`}>
             <MapPin className="size-3" /> Toulouse & Haute-Garonne
           </span>
-          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight md:mt-5 md:text-6xl">
+          <h1 className={`mt-3 text-3xl font-bold leading-tight tracking-tight md:mt-5 md:text-6xl ${isAuto ? "max-md:order-first max-md:mt-0 max-md:text-[clamp(1.125rem,5vw,1.65rem)]" : ""}`}>
             {service.h1}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-ink-foreground/75 md:mt-5 md:text-base">
@@ -137,7 +138,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
           {bookingServiceId === "canape" && (
             <p className="mt-2 text-sm text-white">Votre canapé est en cuir ? Consultez le <Link to="/nettoyage-cuir-toulouse" className="font-semibold underline underline-offset-4">nettoyage du cuir</Link>.</p>
           )}
-          {heroPrices && bookingServiceId && <div className="mx-auto mt-5 max-w-2xl rounded-2xl border border-white/20 bg-white/10 px-4 py-4 text-left shadow-sm">
+          {heroPrices && bookingServiceId && <div className={`mx-auto mt-5 max-w-2xl rounded-2xl border border-white/20 bg-white/10 px-4 py-4 text-left shadow-sm ${isAuto ? "max-md:-order-1 max-md:mt-2 max-md:w-full max-md:p-2" : ""}`}>
             <p className="mb-2 text-sm font-semibold text-white">Choisissez votre formule</p>
             <ul className={bookingServiceId === "auto" ? "grid grid-cols-2 gap-2" : "grid gap-2 sm:grid-cols-3"}>
               {heroPrices.map(price => {
@@ -150,7 +151,13 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                 return (
                   <li key={price.id}>
                     {bookingServiceId === "auto" ? (
-                      <a href={`/reserver?${new URLSearchParams(search)}`} data-conversion-location="service_hero" className={`${cardClass} touch-manipulation scroll-mt-36 scroll-mb-24`}>{label}</a>
+                      <a href={`/reserver?${new URLSearchParams(search)}`} aria-label={`${price.label} ${price.duration} ${price.price}`} data-conversion-location="service_hero" className={`${cardClass} touch-manipulation scroll-mt-36 scroll-mb-24 max-md:grid max-md:content-center max-md:justify-normal max-md:gap-0 max-md:px-2 max-md:py-1.5`}>
+                        <span className="text-sm font-semibold leading-tight md:hidden">{price.label.split(" · ")[0]}</span>
+                        <span className="mt-1 flex flex-wrap items-baseline justify-between gap-x-1 text-xs md:hidden">
+                          <span>{price.duration}</span><strong className="whitespace-nowrap">{price.price} ›</strong>
+                        </span>
+                        <span className="hidden md:contents">{label}</span>
+                      </a>
                     ) : (
                       <Link to="/reserver" reloadDocument search={search} data-conversion-location="service_hero" className={cardClass}>{label}</Link>
                     )}
@@ -160,6 +167,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
             </ul>
             {bookingServiceId === "auto" && (
               <div className="mt-3 text-sm text-white">
+                <a href="#detail-formules-auto" className="mb-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 md:hidden">Comparer le contenu des formules</a>
                 <p>Prévoyez une prise électrique à 60 m maximum du véhicule.</p>
                 <a href="#resultats" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Voir les photos avant et après du nettoyage auto</a>
               </div>
@@ -225,7 +233,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
             {/* Colonne gauche : intro + ce qu'on traite + problèmes */}
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-primary">Le service en détail</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight">{service.detailTitle}</h2>
+              <h2 id={isAuto ? "detail-formules-auto" : undefined} className="mt-2 scroll-mt-36 text-3xl font-bold tracking-tight">{service.detailTitle}</h2>
               {/* Affiche 2 paragraphes, le reste masqué */}
               {service.intro.slice(0, 2).map((p) => (
                 <p key={p} className="mt-4 text-muted-foreground leading-relaxed">{p}</p>
