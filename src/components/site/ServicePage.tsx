@@ -167,7 +167,11 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
             </ul>
             {bookingServiceId === "auto" && (
               <div className="mt-3 text-sm text-white">
-                <a href="#detail-formules-auto" className="mb-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 md:hidden">Comparer le contenu des formules</a>
+                <ul aria-label="Contenu des packs" className="mb-3 grid gap-1 text-xs leading-relaxed md:hidden">
+                  {heroPrices.filter(price => price.id !== "siege").map(price => (
+                    <li key={price.id}>{price.label}</li>
+                  ))}
+                </ul>
                 <p>Prévoyez une prise électrique à 60 m maximum du véhicule.</p>
                 <a href="#resultats" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Voir les photos avant et après du nettoyage auto</a>
               </div>
@@ -233,7 +237,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
             {/* Colonne gauche : intro + ce qu'on traite + problèmes */}
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-primary">Le service en détail</p>
-              <h2 id={isAuto ? "detail-formules-auto" : undefined} className="mt-2 scroll-mt-36 text-3xl font-bold tracking-tight">{service.detailTitle}</h2>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">{service.detailTitle}</h2>
               {/* Affiche 2 paragraphes, le reste masqué */}
               {service.intro.slice(0, 2).map((p) => (
                 <p key={p} className="mt-4 text-muted-foreground leading-relaxed">{p}</p>
