@@ -137,19 +137,24 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
           {bookingServiceId === "canape" && (
             <p className="mt-2 text-sm text-white">Votre canapé est en cuir ? Consultez le <Link to="/nettoyage-cuir-toulouse" className="font-semibold underline underline-offset-4">nettoyage du cuir</Link>.</p>
           )}
-          {bookingServiceId === "auto" && <div className="mx-auto max-w-2xl"><AutoPreparation onAutoPage /></div>}
           {heroPrices && bookingServiceId && <div className="mx-auto mt-5 max-w-2xl rounded-2xl border border-white/20 bg-white/10 px-4 py-4 text-left shadow-sm">
             <p className="mb-2 text-sm font-semibold text-white">Choisissez votre formule</p>
-            <ul className="grid gap-2 sm:grid-cols-3">
+            <ul className={bookingServiceId === "auto" ? "grid grid-cols-2 gap-2" : "grid gap-2 sm:grid-cols-3"}>
               {heroPrices.map(price => (
                 <li key={price.id}>
                   <Link to="/reserver" reloadDocument search={{ service: bookingServiceId, formule: price.id, from: "service_page" }} data-conversion-location="service_hero" className="flex min-h-12 h-full flex-wrap items-center justify-between gap-2 rounded-lg border border-white/25 px-3 py-2 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white">
-                    <span className="text-sm leading-5">{price.label}</span>
+                    <span className="text-sm leading-5">{price.label}{bookingServiceId === "auto" && <span className="block text-xs text-white/85">{price.duration}</span>}</span>
                     <strong className="whitespace-nowrap">{price.price} ›</strong>
                   </Link>
                 </li>
               ))}
             </ul>
+            {bookingServiceId === "auto" && (
+              <div className="mt-3 text-sm text-white">
+                <p>Prévoyez une prise électrique à 60 m maximum du véhicule.</p>
+                <a href="#resultats" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Voir les photos avant et après du nettoyage auto</a>
+              </div>
+            )}
             <p className="mt-1 text-xs leading-5 text-white/80">Selon la formule et les options choisies. Aucun paiement en ligne : règlement en fin de prestation.</p>
             <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-white">
               <span className="inline-flex items-center gap-2 whitespace-nowrap"><Star className="size-4 shrink-0 fill-amber-300 text-amber-300" aria-hidden="true" />{GOOGLE_REVIEW_RATING_FR}/5</span>
@@ -198,8 +203,9 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
         </div>
       </section>
 
-      {bookingServiceId === "auto" && <AutoWeather />}
+      {bookingServiceId === "auto" && <div className="mx-auto max-w-2xl px-4"><AutoPreparation onAutoPage /></div>}
       <DesktopServiceProof slug={service.slug} bookingServiceId={bookingServiceId} />
+      {bookingServiceId === "auto" && <AutoWeather />}
       <ServiceEssentials serviceId={bookingServiceId} />
 
       {/* ── DETAIL + TARIFS côte à côte ── */}

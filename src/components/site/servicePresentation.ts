@@ -34,7 +34,7 @@ export const SERVICE_ESSENTIALS: Record<string, {
 
 const HERO_FORMULAS: Record<string, string[]> = {
   canape: ["canape-2", "canape-angle", "fauteuil"],
-  auto: ["bronze", "argent", "or"],
+  auto: ["siege", "bronze", "argent", "or"],
   matelas: ["matelas-enfant", "matelas-1", "matelas-2"],
   tapis: ["tapis-1", "tapis-2", "tapis-3"],
   moquette: ["moquette-petite", "moquette-standard", "moquette-grande"],
@@ -42,6 +42,7 @@ const HERO_FORMULAS: Record<string, string[]> = {
 };
 
 const HERO_LABELS: Record<string, string> = {
+  siege: "Sièges seuls",
   bronze: "Bronze · Aspiration et plastiques",
   argent: "Argent · Bronze + sièges et vitres",
   or: "Or · Argent + moquettes et tapis",
@@ -61,6 +62,7 @@ export function serviceHeroPrices(serviceId: string | null) {
       id: formule.id,
       label: HERO_LABELS[formule.id] ?? formule.name,
       price: `${formule.price} €`,
+      duration: formule.duration,
     }));
 }
 
