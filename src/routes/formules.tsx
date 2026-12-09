@@ -958,6 +958,9 @@ function FormulesPage() {
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6 text-center">
               Choisissez une prestation pour réserver en ligne
             </p>
+            <p className="mb-6 text-center text-sm text-muted-foreground">
+              <Link to="/tarifs" className="font-semibold text-primary underline underline-offset-4">Comparer les tarifs de nettoyage</Link> avant de choisir un créneau.
+            </p>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {CATEGORIES.map((cat) => (
                 <Link
