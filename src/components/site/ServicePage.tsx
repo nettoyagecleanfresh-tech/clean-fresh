@@ -140,14 +140,23 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
           {heroPrices && bookingServiceId && <div className="mx-auto mt-5 max-w-2xl rounded-2xl border border-white/20 bg-white/10 px-4 py-4 text-left shadow-sm">
             <p className="mb-2 text-sm font-semibold text-white">Choisissez votre formule</p>
             <ul className={bookingServiceId === "auto" ? "grid grid-cols-2 gap-2" : "grid gap-2 sm:grid-cols-3"}>
-              {heroPrices.map(price => (
-                <li key={price.id}>
-                  <Link to="/reserver" reloadDocument search={{ service: bookingServiceId, formule: price.id, from: "service_page" }} data-conversion-location="service_hero" className="flex min-h-12 h-full flex-wrap items-center justify-between gap-2 rounded-lg border border-white/25 px-3 py-2 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white">
-                    <span className="text-sm leading-5">{price.label}{bookingServiceId === "auto" && <span className="block text-xs text-white/85">{price.duration}</span>}</span>
-                    <strong className="whitespace-nowrap">{price.price} ›</strong>
-                  </Link>
-                </li>
-              ))}
+              {heroPrices.map(price => {
+                const cardClass = "flex min-h-12 h-full flex-wrap items-center justify-between gap-2 rounded-lg border border-white/25 px-3 py-2 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white";
+                const search = { service: bookingServiceId, formule: price.id, from: "service_page" };
+                const label = <>
+                  <span className="text-sm leading-5">{price.label}{bookingServiceId === "auto" && <span className="block text-xs text-white/85">{price.duration}</span>}</span>
+                  <strong className="whitespace-nowrap">{price.price} ›</strong>
+                </>;
+                return (
+                  <li key={price.id}>
+                    {bookingServiceId === "auto" ? (
+                      <a href={`/reserver?${new URLSearchParams(search)}`} data-conversion-location="service_hero" className={`${cardClass} touch-manipulation scroll-mt-36 scroll-mb-24`}>{label}</a>
+                    ) : (
+                      <Link to="/reserver" reloadDocument search={search} data-conversion-location="service_hero" className={cardClass}>{label}</Link>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
             {bookingServiceId === "auto" && (
               <div className="mt-3 text-sm text-white">
@@ -221,6 +230,13 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
               {service.intro.slice(0, 2).map((p) => (
                 <p key={p} className="mt-4 text-muted-foreground leading-relaxed">{p}</p>
               ))}
+              {bookingServiceId === "tapis" && (
+                <aside id="tapis-du-capitole" className="mt-4 scroll-mt-36 border-l-2 border-primary pl-4">
+                  <h3 className="font-semibold">Les tapis du Théâtre du Capitole à Montaudran</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Le 6 octobre 2026, nous avons traité sur place six tapis couvrant 41,5 m². L’établissement a été facturé 250 € TTC pour ce lot, déplacement compris. Pour préparer une intervention dans vos locaux, indiquez les dimensions des tapis et l’heure de réouverture de la salle.</p>
+                  <a href="/references/tapis-capitole.pdf" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Voir les photos avant et après du Capitole (PDF)</a>
+                </aside>
+              )}
               {service.slug === "/nettoyage-diogene-toulouse" && (
                 <>
                 <article className="mt-6">
@@ -431,9 +447,11 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                     </div>
                   )}
                   {service.slug === "/nettoyage-fin-de-bail-toulouse" && (
-                    <aside className="mt-4 border-l-2 border-primary pl-4">
-                      <h3 className="font-semibold">Exemple de fin de bail : un duplex de 52 m²</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">500 € facturés pour cette intervention. Le devis comprenait notamment les sols des deux niveaux, l’escalier, la cuisine hors électroménager, les placards vidés, les sanitaires et la vitrerie. Votre prix dépend des tâches retenues et de l’état du logement.</p>
+                    <aside id="duplex-fin-de-bail" className="mt-4 scroll-mt-36 border-l-2 border-primary pl-4">
+                      <h3 className="font-semibold">Un duplex meublé de 52 m² avant la remise des clés à Toulouse</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Le 1er novembre 2026, nous avons nettoyé les deux niveaux, l’escalier, les placards vidés, la cuisine, les sanitaires et les faces accessibles de deux baies vitrées et d’un Velux. Le montant final de 500 € après remise correspond à ce chantier précis. L’électroménager, les murs et les plafonds étaient exclus du devis.</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Pour préparer la prochaine remise de clés, indiquez sa date, les équipements à inclure et les meubles qui resteront sur place.</p>
+                      <a href="/references/fin-de-bail-agences.pdf" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Consulter la fiche chantier pour les agences (PDF)</a>
                     </aside>
                   )}
                   <Button asChild size="lg" className={`${mobileButtonLayout} mt-5 w-full bg-primary-gradient text-primary-foreground font-semibold hover:opacity-90`}>
