@@ -843,13 +843,13 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "/nettoyage-extreme-toulouse",
-    guide: { text: "Pour chiffrer la cuisine ou la salle d’eau, photographiez les surfaces à remettre en état et signalez les pièces déjà dégagées. Pour des salissures courantes, consultez le", path: "/nettoyage-dappartement-ou-maison", link: "grand nettoyage de logement" },
+    guide: { text: "Pour un devis, indiquez quelles pièces sont accessibles et joignez une photo des surfaces à nettoyer. Si vous avez aussi besoin d’aide pour trier les biens à garder avant de vider le logement, consultez notre prestation de", path: "/nettoyage-diogene-toulouse", link: "tri, débarras et nettoyage après un syndrome de Diogène" },
     navLabel: "Nettoyage de logement insalubre à Toulouse",
     h1: "Nettoyage de logement insalubre à Toulouse",
     short: "Nettoyage de logement insalubre",
     subtitle:
       "Cuisine très encrassée, sanitaires entartrés ou sols souillés : nous chiffrons la remise au propre pièce par pièce. Vous pouvez nous contacter discrètement pour votre logement ou celui d’un proche.",
-    metaTitle: "Nettoyage de logement insalubre à Toulouse | Clean&Fresh",
+    metaTitle: "Nettoyage de logement insalubre à Toulouse sur devis",
     metaDescription: "Appartement très sale ou maison insalubre à Toulouse ? Remise au propre des sols, cuisines et sanitaires. Photos avant/après et devis confidentiel sous 24 h.",
     group: "batiment",
     detailTitle: "Comment remettre au propre un appartement ou une maison très sale ?",
@@ -921,7 +921,7 @@ export const SERVICES: Service[] = [
     short: "Nettoyage de moquette",
     subtitle:
       "Pour une chambre, un salon ou un bureau, mesurez les mètres carrés de moquette accessibles. Le premier forfait est à 99 € pour moins de 12 m².",
-    metaTitle: "Nettoyage de moquette à Toulouse dès 99 € | Clean&Fresh",
+    metaTitle: "Nettoyage de moquette à Toulouse dès 99 € | Bureaux et logements",
     metaDescription: "Faites nettoyer votre moquette de maison ou de bureau à Toulouse. Comptez 99 € pour moins de 12 m², 149 € de 12 à 20 m². Réservez selon la surface à traiter.",
     group: "textile",
     booking: true,
