@@ -578,7 +578,7 @@ export const SERVICES: Service[] = [
     short: "Grand nettoyage d’appartement et de maison",
     subtitle:
       "Grand ménage dans un logement occupé, préparation avant emménagement ou entretien régulier : choisissez les pièces à nettoyer. Nous établissons votre devis sur photos.",
-    metaTitle: "Nettoyage d’appartement et de maison à Toulouse",
+    metaTitle: "Grand ménage à Toulouse – Nettoyage d’appartement et de maison",
     metaDescription: "Grand ménage d’appartement ou de maison à Toulouse, avant d’emménager ou dans un logement occupé. Cuisine, salle de bains et sols sur devis sous 24 h.",
     group: "batiment",
     detailTitle: "Un grand ménage défini pièce par pièce",
