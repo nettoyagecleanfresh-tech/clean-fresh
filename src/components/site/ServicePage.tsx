@@ -377,7 +377,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                         </span>
                         <span className="ml-1 shrink-0 whitespace-nowrap text-sm font-bold @max-[11rem]:ml-0">{GOOGLE_REVIEW_RATING_FR}</span>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">{GOOGLE_REVIEW_COUNT} avis vérifiés sur Google</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{GOOGLE_REVIEW_COUNT} avis sur Google</p>
                     </div>
                     <ArrowRight className="size-4 text-muted-foreground shrink-0 @max-[11rem]:ml-auto" />
                   </a>
