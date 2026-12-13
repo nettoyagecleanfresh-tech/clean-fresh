@@ -273,7 +273,7 @@ export function LocalCityPage({ commune }: Props) {
               >
                 <h3 className="text-base font-bold">
                   <Link to={service.path} className="hover:text-primary hover:underline">
-                    {name === "Toulouse" && service.path === "/nettoyage-canape-toulouse" ? "Nettoyage de canapé à domicile à Toulouse" : service.title}
+                    {name === "Toulouse" ? SERVICES.find(item => item.slug === service.path)?.h1 ?? service.title : service.title}
                   </Link>
                 </h3>
                 {displayedFormula && <p className="mt-2 text-sm text-primary"><strong>{displayedFormula.price}</strong> · {displayedFormula.label}</p>}
@@ -324,7 +324,7 @@ export function LocalCityPage({ commune }: Props) {
                   className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline"
                 >
                   <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
-                  {name === "Toulouse" && service.path === "/nettoyage-extreme-toulouse" ? "Nettoyage de logement insalubre à Toulouse" : service.title}
+                  {name === "Toulouse" ? SERVICES.find(item => item.slug === service.path)?.h1 ?? service.title : service.title}
                 </Link>
               </li>
             ))}
@@ -458,6 +458,7 @@ export function LocalCityPage({ commune }: Props) {
         {nearbyCommunes.length > 0 && (
           <nav
             className="mt-8 rounded-2xl border border-border bg-muted/30 p-5"
+            id="communes"
             aria-label={`Autres communes desservies près de ${name}`}
           >
             <p className="mb-3 text-sm font-semibold">

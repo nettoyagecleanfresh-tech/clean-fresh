@@ -192,7 +192,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "/nettoyage-matelas-toulouse",
-    guide: { text: "Pour un canapé convertible, mesurez le matelas déplié. Si les accoudoirs ou les coussins doivent aussi être nettoyés, ajoutez le", path: "/nettoyage-canape-toulouse", link: "nettoyage de la partie canapé" },
+    guide: { text: "Pour un canapé convertible, mesurez le matelas déplié. Si les accoudoirs ou les coussins doivent aussi être nettoyés, ajoutez le", path: "/nettoyage-canape-toulouse", link: "nettoyage du canapé en tissu à domicile" },
     navLabel: "Nettoyage de matelas",
     h1: "Nettoyage de matelas à Toulouse, les deux faces incluses",
     short: "Nettoyage de matelas",
@@ -360,8 +360,8 @@ export const SERVICES: Service[] = [
     short: "Nettoyage intérieur de voiture",
     subtitle:
       "Chez vous ou sur votre lieu de travail, choisissez les sièges seuls à 59 € ou un pack habitacle de 69 à 129 € selon les surfaces à nettoyer.",
-    metaTitle: "Nettoyage de voiture à Toulouse | Intérieur à domicile",
-    metaDescription: "Nettoyage de voiture à Toulouse, chez vous ou au travail. Sièges seuls à 59 €, habitacle dès 69 €. Comparez les formules et les photos avant et après.",
+    metaTitle: "Nettoyage auto à domicile à Toulouse | Intérieur dès 69 €",
+    metaDescription: "Nettoyage intérieur de voiture à Toulouse, chez vous ou au travail. Sièges seuls 59 €, habitacle de 69 à 129 €. Comparez les packs et réservez votre créneau.",
     group: "textile",
     booking: true,
     detailTitle: "Sièges seuls ou habitacle complet, quelle formule choisir ?",
@@ -370,7 +370,7 @@ export const SERVICES: Service[] = [
     intro: [
       "Le pack Bronze (1 h) comprend l’aspiration de l’habitacle et du coffre et le dégraissage des plastiques. Argent (1 h 30) ajoute le nettoyage des sièges et des vitres intérieures. Choisissez Or (2 h) si vous souhaitez aussi shampouiner les moquettes de l’habitacle et du coffre ainsi que les tapis. Ces durées sont hors séchage.",
       "Pour une tache sur la banquette sans besoin de nettoyer le reste de la voiture, la formule sièges seuls couvre tous les sièges. Nous adaptons la méthode au revêtement de chacun. Pour un intérieur très chargé en poils ou imprégné de tabac, précisez les zones concernées avant de choisir vos options.",
-      "Nous intervenons aussi dans l’agglomération toulousaine. Nous avons notamment nettoyé un intérieur de voiture à Colomiers en septembre 2026 et un autre à Tournefeuille en octobre 2026.",
+      "Pour un nettoyage sur votre lieu de travail, vérifiez que vous pouvez laisser la voiture sur place pendant toute la durée du pack et ouvrir les portières des deux côtés.",
       "Les sièges en tissu compatibles sont traités par injection-extraction. Le cuir bénéficie d'un nettoyage manuel adapté, avec un soin nourrissant proposé en option. La formule de nettoyage des sièges ne comprend pas de réparation des coutures, de recoloration ni de restauration des revêtements usés.",
       "Avant une vente, après des trajets avec des animaux ou pour entretenir l'habitacle, choisissez le pack selon les zones à nettoyer. Une odeur de tabac ou d'urine peut avoir plusieurs sources : le traitement complète le nettoyage des surfaces accessibles et son efficacité dépend de l'état des matériaux.",
       "Avant notre arrivée, videz entièrement l’habitacle et le coffre de vos effets personnels. Une prise électrique à 60 m maximum du véhicule est indispensable. Signalez un SUV, un utilitaire ou un état particulièrement encrassé pour une estimation adaptée. Après un shampouinage, laissez les textiles sécher complètement avant utilisation."
@@ -577,7 +577,7 @@ export const SERVICES: Service[] = [
     short: "Grand nettoyage d’appartement et de maison",
     subtitle:
       "Grand ménage dans un logement occupé, préparation avant emménagement ou entretien régulier : choisissez les pièces à nettoyer. Nous établissons votre devis sur photos.",
-    metaTitle: "Grand ménage à Toulouse – Nettoyage d’appartement et de maison",
+    metaTitle: "Nettoyage d’appartement et de maison à Toulouse | Grand ménage",
     metaDescription: "Grand ménage d’appartement ou de maison à Toulouse, avant d’emménager ou dans un logement occupé. Cuisine, salle de bains et sols sur devis sous 24 h.",
     group: "batiment",
     detailTitle: "Un grand ménage défini pièce par pièce",
@@ -647,8 +647,8 @@ export const SERVICES: Service[] = [
     h1: "Nettoyage de fin de chantier à Toulouse",
     short: "Nettoyage de fin de chantier",
     subtitle: "Avant la livraison du chantier, nous retirons les poussières de travaux et nettoyons les sols et vitrages prévus au devis. Précisez la surface rénovée et le nombre de fenêtres.",
-    metaTitle: "Nettoyage de fin de chantier à Toulouse | Après rénovation",
-    metaDescription: "Nettoyage après travaux à Toulouse pour particuliers et artisans. Poussière de plâtre, sols neufs et vitrages avant livraison. Devis sur photos sous 24 h.",
+    metaTitle: "Nettoyage de fin de chantier à Toulouse | Après travaux",
+    metaDescription: "Après travaux à Toulouse, faites nettoyer les sols, les rails de fenêtres et les vitrages avant la livraison. Devis sous 24 h sur photos du chantier.",
     group: "batiment",
     detailTitle: "Que comprend le nettoyage après travaux ?",
     methodTitle: "Les étapes du nettoyage de fin de chantier",
@@ -914,7 +914,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "/nettoyage-moquette-toulouse",
-    guide: { text: "Mesurez les parties de sol accessibles et précisez les meubles qui resteront en place. Si un tapis est simplement posé sur la moquette, il relève des", path: "/nettoyage-tapis-toulouse", link: "formules de nettoyage de tapis" },
+    guide: { text: "Mesurez les parties de sol accessibles et précisez les meubles qui resteront en place. Si un tapis est simplement posé sur la moquette, il relève des", path: "/nettoyage-tapis-toulouse", link: "tarifs du nettoyage de tapis à domicile" },
     navLabel: "Nettoyage de moquette",
     h1: "Nettoyage de moquette à Toulouse, chez vous ou au bureau",
     short: "Nettoyage de moquette",

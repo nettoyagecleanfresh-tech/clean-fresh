@@ -352,13 +352,13 @@ function TarifsPage() {
             )}
 
             {service.booking && (
-              <div className="mt-4 flex gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <Button asChild size="sm" className="bg-accent-gradient text-accent-foreground font-bold hover:opacity-90">
                   <Link to="/formules">Réserver ce service</Link>
                 </Button>
-                <Button asChild variant="outline" size="sm">
-                  <Link to={service.slug as any}>En savoir plus</Link>
-                </Button>
+                <Link to={service.slug} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+                  {service.h1}
+                </Link>
               </div>
             )}
 
@@ -370,9 +370,9 @@ function TarifsPage() {
       {/* ── BÂTIMENT SUR DEVIS ── */}
       <FadeIn delay={0.1}>
         <section className="mx-auto max-w-5xl px-4 py-10">
-          <h2 className="text-xl font-bold md:text-2xl">Prestations bâtiment — sur devis</h2>
+          <h2 id="sur-devis" className="scroll-mt-36 text-xl font-bold md:text-2xl">Nettoyage sur devis à Toulouse</h2>
           <p className="mt-2 mb-8 text-sm text-muted-foreground max-w-2xl">
-            Pour un <Link to="/nettoyage-dappartement-ou-maison" className="font-medium text-primary underline">grand nettoyage d’appartement ou de maison</Link>, le devis dépend de la surface et de l’état des pièces. Si vous quittez une location, consultez le <Link to="/nettoyage-fin-de-bail-toulouse" className="font-medium text-primary underline">nettoyage avant état des lieux</Link>. Pour les travaux extérieurs, précisez aussi la hauteur et les accès.
+            Pour un <Link to="/nettoyage-dappartement-ou-maison" className="font-medium text-primary underline">grand nettoyage d’appartement ou de maison</Link>, le devis dépend de la surface et de l’état des pièces. Si vous quittez une location, consultez le <Link to="/nettoyage-fin-de-bail-toulouse" className="font-medium text-primary underline">nettoyage avant état des lieux</Link>. Après une rénovation, indiquez les revêtements posés et le nombre de fenêtres pour le <Link to="/nettoyage-de-fin-de-chantier-toulouse" className="font-medium text-primary underline">nettoyage de fin de chantier</Link>.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -274,6 +274,19 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                   <p className="mt-2 leading-relaxed text-muted-foreground">Pour faire nettoyer uniquement la salle de bain, indiquez les équipements concernés dans votre demande de devis. Une photo de la paroi de douche, du receveur ou de la robinetterie permet de distinguer les dépôts de calcaire des joints usés. Précisez aussi si le sol et les faïences murales sont à inclure.</p>
                 </div>
               )}
+              {service.slug === "/nettoyage-fin-de-bail-toulouse" && (
+                <div className="mt-5">
+                  <h3 className="font-semibold">Avant l’état des lieux, quelles photos envoyer ?</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">Photographiez la cuisine et la salle de bains dans leur ensemble, puis les points à reprendre de près. Pour les murs et plafonds, montrez la trace et son emplacement. Nous vérifions si la peinture supporte un nettoyage avant de proposer cette option.</p>
+                  <a href="#duplex-fin-de-bail" className="inline-flex min-h-11 items-center font-medium text-primary underline">Voir le détail du devis pour un duplex de 52 m²</a>
+                </div>
+              )}
+              {service.slug === "/nettoyage-dappartement-ou-maison" && (
+                <div className="mt-5">
+                  <h3 className="font-semibold">Que préciser pour un appartement ou une maison ?</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">Pour un appartement, indiquez l’étage, la présence d’un ascenseur et les possibilités de stationnement. Pour une maison, détaillez les niveaux, les escaliers et les pièces annexes à inclure. Pour les grandes baies, précisez si vous souhaitez aussi le <Link to="/nettoyage-de-vitres-toulouse" className="font-medium text-primary underline">lavage des vitres et des rails</Link>.</p>
+                </div>
+              )}
               {service.guide && (
                 <p className="mt-4 text-muted-foreground">{service.guide.text} <Link to={service.guide.path} className="font-medium text-primary underline">{service.guide.link}</Link>.</p>
               )}
@@ -330,7 +343,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
             {/* Colonne droite : tarifs (sticky sur desktop) */}
             <div className="lg:sticky lg:top-24">
               <p className="text-xs font-bold uppercase tracking-widest text-primary">Transparence</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight">Tarifs clairs, sans surprise</h2>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">{isAuto ? "Tarifs du nettoyage intérieur de voiture" : "Tarifs clairs, sans surprise"}</h2>
 
               {service.prices ? (
                 <>
@@ -447,6 +460,11 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                 <div className="mt-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
                   <p className="text-xl font-bold">Prestation sur devis personnalisé</p>
                   <p className="mt-2 text-muted-foreground">{service.priceNote}</p>
+                  {service.slug !== "/nettoyage-extreme-toulouse" && (
+                    <a href="/tarifs#sur-devis" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+                      Comparer les prestations sur devis à Toulouse
+                    </a>
+                  )}
                   {(service.slug === "/nettoyage-fin-de-bail-toulouse" || service.slug === "/nettoyage-dappartement-ou-maison") && (
                     <div className="mt-4">
                       <h3 className="font-semibold">Comment est calculé votre devis ?</h3>
@@ -519,23 +537,33 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
         <div className="grid gap-10 md:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-primary">Déplacement</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight">Notre zone d'intervention</h2>
-            <p className="mt-3 text-muted-foreground leading-relaxed">
-              Nous nous déplaçons dans toute la métropole toulousaine, chez les particuliers comme chez les professionnels.
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {COMMUNES.map((c) => {
-                // Slugify : supprime les accents via Unicode NFD + ̀-ͯ, puis met en minuscules et remplace espaces/apostrophes
-                const slug = c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['\s]/g, "-");
-                return (
-                  <li key={c} className="rounded-full border border-border bg-card text-sm text-muted-foreground overflow-hidden">
-                    <Link to={`/nettoyage-${slug}` as "/nettoyage-toulouse"} className="block px-3 py-1 hover:text-primary transition-colors">
-                      {c}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            {isAuto ? (
+              <>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight">Où faire nettoyer votre voiture autour de Toulouse ?</h2>
+                <p className="mt-3 leading-relaxed text-muted-foreground">Nous avons nettoyé des habitacles à <a href="/nettoyage-colomiers#local-intervention" className="text-primary underline">Colomiers en septembre 2026</a> et à <a href="/nettoyage-tournefeuille#local-intervention" className="text-primary underline">Tournefeuille en octobre 2026</a>. Chez vous ou au travail, prévoyez une place accessible et une prise électrique à 60 m maximum.</p>
+                <Link to="/nettoyage-toulouse" hash="communes" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Voir la zone desservie autour de Toulouse</Link>
+              </>
+            ) : (
+              <>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight">Notre zone d'intervention</h2>
+                <p className="mt-3 text-muted-foreground leading-relaxed">
+                  Nous nous déplaçons dans toute la métropole toulousaine, chez les particuliers comme chez les professionnels.
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {COMMUNES.map((c) => {
+                    // Slugify : supprime les accents via Unicode NFD + ̀-ͯ, puis met en minuscules et remplace espaces/apostrophes
+                    const slug = c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['\s]/g, "-");
+                    return (
+                      <li key={c} className="rounded-full border border-border bg-card text-sm text-muted-foreground overflow-hidden">
+                        <Link to={`/nettoyage-${slug}` as "/nettoyage-toulouse"} className="block px-3 py-1 hover:text-primary transition-colors">
+                          {c}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
           </div>
           {service.soils && (
             <div>
@@ -563,7 +591,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
         <section className="bg-secondary/60 py-16">
           <div className="mx-auto max-w-6xl px-4">
           <p className="text-xs font-bold uppercase tracking-widest text-primary">Nos réalisations</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight">Nos interventions en images</h2>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight">{isAuto ? "Avant et après le nettoyage des sièges et de l’habitacle" : "Nos interventions en images"}</h2>
           <p className="mt-3 text-muted-foreground">
             Photos réelles prises sur nos chantiers à Toulouse et dans l'agglomération.
           </p>
