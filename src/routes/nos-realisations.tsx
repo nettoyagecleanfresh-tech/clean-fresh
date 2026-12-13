@@ -213,16 +213,18 @@ function GaleriePage() {
       <h2 id="cas-clients" className="text-2xl font-bold text-slate-900">Exemples de nettoyages réalisés à Toulouse</h2>
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         {[
-          { title: 'Théâtre du Capitole · Toulouse', need: 'Nettoyer les six tapis du théâtre.', work: 'Intervention du 6 octobre 2026 sur le site de Montaudran. Forfait facturé pour le lot : 250 € TTC.', result: 'La galerie présente les tapis avant intervention et un tapis après nettoyage.', label: 'Nettoyage de tapis à domicile', href: '/nettoyage-tapis-toulouse' },
+          { title: 'Théâtre du Capitole · Toulouse', need: 'Nettoyer les six tapis du théâtre.', work: 'Intervention du 6 octobre 2026 sur le site de Montaudran. Forfait facturé pour le lot : 250 € TTC.', result: 'La galerie présente les tapis avant intervention et un tapis après nettoyage.', label: 'Voir le chantier du Capitole et les tarifs de nettoyage de tapis', href: '/nettoyage-tapis-toulouse#tapis-du-capitole' },
           { title: 'Intérieur de voiture · Poils d’animaux', need: 'Des poils présents sur la banquette et le plancher.', work: 'Retrait des poils et nettoyage des zones concernées.', result: 'Les photos permettent de comparer la banquette et le plancher avant et après.', label: 'Nettoyage intérieur de voiture à domicile', href: '/nettoyage-auto-a-domicile-toulouse' },
           { title: 'Canapé · Méridienne grise', need: 'Des traces et des taches sur l’assise en tissu.', work: 'Nettoyage et détachage de la méridienne.', result: 'La même assise est présentée avant et après intervention dans la galerie.', label: 'Nettoyage de canapé en tissu', href: '/nettoyage-canape-toulouse' },
           { title: 'Matelas taché à Toulouse', need: 'Des auréoles visibles sur le tissu du matelas.', work: 'Traitement des taches sur le couchage.', result: 'Les photos montrent le même tissu avant et après le détachage.', label: 'Nettoyage de matelas à domicile', href: '/nettoyage-matelas-toulouse' },
+          { title: 'Fin de bail · Duplex meublé de 52 m²', need: 'Préparer un logement à Toulouse avant la remise des clés.', work: 'Nettoyage des deux niveaux, de l’escalier, des placards vidés, de la cuisine, des sanitaires et des vitrages accessibles.', result: 'Le devis de 500 € après remise excluait les murs, les plafonds et l’électroménager. La fiche de cette intervention détaille le périmètre retenu.', label: 'Voir le détail du nettoyage de fin de bail', href: '/nettoyage-fin-de-bail-toulouse#duplex-fin-de-bail' },
+          { title: 'Moquette de salon · Passage devant le canapé', need: 'Nettoyer la moquette au pied du canapé.', work: 'Nettoyage de la zone de passage présentée dans la galerie.', result: 'Les photos montrent la même zone avant et après le nettoyage. Pour choisir une formule, mesurez la surface de moquette à traiter en mètres carrés.', label: 'Comparer les tarifs de nettoyage de moquette', href: '/nettoyage-moquette-toulouse' },
         ].map(item => <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-5">
           <h3 className="font-bold text-slate-900">{item.title}</h3>
           <dl className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
             <div><dt className="font-semibold text-slate-900">Le besoin</dt><dd>{item.need}</dd></div>
             <div><dt className="font-semibold text-slate-900">L’intervention</dt><dd>{item.work}</dd></div>
-            <div><dt className="font-semibold text-slate-900">Le résultat en images</dt><dd>{item.result}</dd></div>
+            <div><dt className="font-semibold text-slate-900">À retenir</dt><dd>{item.result}</dd></div>
           </dl>
           <a href={item.href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-blue-900 underline underline-offset-4">{item.label}</a>
         </article>)}

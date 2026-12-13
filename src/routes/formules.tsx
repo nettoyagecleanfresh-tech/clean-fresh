@@ -1029,9 +1029,17 @@ function FormulesPage() {
           <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">Sur devis</p>
           <h2 className="text-2xl font-bold tracking-tight">Autres prestations de nettoyage à Toulouse</h2>
           <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
-            Nettoyage de terrasse, vitrages, appartement, fin de bail, fin de chantier
-            et logement insalubre (syndrome de Diogène). Devis gratuit sous 24h.
+            Choisissez la prestation qui correspond à votre logement ou à vos travaux. Vous pourrez consulter le détail de l’intervention avant de demander un devis gratuit sous 24 h.
           </p>
+          <ul className="mt-4 grid gap-x-6 sm:grid-cols-2">
+            {SERVICES.filter(service => service.group === "batiment").map(service => (
+              <li key={service.slug}>
+                <Link to={service.slug} className="inline-flex min-h-11 items-center gap-2 py-2 text-sm font-semibold text-primary underline underline-offset-4">
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />{service.short}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild variant="outline">
               <Link to="/contactez-nous">Demander un devis gratuit <ArrowRight className="size-4" /></Link>
