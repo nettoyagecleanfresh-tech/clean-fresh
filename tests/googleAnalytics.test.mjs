@@ -38,3 +38,27 @@ test('Google measurement is opt-in, deduplicated, query-free and revocable', () 
   store.set(CONSENT_KEY, JSON.stringify({allowed:true, at:Date.now()+60000})); assert.equal(audienceChoice(), null);
   store.set(CONSENT_KEY, JSON.stringify({allowed:true, at:String(Date.now())})); assert.equal(audienceChoice(), null);
 });
+
+test('consented ad entries use fixed campaign values before GA4 config and keep queries private', async () => {
+  for (const service of ['canape', 'tapis', 'other']) {
+    const analytics = await import('../src/lib/googleAnalytics.ts?test=' + service);
+    globalThis.window = {};
+    globalThis.location = { origin: 'https://cleanetfresh.fr', pathname: '/reserver',
+      search: '?service=' + service + '&from=google_ads&gclid=private&email=private&utm_campaign=private' };
+    globalThis.document = { referrer: '', createElement: () => ({}), head: { appendChild() {} } };
+    analytics.setAudienceEnabled(false, '/reserver');
+    assert.equal(window.gtag, undefined);
+    analytics.setAudienceEnabled(true, '/reserver');
+    analytics.setAudienceEnabled(true, '/reserver');
+    const events = window.dataLayer.map(args => Array.from(args));
+    const campaign = events.filter(e => e[0] === 'set' && e[1].campaign_content);
+    assert.deepEqual(campaign, service === 'other' ? [] : [['set', {
+      campaign_source: 'google', campaign_medium: 'cpc', campaign_name: 'toulouse_canape_tapis',
+      campaign_content: 'ads_' + service,
+    }]]);
+    if (campaign.length) assert.ok(events.indexOf(campaign[0]) < events.findIndex(e => e[0] === 'config'));
+    assert.equal(events.filter(e => e[1] === 'page_view').length, 1);
+    assert.equal(events.find(e => e[0] === 'consent' && e[1] === 'default')[2].ad_storage, 'denied');
+    assert.doesNotMatch(JSON.stringify(events), /private|gclid|utm_campaign|\?service/);
+  }
+});

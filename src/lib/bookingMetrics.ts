@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { track } from '@vercel/analytics';
-import { googleMetric } from './googleAnalytics';
+import { bookingAdOrigin, googleMetric } from './googleAnalytics';
 import { analyticsDevice, customerAnalyticsAllowed } from './analyticsPolicy';
 import { claimConfirmedMetric } from './metricDeduplication';
 
@@ -10,7 +10,8 @@ type Step = 'service' | 'formula' | 'options' | 'basket' | 'date' | 'details' | 
 function emitBookingMetric(event: string, channel: Channel, step: Step, serviceGroup?: string) {
   if (!customerAnalyticsAllowed()) return;
   const properties = { booking_channel: channel, booking_step: step, device: analyticsDevice(), ...(serviceGroup ? { service_group: serviceGroup } : {}) };
-  try { track(event, properties); } catch { /* Analytics must never block a booking. */ }
+  const adOrigin = bookingAdOrigin();
+  try { track(event, adOrigin ? { ...properties, booking_origin: adOrigin } : properties); } catch { /* Analytics must never block a booking. */ }
   try { googleMetric(event, properties); } catch { /* Keep the booking usable if analytics fails. */ }
 }
 export function bookingMetric(event: 'booking_step_view' | 'booking_exit' | 'booking_error' | 'booking_formula_selected' | 'booking_slots_shown' | 'booking_slot_selected', channel: Channel, step: Step, serviceGroup?: string) {

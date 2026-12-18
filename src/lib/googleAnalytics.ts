@@ -10,6 +10,20 @@ let initialized = false;
 let previousPath = '';
 let initialReferrer = '';
 
+/** Identify the two public reservation links only. Never return arbitrary URL values. */
+export function bookingAdOrigin(): 'ads_canape' | 'ads_tapis' | undefined {
+  try {
+    if (location.pathname !== '/reserver' && location.pathname !== '/reserver/') return;
+    const params = new URLSearchParams(location.search);
+    if (params.getAll('from').length !== 1 || params.get('from') !== 'google_ads') return;
+    const services = params.getAll('service');
+    if (services.length !== 1) return;
+    if (services[0] === 'canape') return 'ads_canape';
+    if (services[0] === 'tapis') return 'ads_tapis';
+  } catch { /* Leave the origin unset when the URL cannot be read. */ }
+  return undefined;
+}
+
 export function audienceChoice(): boolean | null {
   try {
     const value = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
@@ -33,6 +47,15 @@ export function setAudienceEnabled(enabled: boolean, path: string) {
     w.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     w.gtag('consent', 'update', { analytics_storage: 'granted' });
     w.gtag('js', new Date());
+    const adOrigin = bookingAdOrigin();
+    if (adOrigin) {
+      w.gtag('set', {
+        campaign_source: 'google',
+        campaign_medium: 'cpc',
+        campaign_name: 'toulouse_canape_tapis',
+        campaign_content: adOrigin,
+      });
+    }
     w.gtag('config', GA_ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: location.origin + path, page_referrer: initialReferrer, cookie_expires: 60 * 60 * 24 * 180 });
     const script = document.createElement('script');
     script.async = true;
