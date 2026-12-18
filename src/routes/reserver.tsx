@@ -1,3 +1,4 @@
+import { CampaignResults } from "@/components/site/CampaignResults";
 import { AutoPowerConfirmation } from "@/components/site/AutoPowerConfirmation";
 import { AutoPreparation } from "@/components/site/AutoPreparation";
 import { DesktopPriceSummary } from "@/components/site/DesktopPriceSummary";
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/reserver")({
     service: (search["service"] as string) ?? "",
     formule: (search["formule"] as string) ?? "",
     from: (search["from"] as string) ?? "",
+    ...(search["photos"] === "avant-apres" ? { photos: "avant-apres" } : {}),
   }),
   head: () => ({
     meta: [
@@ -264,7 +266,7 @@ function Sidebar({
 // ─── PAGE PRINCIPALE ─────────────────────────────────────────────────────────
 
 function ReserverPage() {
-  const { service: serviceParam, formule: formuleParam } = Route.useSearch();
+  const { service: serviceParam, formule: formuleParam, from, photos } = Route.useSearch();
   const preselected = SERVICES.find(s => s.id === SLUG_TO_SERVICE[serviceParam]) ?? null;
   // Preserve old links while presenting only one angle/U textile offer.
   const canonicalFormule = formuleParam === "canape-u" ? "canape-angle" : formuleParam;
@@ -752,6 +754,10 @@ function ReserverPage() {
         <div className="mb-2">
           <BookingTrustBanner />
         </div>
+        {from === "google_ads" && (serviceParam === "canape" || serviceParam === "tapis") &&
+          service?.id === serviceParam && !showCategories && step <= 2 && cart.length === 0 && (
+            <CampaignResults key={`${serviceParam}-${step}`} service={serviceParam} expanded={photos === "avant-apres" && step === 1} />
+          )}
         {step === 1 && (
           <div className="mb-5">
             <BookingAvailabilityBanner
