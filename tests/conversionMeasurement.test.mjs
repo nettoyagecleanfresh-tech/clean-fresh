@@ -102,3 +102,38 @@ test('Calendar snapshot counts retained website bookings once and excludes tests
     { id: 'cancelled-first', status: 'cancelled' }, website('cancelled-first'),
   ]), 1);
 });
+
+test('only allowlisted ad links identify the initial service on a confirmed booking', () => {
+  const events = browser();
+  location.search = '?from=google_ads&service=canape&email=private@example.com&gclid=private-click';
+  bookingConfirmedMetric({ success: true, gcal_event_id: 'booking_mixed' }, 'form', ['canape', 'tapis']);
+  bookingConfirmedMetric({ success: true, gcal_event_id: 'booking_mixed' }, 'form', ['canape', 'tapis']);
+  location.search = '?service=tapis&formule=tapis-2&from=google_ads';
+  bookingConfirmedMetric({ success: true, gcal_event_id: 'booking_tapis' }, 'assistant', ['tapis']);
+  location.search = '?service=canape&from=google_ads&analytics_test=1';
+  bookingConfirmedMetric({ success: true, gcal_event_id: 'booking_test' }, 'form', ['canape']);
+  assert.deepEqual(events.map(e => [e.name, e.data.booking_origin, e.data.service_group]), [
+    ['booking_complete', 'ads_canape', 'multi_services'],
+    ['booking_complete', 'ads_tapis', 'tapis'],
+  ]);
+  assert.doesNotMatch(JSON.stringify(events), /private|gclid|booking_mixed|booking_tapis/);
+});
+
+test('direct, non-ad, ambiguous or unrelated links never inherit an ad origin', () => {
+  const events = browser();
+  const links = [
+    '?from=google_ads&service=tapis', '', '?from=service_page&service=tapis',
+    '?from=google_ads&service=auto', '?from=google_ads&service=tapis&service=canape',
+    '?from=google_ads&from=private&service=canape', '?from=google_ads&service=private',
+    '?from=google_ads&service=canape',
+  ];
+  links.forEach((query, index) => {
+    location.search = query;
+    if (index === links.length - 1) location.pathname = '/formules';
+    bookingConfirmedMetric({ success: true, gcal_event_id: 'booking_' + index }, 'form', ['tapis']);
+  });
+  assert.equal(events.length, links.length);
+  assert.equal(events[0].data.booking_origin, 'ads_tapis');
+  assert.ok(events.slice(1).every(e => !('booking_origin' in e.data)));
+  assert.doesNotMatch(JSON.stringify(events), /private/);
+});
