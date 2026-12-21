@@ -3,7 +3,7 @@ export const OG_IMAGE = `${SITE_URL}/realisations/photo-02.webp`;
 export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=13567664120853672354";
 
 /** Nombre d'avis Google — à mettre à jour ici pour propager partout */
-export const GOOGLE_REVIEW_COUNT = 146;
+export const GOOGLE_REVIEW_COUNT = 148;
 export const GOOGLE_REVIEW_RATING = 4.9;
 export const GOOGLE_REVIEW_RATING_FR = GOOGLE_REVIEW_RATING.toLocaleString("fr-FR");
 
