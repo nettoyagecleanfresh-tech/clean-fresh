@@ -317,7 +317,7 @@ function TarifsPage() {
         <FadeIn key={service.slug} delay={0.05}>
           <section
             id={`section-${service.slug.replace("/nettoyage-", "").replace("-toulouse", "").replace("-a-domicile", "").split("-")[0]}`}
-            className="mx-auto max-w-5xl px-4 py-10 scroll-mt-24">
+            className="mx-auto max-w-5xl px-4 py-10 scroll-mt-36">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-xl font-bold md:text-2xl">{service.short}</h2>
@@ -404,7 +404,7 @@ function TarifsPage() {
 
       {/* ── FRAIS DE DÉPLACEMENT ── */}
       <FadeIn delay={0.1}>
-        <section className="mx-auto max-w-5xl px-4 py-4 pb-10">
+        <section id="deplacement" className="mx-auto max-w-5xl scroll-mt-36 px-4 py-4 pb-10">
           <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
             <h2 className="font-bold text-base md:text-lg mb-3">Frais de déplacement</h2>
             <div className="grid gap-3 sm:grid-cols-3 text-sm">

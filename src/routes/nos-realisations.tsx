@@ -103,7 +103,8 @@ export const Route = createFileRoute('/nos-realisations')({
         name: title, url: SITE_URL + '/nos-realisations',
         publisher: { '@id': SITE_URL + '/#business' },
         image: realisations.map(photo => ({
-          '@type': 'ImageObject', contentUrl: SITE_URL + photo.src,
+          '@type': 'ImageObject', contentUrl: SITE_URL + responsiveRealisation(photo.src).src,
+          about: { '@id': SITE_URL + serviceLink(photo) + '#service' },
           caption: photo.title, creator: { '@id': SITE_URL + '/#business' },
         })),
       }),
@@ -118,11 +119,11 @@ function Photo({ photo }: { photo: Realisation }) {
   const branded = photo.layout === 'branded';
   const single = photo.layout === 'single';
   return <div className={`relative isolate overflow-hidden bg-slate-100 ${photo.phone ? 'aspect-[3/4]' : ''}`}>
-    {photo.beforeSrc ? <div className="grid grid-cols-2 items-center bg-slate-100"><img {...responsiveRealisation(photo.beforeSrc)} width={beforeWidth} height={beforeHeight} decoding="async" alt="Tapis rouges avant nettoyage au Théâtre du Capitole" loading="lazy" className="h-auto w-full" /><img {...responsiveRealisation(photo.src)} width={width} height={height} alt="Tapis propre après nettoyage au Théâtre du Capitole" loading="lazy" className="h-auto w-full" /></div> : <img {...responsiveRealisation(photo.src)} width={width} height={height} alt={`${photo.title}${single ? '' : ' — avant et après nettoyage'} — Clean&Fresh`}
+    {photo.beforeSrc ? <div className="grid grid-cols-2 items-center bg-slate-100"><img {...responsiveRealisation(photo.beforeSrc, '(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 180px')} width={beforeWidth} height={beforeHeight} decoding="async" alt="Tapis rouges avant nettoyage au Théâtre du Capitole" loading="lazy" className="h-auto w-full" /><img {...responsiveRealisation(photo.src, '(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 180px')} width={width} height={height} decoding="async" alt="Tapis propre après nettoyage au Théâtre du Capitole" loading="lazy" className="h-auto w-full" /></div> : <img {...responsiveRealisation(photo.src)} width={width} height={height} alt={`${photo.title}${single ? '' : ' — avant et après nettoyage'} — Clean&Fresh`}
       loading="lazy" decoding="async"
       className={photo.phone ? 'absolute left-0 top-[-33.48%] h-auto w-full max-w-none' : 'block h-auto w-full'} />}
     {!branded && <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 w-[26%] max-w-32 -translate-x-1/2 -translate-y-1/2 opacity-70">
-      <img src="/logo.webp" width="400" height="400" loading="lazy" decoding="async" alt="" className="h-auto w-full" />
+      <img src="/logo-192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" className="h-auto w-full" />
     </div>}
   </div>;
 }
@@ -141,6 +142,11 @@ function serviceLink(photo: Realisation) {
 }
 
 const photoAnchors: Record<string, string> = {
+  "/realisations/photo-15.webp": "matelas-aureoles",
+  "/realisations/photo-05.webp": "hotte-cuisine",
+  "/images/realisations-20261010/poils-animaux-banquette.png": "poils-banquette",
+  "/images/realisations-20261118/nettoyage-canape-dangle-a-coussins-motifs-avant-apres.webp": "canape-angle-balma",
+  "/images/realisations-20261010/tapis-professionnel-capitole.png": "tapis-capitole",
   "/realisations/photo-22.webp": "chambre-encombree",
   "/realisations/photo-39.webp": "salle-de-bain-encrassee",
   "/realisations/photo-40.webp": "cuisine-encrassee",
@@ -194,7 +200,7 @@ function GaleriePage() {
       </div>
       <p aria-live="polite" className="mb-6 text-center text-sm text-slate-600">{photos.length} réalisations · Appuyez sur une photo pour l’agrandir</p>
       <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
-        {photos.map(photo => <figure key={photo.src} id={photoAnchors[photo.src]} className="mb-6 scroll-mt-24 break-inside-avoid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+        {photos.map(photo => <figure key={photo.src} id={photoAnchors[photo.src]} className="mb-6 scroll-mt-36 break-inside-avoid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
           <button type="button" onClick={event => { opener.current = event.currentTarget; setSelected(photo); }} aria-label={`Agrandir : ${photo.title}`} className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-blue-900">
             <Photo photo={photo} />
             <span aria-hidden="true" className="absolute bottom-3 right-3 rounded-full bg-white/95 p-2 text-slate-800 shadow-sm transition-transform group-hover:scale-110"><ZoomIn className="size-4" /></span>
