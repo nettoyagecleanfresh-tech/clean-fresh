@@ -2,6 +2,7 @@ import { RealisationBookingLink } from "@/components/site/RealisationBookingLink
 import { AutoPreparation } from "@/components/site/AutoPreparation";
 import { AutoWeather } from "@/components/site/AutoWeather";
 import { DesktopServiceProof, ProofPhoto, selectedPhotos } from "@/components/site/DesktopServiceProof";
+import { serviceAdvice } from "@/data/serviceAdvice";
 import { ServiceEssentials } from "@/components/site/ServiceEssentials";
 import { serviceHeroPrices, serviceDisplayOptions } from "@/components/site/servicePresentation";
 import { serviceIntent } from "@/lib/serviceIntent";
@@ -70,7 +71,7 @@ const FORMULE_IMAGES: Record<string, string> = {
 
 export function ServicePage({ service }: { service: Service }) {
   const [introExpanded, setIntroExpanded] = useState(false);
-  const others = relatedServices(SERVICES, service);
+  const others = relatedServices(SERVICES, service, 3);
   const bookingServiceId = getBookingServiceId(service.slug);
   return (
     <>
@@ -102,6 +103,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
   const quoteSearch = intent.kind === "quote" ? { service: intent.service } : {};
 
   
+  const advice = serviceAdvice[service.slug];
   const categoryImages = selectedPhotos(service.slug, bookingServiceId);
 
   return (
@@ -287,6 +289,15 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                   <p className="mt-2 leading-relaxed text-muted-foreground">Pour un appartement, indiquez l’étage, la présence d’un ascenseur et les possibilités de stationnement. Pour une maison, détaillez les niveaux, les escaliers et les pièces annexes à inclure. Pour les grandes baies, précisez si vous souhaitez aussi le <Link to="/nettoyage-de-vitres-toulouse" className="font-medium text-primary underline">lavage des vitres et des rails</Link>.</p>
                 </div>
               )}
+              {advice && (
+                <aside className="mt-5 rounded-2xl border border-primary/15 bg-primary/5 p-5">
+                  <h3 className="font-semibold leading-snug">{advice.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{advice.text}</p>
+                  <a href={advice.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+                    {advice.label}
+                  </a>
+                </aside>
+              )}
               {service.guide && (
                 <p className="mt-4 text-muted-foreground">{service.guide.text} <Link to={service.guide.path} className="font-medium text-primary underline">{service.guide.link}</Link>.</p>
               )}
@@ -400,6 +411,11 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                     <p className="mt-3 text-sm text-muted-foreground">{service.priceNote}</p>
                   )}
 
+                  {bookingServiceId && (
+                    <a href={`/tarifs#section-${bookingServiceId}`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+                      Comparer les tarifs et les options
+                    </a>
+                  )}
                   {/* Badge avis Google */}
                   <a
                     href={GOOGLE_REVIEWS_URL}
@@ -460,11 +476,9 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                 <div className="mt-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
                   <p className="text-xl font-bold">Prestation sur devis personnalisé</p>
                   <p className="mt-2 text-muted-foreground">{service.priceNote}</p>
-                  {service.slug !== "/nettoyage-extreme-toulouse" && (
-                    <a href="/tarifs#sur-devis" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+                  <a href="/tarifs#sur-devis" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
                       Comparer les prestations sur devis à Toulouse
                     </a>
-                  )}
                   {(service.slug === "/nettoyage-fin-de-bail-toulouse" || service.slug === "/nettoyage-dappartement-ou-maison") && (
                     <div className="mt-4">
                       <h3 className="font-semibold">Comment est calculé votre devis ?</h3>
@@ -555,7 +569,7 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                     const slug = c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['\s]/g, "-");
                     return (
                       <li key={c} className="rounded-full border border-border bg-card text-sm text-muted-foreground overflow-hidden">
-                        <Link to={`/nettoyage-${slug}` as "/nettoyage-toulouse"} className="block px-3 py-1 hover:text-primary transition-colors">
+                        <Link to={`/nettoyage-${slug}` as "/nettoyage-toulouse"} className="inline-flex min-h-11 items-center px-3 py-1 hover:text-primary transition-colors">
                           {c}
                         </Link>
                       </li>
@@ -564,6 +578,9 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
                 </ul>
               </>
             )}
+            <a href="/tarifs#deplacement" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+              Déplacement offert jusqu’à 20 km de Toulouse · Voir les frais au-delà
+            </a>
           </div>
           {service.soils && (
             <div>
@@ -714,8 +731,8 @@ function ServicePageContent({ service, introExpanded, setIntroExpanded, others, 
       {/* ── AUTRES SERVICES ── */}
       <FadeIn delay={0.1}>
         <section className="mx-auto max-w-6xl px-4 pb-16">
-          <h2 className="text-2xl font-bold tracking-tight">Pour vos autres besoins de nettoyage</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">Retrouvez les prestations complémentaires à domicile et nos services de remise en état à Toulouse.</p>
+          <h2 className="text-2xl font-bold tracking-tight">Prestations complémentaires à Toulouse</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground"><Link to="/nos-services" className="font-semibold text-primary underline underline-offset-4">Voir les 13 prestations de Clean&amp;Fresh</Link></p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((s) => (
             <Link

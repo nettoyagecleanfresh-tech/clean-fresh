@@ -484,6 +484,10 @@ function Index() {
             </article>;
           })}
         </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate-700">
+          À Montaudran, nous avons nettoyé les six tapis du Théâtre du Capitole sur place.{" "}
+          <a className="font-semibold text-sky-900 underline underline-offset-4" href="/nettoyage-tapis-toulouse#tapis-du-capitole">Voir les photos et le prix de cette intervention à Toulouse</a>
+        </p>
         <figure className="mt-4 border-l-2 border-sky-600 pl-3 lg:hidden">
           <blockquote className="text-sm text-slate-700">« Très bonne expérience - notre tapis &amp; notre canapé sont impeccables. Je recommande vivement! »</blockquote>
           <figcaption className="mt-1 text-xs text-slate-600">Valentine Pradal · Avis Google</figcaption>
@@ -496,7 +500,7 @@ function Index() {
             <h2 className="text-xl font-bold">Comment se déroule l’intervention ?</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">Pour un <Link to="/nettoyage-canape-toulouse" className="text-sky-900 underline">nettoyage de canapé à Toulouse</Link>, comptez les places assises. Pour faire <Link to="/nettoyage-matelas-toulouse" className="text-sky-900 underline">nettoyer un matelas à domicile</Link>, mesurez sa largeur. Vous pouvez réserver les deux pour le même passage.</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">Pour le <a href="/nettoyage-tapis-toulouse" className="inline-block max-w-full scroll-mt-36 scroll-mb-24 touch-manipulation text-sky-900 underline">nettoyage de tapis à domicile à Toulouse</a>, mesurez chaque tapis amovible et relevez sa matière sur l’étiquette. Pour une <Link to="/nettoyage-moquette-toulouse" className="text-sky-900 underline">moquette de salon ou de bureau</Link>, relevez la surface accessible au sol.</p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">Pour un <a href="/nettoyage-auto-a-domicile-toulouse" className="inline-block max-w-full scroll-mt-36 scroll-mb-24 touch-manipulation text-sky-900 underline">nettoyage de voiture à domicile à Toulouse</a>, choisissez les zones à traiter dans l’intérieur du véhicule. Les formules détaillent les sièges, le coffre et les moquettes. Prévoyez une prise électrique à proximité.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">Pour un <a href="/nettoyage-auto-a-domicile-toulouse" className="inline-block max-w-full scroll-mt-36 scroll-mb-24 touch-manipulation text-sky-900 underline">nettoyage de voiture à domicile à Toulouse</a>, choisissez les zones à traiter dans l’intérieur du véhicule. Les formules détaillent les sièges, le coffre et les moquettes. Prévoyez une prise électrique à 60 m maximum.</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">Pour un <Link to="/nettoyage-dappartement-ou-maison" className="text-sky-900 underline">nettoyage d’appartement ou de maison</Link>, indiquez la surface et votre délai. Nous précisons les tâches et le prix sur le devis, puis convenons du rendez-vous avec vous. Pour une seule pièce, consultez le <Link to="/nettoyage-dappartement-ou-maison" hash="salle-de-bain" className="text-sky-900 underline">nettoyage de salle de bain</Link>.</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">Si des objets doivent être triés avant le nettoyage, consultez les étapes du <Link to="/nettoyage-diogene-toulouse" className="text-sky-900 underline">tri et du nettoyage Diogène</Link>. Pour une cuisine ou des sanitaires très encrassés, demandez un <Link to="/nettoyage-extreme-toulouse" className="text-sky-900 underline">devis de nettoyage de logement insalubre</Link>.</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">Vous rendez les clés d’une location ? Précisez la date de l’état des lieux dans votre demande de <Link to="/nettoyage-fin-de-bail-toulouse" className="text-sky-900 underline">nettoyage de fin de bail</Link>. Vous venez de terminer des travaux ? Découvrez notre <Link to="/nettoyage-de-fin-de-chantier-toulouse" className="text-sky-900 underline">nettoyage de fin de chantier à Toulouse</Link> et précisez la surface, les résidus à retirer et la date de remise des clés pour préparer votre devis.</p>
@@ -504,7 +508,9 @@ function Index() {
           </div>
           <div>
             <h2 className="text-xl font-bold">Toulouse et les communes desservies</h2>
-            <p className="my-2 text-sm leading-relaxed text-slate-700">Déplacement offert jusqu’à {DISPLACEMENT_RULES.freeKm} km. Consultez votre commune pour préparer notre passage.</p>
+            <p className="my-2 text-sm leading-relaxed text-slate-700">Déplacement offert jusqu’à {DISPLACEMENT_RULES.freeKm} km. <a href="/tarifs#deplacement" className="font-semibold text-sky-900 underline">Vérifier les frais au-delà</a>.</p>
+            <p className="my-2 text-sm leading-relaxed text-slate-700">Horaires de contact de 6 h à 23 h. Les interventions réservables en ligne sont proposées de 8 h à 21 h, selon les disponibilités.</p>
+            <p className="my-2 text-sm leading-relaxed text-slate-700">Consultez votre commune pour préparer notre passage.</p>
             <CityLinks cities={COMMUNES.slice(0, 7)} />
             <details className="mt-2">
               <summary className="cursor-pointer py-2 text-sm font-bold text-sky-900">Voir les {COMMUNES.length - 7} autres communes</summary>

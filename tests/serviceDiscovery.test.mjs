@@ -25,6 +25,28 @@ test('every service has distinct metadata, a route, and a canonical sitemap entr
   }
 });
 
+test('each advice link reaches a public service, documented result or matching quote form', async () => {
+  const { serviceAdvice } = await import('../src/data/serviceAdvice.ts');
+  const { realisations } = await import('../src/data/realisations.ts');
+  const gallery = readFileSync(new URL('../src/routes/nos-realisations.tsx', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  assert.equal(Object.keys(serviceAdvice).length, SERVICES.length);
+  for (const { slug } of SERVICES) {
+    const advice = serviceAdvice[slug];
+    assert.ok(advice?.title && advice.text && advice.label, slug);
+    const target = new URL(advice.href, SITE_URL);
+    assert.equal(target.origin, SITE_URL);
+    assert.notEqual(target.pathname, slug);
+    assert.ok(sitemap.includes('<loc>' + SITE_URL + target.pathname + '</loc>'), advice.href);
+    if (target.pathname === '/nos-realisations') {
+      assert.ok(realisations.some(({src}) => gallery.includes(JSON.stringify(src) + ': ' + JSON.stringify(target.hash.slice(1)))), advice.href);
+    }
+    if (target.pathname === '/contactez-nous') {
+      assert.deepEqual(serviceIntent(slug), { kind: 'quote', service: target.searchParams.get('service') });
+    }
+  }
+});
+
 test('related services favour context without self links or duplicates', () => {
   const services = Array.from({ length: 15 }, (_, index) => ({ slug: `/service-${index}`, group: index < 6 ? 'textile' : 'building' }));
   for (const current of services) {

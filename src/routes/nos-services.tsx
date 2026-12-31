@@ -19,7 +19,7 @@ import { COMPANY, SITE_URL, SERVICES } from "@/data/site";
 import heroImg from "@/assets/hero-nettoyage.webp";
 
 const TITLE = `Nos ${SERVICES.length} services de nettoyage à Toulouse | Clean&Fresh`;
-const DESC = "Découvrez les services Clean&Fresh à Toulouse : canapé, matelas, tapis, auto, vitres, terrasse et remise en état.";
+const DESC = "À Toulouse, réservez le nettoyage de vos textiles ou de votre voiture. Pour un logement, un chantier, des vitres ou une terrasse, demandez un devis sur photos.";
 
 export const Route = createFileRoute("/nos-services")({
   head: () => ({
@@ -106,7 +106,7 @@ function ServicesPage() {
         {/* ── TEXTILE & AUTO ── */}
         <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
           <div className="border-b border-border px-8 py-5">
-            <h2 className="text-xl font-bold">Nettoyage Textile et Auto Toulouse</h2>
+            <h2 className="text-xl font-bold">Textiles et intérieur de voiture à réserver en ligne</h2>
           </div>
 
           <div className="flex flex-col md:flex-row">
@@ -142,10 +142,16 @@ function ServicesPage() {
           </div>
         </div>
 
+        <section className="rounded-2xl bg-muted/40 p-6" aria-labelledby="salon">
+          <h2 id="salon" className="text-xl font-bold">Quel nettoyage choisir pour le salon ?</h2>
+          <p className="mt-2 leading-relaxed">Pour les assises, choisissez le <Link className="font-semibold text-primary underline" to="/nettoyage-canape-toulouse">nettoyage de canapé en tissu</Link> ou le <Link className="font-semibold text-primary underline" to="/nettoyage-cuir-toulouse">nettoyage manuel du cuir</Link>. Pour le sol, comptez les <Link className="font-semibold text-primary underline" to="/nettoyage-tapis-toulouse">tapis amovibles à nettoyer</Link> ou mesurez la <Link className="font-semibold text-primary underline" to="/nettoyage-moquette-toulouse">surface de moquette</Link> si le revêtement est fixé.</p>
+          <a className="mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline" href="/nos-realisations#canape-angle-balma">Voir le canapé d’angle avant et après nettoyage à Balma</a>
+        </section>
+
         {/* ── BÂTIMENT & EXTÉRIEUR ── */}
         <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
           <div className="border-b border-border px-8 py-5">
-            <h2 className="text-xl font-bold">Services de nettoyage</h2>
+            <h2 className="text-xl font-bold">Logements, chantiers, vitres et terrasses sur devis</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y divide-border sm:[&>*:nth-child(odd)]:border-r sm:last:[&>*:nth-child(odd)]:border-r-0 lg:[&>*:nth-child(odd)]:border-r-0 lg:[&>*:not(:nth-last-child(-n+3))]:border-b lg:[&>*]:border-r lg:[&>*:nth-child(3n)]:border-r-0">
             {batiment.map((s) => (

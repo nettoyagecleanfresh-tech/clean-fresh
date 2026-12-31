@@ -3,7 +3,7 @@ export const OG_IMAGE = `${SITE_URL}/realisations/photo-02.webp`;
 export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=13567664120853672354";
 
 /** Nombre d'avis Google — à mettre à jour ici pour propager partout */
-export const GOOGLE_REVIEW_COUNT = 148;
+export const GOOGLE_REVIEW_COUNT = 149;
 export const GOOGLE_REVIEW_RATING = 4.9;
 export const GOOGLE_REVIEW_RATING_FR = GOOGLE_REVIEW_RATING.toLocaleString("fr-FR");
 
@@ -107,11 +107,11 @@ export const SERVICES: Service[] = [
     short: "Canapés, fauteuils et chaises en tissu",
     subtitle:
       "Le fauteuil en tissu coûte 49 €, le canapé droit de 2 ou 3 places 79 €. Pour un canapé de 4 ou 5 places ou un modèle d’angle avec méridienne, comptez 99 €.",
-    metaTitle: "Nettoyage canapé Toulouse : à domicile, dès 79 € | Clean&Fresh",
-    metaDescription: "Faites nettoyer votre canapé en tissu à domicile à Toulouse. Un 2 ou 3 places coûte 79 €, un canapé d’angle 99 €. Choisissez votre formule et votre créneau.",
+    metaTitle: "Nettoyage de canapé à domicile à Toulouse dès 79 €",
+    metaDescription: "Canapé en tissu à Toulouse : 79 € pour 2 ou 3 places, 99 € pour 4 ou 5 places ou un angle. Voyez les résultats avant/après et réservez à domicile.",
     group: "textile",
     booking: true,
-    detailTitle: "Quelle formule choisir pour votre canapé en tissu ?",
+    detailTitle: "Canapé droit, d’angle ou convertible : quel tarif choisir ?",
     methodTitle: "Les étapes du nettoyage de votre canapé",
     relatedSlugs: ["/nettoyage-cuir-toulouse", "/nettoyage-tapis-toulouse", "/nettoyage-matelas-toulouse", "/nettoyage-moquette-toulouse", "/nettoyage-auto-a-domicile-toulouse", "/nettoyage-dappartement-ou-maison"],
     intro: [
@@ -198,8 +198,8 @@ export const SERVICES: Service[] = [
     short: "Nettoyage de matelas",
     subtitle:
       "Nous intervenons chez vous. Mesurez la largeur du matelas pour choisir la formule, puis prévoyez quelques heures de séchage avant de refaire le lit.",
-    metaTitle: "Nettoyage de matelas à Toulouse, 2 faces | Clean&Fresh",
-    metaDescription: "Nettoyage de matelas à domicile à Toulouse, deux faces incluses. Matelas enfant 49 €, une place 69 €, deux places 99 €. Consultez les créneaux disponibles.",
+    metaTitle: "Nettoyage de matelas à Toulouse | Deux faces dès 49 €",
+    metaDescription: "Matelas enfant à 49 €, une place à 69 €, deux places à 99 €. Les deux faces sont incluses. Vérifiez la largeur et le temps de séchage avant de réserver.",
     group: "textile",
     booking: true,
     detailTitle: "Quelle formule pour la largeur de votre matelas ?",
@@ -282,11 +282,11 @@ export const SERVICES: Service[] = [
     h1: "Nettoyage de tapis à domicile à Toulouse",
     short: "Nettoyage de tapis à domicile",
     subtitle: `Un tapis coûte 49 €, deux tapis 79 € et trois tapis 99 €, jusqu’à 4 m² par pièce. Le déplacement est offert jusqu’à ${DISPLACEMENT_RULES.freeKm} km. Au-delà, les frais dépendent de votre adresse.`,
-    metaTitle: "Nettoyage de tapis à Toulouse dès 49 € | Clean&Fresh",
-    metaDescription: `Nettoyage de tapis à domicile à Toulouse dès 49 € (jusqu’à 4 m²). Déplacement offert jusqu’à ${DISPLACEMENT_RULES.freeKm} km. Photos avant/après et avis clients sur nos interventions.`,
+    metaTitle: "Nettoyage de tapis à domicile à Toulouse dès 49 €",
+    metaDescription: "Un tapis jusqu’à 4 m² à 49 €, déplacement offert jusqu’à 20 km de Toulouse. Consultez nos tarifs par lot et les photos des six tapis du Théâtre du Capitole.",
     group: "textile",
     booking: true,
-    detailTitle: "Comment se déroule le nettoyage de votre tapis à domicile ?",
+    detailTitle: "Comment nettoyer un tapis à domicile selon sa matière ?",
     methodTitle: "Les étapes du nettoyage de vos tapis",
     relatedSlugs: ["/nettoyage-moquette-toulouse", "/nettoyage-canape-toulouse", "/nettoyage-matelas-toulouse", "/nettoyage-cuir-toulouse", "/nettoyage-dappartement-ou-maison", "/nettoyage-fin-de-bail-toulouse"],
     intro: [
@@ -360,11 +360,11 @@ export const SERVICES: Service[] = [
     short: "Nettoyage intérieur de voiture",
     subtitle:
       "Chez vous ou sur votre lieu de travail, choisissez les sièges seuls à 59 € ou un pack habitacle de 69 à 129 € selon les surfaces à nettoyer.",
-    metaTitle: "Nettoyage auto à domicile à Toulouse | Intérieur dès 69 €",
-    metaDescription: "Nettoyage intérieur de voiture à Toulouse, chez vous ou au travail. Sièges seuls 59 €, habitacle de 69 à 129 €. Comparez les packs et réservez votre créneau.",
+    metaTitle: "Nettoyage intérieur de voiture à domicile à Toulouse",
+    metaDescription: "Sièges seuls à 59 € ou packs habitacle de 69 à 129 €. Comparez le nettoyage des sièges, vitres et moquettes à domicile ou au travail à Toulouse.",
     group: "textile",
     booking: true,
-    detailTitle: "Sièges seuls ou habitacle complet, quelle formule choisir ?",
+    detailTitle: "Sièges seuls ou nettoyage complet de l’intérieur de votre voiture ?",
     methodTitle: "Les étapes du nettoyage de l’habitacle",
     relatedSlugs: ["/nettoyage-cuir-toulouse", "/nettoyage-canape-toulouse", "/nettoyage-tapis-toulouse", "/nettoyage-matelas-toulouse", "/nettoyage-moquette-toulouse", "/nettoyage-dappartement-ou-maison"],
     intro: [
@@ -444,8 +444,8 @@ export const SERVICES: Service[] = [
     h1: "Nettoyage de vitres à Toulouse",
     short: "Lavage de vitres et de vitrines",
     subtitle: "Fenêtres d’appartement, baies vitrées ou vitrine de magasin : indiquez le nombre de vitrages et les faces accessibles. Rails et encadrements peuvent être inclus au devis.",
-    metaTitle: "Nettoyage de vitres à Toulouse | Fenêtres et vitrines",
-    metaDescription: "Un laveur de vitres à Toulouse pour vos fenêtres, baies vitrées et vitrines. Précisez les faces, rails et encadrements à nettoyer. Devis gratuit sous 24 h.",
+    metaTitle: "Nettoyage de vitres à Toulouse | Baies vitrées et vitrines",
+    metaDescription: "Pour un appartement ou un commerce à Toulouse, choisissez les faces à laver et précisez si les rails sont à inclure. Devis gratuit sur photos sous 24 h.",
     group: "batiment",
     detailTitle: "Quelles faces de vos fenêtres ou de votre vitrine faut-il laver ?",
     methodTitle: "Notre méthode de lavage des vitres",
@@ -510,8 +510,8 @@ export const SERVICES: Service[] = [
     h1: "Nettoyage de terrasse à Toulouse",
     short: "Nettoyage de terrasses et de dalles",
     subtitle: "Dépôts verts sur les dalles, terre dans les joints ou traces sur le bois : envoyez une photo du sol et sa surface. Nous adaptons le nettoyage au matériau.",
-    metaTitle: "Nettoyage de terrasse à Toulouse | Dalles, bois et pavés",
-    metaDescription: "Faites nettoyer votre terrasse à Toulouse : dalles noircies, pavés, bois ou carrelage extérieur. Pression adaptée aux joints et au support. Devis sur photos.",
+    metaTitle: "Nettoyage de terrasse à Toulouse | Bois, dalles et pavés",
+    metaDescription: "Dalles noircies, joints envahis ou lames de bois verdies ? Envoyez une photo et la surface de votre terrasse à Toulouse pour un devis adapté au revêtement.",
     group: "batiment",
     detailTitle: "Comment nettoyons-nous les dalles, les pavés et le bois ?",
     methodTitle: "Préparation et nettoyage de la terrasse",
@@ -577,10 +577,10 @@ export const SERVICES: Service[] = [
     short: "Grand nettoyage d’appartement et de maison",
     subtitle:
       "Grand ménage dans un logement occupé, préparation avant emménagement ou entretien régulier : choisissez les pièces à nettoyer. Nous établissons votre devis sur photos.",
-    metaTitle: "Nettoyage d’appartement et de maison à Toulouse | Grand ménage",
-    metaDescription: "Grand ménage d’appartement ou de maison à Toulouse, avant d’emménager ou dans un logement occupé. Cuisine, salle de bains et sols sur devis sous 24 h.",
+    metaTitle: "Nettoyage d’appartement ou de maison à Toulouse",
+    metaDescription: "Grand ménage avant emménagement ou entretien régulier à Toulouse. Indiquez la surface et les pièces à nettoyer pour obtenir un devis gratuit sous 24 h.",
     group: "batiment",
-    detailTitle: "Un grand ménage défini pièce par pièce",
+    detailTitle: "Grand ménage ponctuel ou entretien régulier à Toulouse ?",
     methodTitle: "Notre organisation du nettoyage de logement",
     relatedSlugs: ["/nettoyage-fin-de-bail-toulouse", "/nettoyage-de-fin-de-chantier-toulouse", "/nettoyage-de-vitres-toulouse", "/nettoyage-canape-toulouse", "/nettoyage-matelas-toulouse", "/nettoyage-extreme-toulouse"],
     intro: [
@@ -647,8 +647,8 @@ export const SERVICES: Service[] = [
     h1: "Nettoyage de fin de chantier à Toulouse",
     short: "Nettoyage de fin de chantier",
     subtitle: "Avant la livraison du chantier, nous retirons les poussières de travaux et nettoyons les sols et vitrages prévus au devis. Précisez la surface rénovée et le nombre de fenêtres.",
-    metaTitle: "Nettoyage de fin de chantier à Toulouse | Après travaux",
-    metaDescription: "Après travaux à Toulouse, faites nettoyer les sols, les rails de fenêtres et les vitrages avant la livraison. Devis sous 24 h sur photos du chantier.",
+    metaTitle: "Nettoyage de fin de chantier à Toulouse | Devis sous 24 h",
+    metaDescription: "Après travaux à Toulouse, faites chiffrer le dépoussiérage, les sols et les vitres avant livraison. Indiquez les résidus de peinture, de plâtre ou de colle.",
     group: "batiment",
     detailTitle: "Que comprend le nettoyage après travaux ?",
     methodTitle: "Les étapes du nettoyage de fin de chantier",
@@ -716,8 +716,8 @@ export const SERVICES: Service[] = [
     h1: "Nettoyage de fin de bail à Toulouse",
     short: "Nettoyage de fin de bail",
     subtitle: "Vous rendez les clés ? Indiquez la date de l’état des lieux de sortie et les équipements qui resteront dans le logement. Le devis détaille ce qui sera nettoyé avant votre départ.",
-    metaTitle: "Nettoyage de fin de bail à Toulouse | Avant l’état des lieux",
-    metaDescription: "Ménage avant état des lieux à Toulouse. Un duplex de 52 m² a été nettoyé pour 500 €. Votre devis détaille la cuisine, les sanitaires, les placards et les vitres.",
+    metaTitle: "Nettoyage de fin de bail à Toulouse | État des lieux",
+    metaDescription: "Préparez la remise des clés à Toulouse. Consultez l’exemple d’un duplex meublé de 52 m² nettoyé pour 500 € et demandez un devis selon l’état du logement.",
     group: "batiment",
     detailTitle: "Le nettoyage avant votre état des lieux",
     methodTitle: "Les étapes de votre nettoyage de fin de bail",
@@ -787,8 +787,8 @@ export const SERVICES: Service[] = [
     short: "Débarras et nettoyage après un syndrome de Diogène",
     subtitle:
       "Nous convenons avec vous des papiers, souvenirs et meubles à garder avant de trier et de débarrasser le logement. Le devis confidentiel tient compte du volume à évacuer et des accès.",
-    metaTitle: "Nettoyage Diogène à Toulouse | Tri et débarras du logement",
-    metaDescription: "Nettoyage Diogène à Toulouse pour vous ou un proche. Tri des biens à conserver, débarras et nettoyage des pièces. Premier échange confidentiel par téléphone.",
+    metaTitle: "Nettoyage Diogène à Toulouse | Tri, débarras et devis",
+    metaDescription: "Pour vous ou un proche à Toulouse, organisez le tri des biens à garder, le débarras et le nettoyage du logement. Premier échange confidentiel par téléphone.",
     group: "batiment",
     detailTitle: "Après un syndrome de Diogène, que comprend le nettoyage ?",
     methodTitle: "Une intervention Diogène préparée avec vous",
@@ -848,8 +848,8 @@ export const SERVICES: Service[] = [
     short: "Nettoyage de logement insalubre",
     subtitle:
       "Cuisine très encrassée, sanitaires entartrés ou sols souillés : nous chiffrons la remise au propre pièce par pièce. Vous pouvez nous contacter discrètement pour votre logement ou celui d’un proche.",
-    metaTitle: "Nettoyage de logement insalubre à Toulouse sur devis",
-    metaDescription: "Appartement très sale ou maison insalubre à Toulouse ? Remise au propre des sols, cuisines et sanitaires. Photos avant/après et devis confidentiel sous 24 h.",
+    metaTitle: "Nettoyage de logement insalubre à Toulouse | Devis",
+    metaDescription: "Appartement très sale ou maison insalubre à Toulouse ? Voyez nos avant/après en cuisine et salle de bains. Demandez un devis confidentiel pièce par pièce.",
     group: "batiment",
     detailTitle: "Comment remettre au propre un appartement ou une maison très sale ?",
     methodTitle: "Les étapes d’un nettoyage extrême",
@@ -920,8 +920,8 @@ export const SERVICES: Service[] = [
     short: "Nettoyage de moquette",
     subtitle:
       "Pour une chambre, un salon ou un bureau, mesurez les mètres carrés de moquette accessibles. Le premier forfait est à 99 € pour moins de 12 m².",
-    metaTitle: "Nettoyage de moquette à Toulouse dès 99 € | Bureaux et logements",
-    metaDescription: "Faites nettoyer votre moquette de maison ou de bureau à Toulouse. Comptez 99 € pour moins de 12 m², 149 € de 12 à 20 m². Réservez selon la surface à traiter.",
+    metaTitle: "Nettoyage de moquette à Toulouse dès 99 € | Bureaux et salons",
+    metaDescription: "Moquette de bureau, chambre ou salon à Toulouse : 99 € pour moins de 12 m², 149 € de 12 à 20 m². Mesurez la surface accessible pour choisir votre forfait.",
     group: "textile",
     booking: true,
     detailTitle: "Moquette de bureau ou de logement : quelle surface mesurer ?",
@@ -998,8 +998,8 @@ export const SERVICES: Service[] = [
     short: "Nettoyage du mobilier en cuir",
     subtitle:
       "Nous nettoyons à la main fauteuils, canapés, chaises et sièges auto en cuir. Choisissez le nombre de places, puis le soin protecteur si votre cuir s’y prête.",
-    metaTitle: "Nettoyage du cuir à Toulouse : canapé, fauteuil et sièges",
-    metaDescription: "Nettoyage du cuir à domicile à Toulouse. Fauteuil 49 €, canapé 2 ou 3 places 79 €, sièges auto cuir 59 €. Nettoyage manuel et soin nourrissant en option.",
+    metaTitle: "Nettoyage de canapé en cuir à Toulouse | Fauteuil et sièges",
+    metaDescription: "Nettoyage manuel du cuir à domicile à Toulouse. Fauteuil à 49 €, canapé 2 ou 3 places à 79 €, sièges auto à 59 €. Soin protecteur en option.",
     group: "textile",
     booking: true,
     detailTitle: "Cuir brillant sur l’assise, terne ou usé sur les accoudoirs ?",
